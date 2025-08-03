@@ -6,8 +6,8 @@ subtitle:
 
 profile:
   align: right
-  image: prof_pic.jpg
-  image_circular: true # crops the image to make it circular
+  image: profile_pic_cropped.png
+  image_circular: false # crops the image to make it circular
   more_info: >
     Email: kshahi[at]ucsd[dot]edu
 
@@ -25,8 +25,12 @@ latest_posts:
   limit: 3 # leave blank to include all the blog posts
 ---
 
-Write your biography here. Tell the world about yourself. Link to your favorite [subreddit](http://reddit.com). You can put a picture in, too. The code is already in, just name your picture `prof_pic.jpg` and put it in the `img/` folder.
+I'm a second-year Master's student in Computer Science at [UC San Diego](https://cse.ucsd.edu/), specializing in Artificial Intelligence. My current research focuses on LLM-based agents for complex tasks, especially improving multi-step reasoning and constraint handling. My broader research interests span Embodied AI, reinforcement learning, NLP, and their applications in healthcare and beyond.
 
-Put your address / P.O. box / other info right below your picture. You can also disable any of these elements by editing `profile` property of the YAML header of your `_pages/about.md`. Edit `_bibliography/papers.bib` and Jekyll will render your [publications page](/al-folio/publications/) automatically.
+Before grad school, I worked as a Data Scientist at [Vayana Network](https://vayana.com/), where I built scalable ETL pipelines, developed graph-based tools to uncover customer insights, and led NLP systems for deduplication of company records. I also built an internal reporting platform using Apache Superset to improve access to business metrics across teams.
 
-Link to your social media connections, too. This theme is set up to use [Font Awesome icons](https://fontawesome.com/) and [Academicons](https://jpswalsh.github.io/academicons/), like the ones below. Add your Facebook, Twitter, LinkedIn, Google Scholar, or just disable all of them.
+I earned my Bachelor's in Computer Science with a minor in Physics from [Ashoka University](https://www.ashoka.edu.in/). During my time there, I had the opportunity to explore research in privacy-preserving machine learning and applied cryptography with Professors [Mahavir Jhawar](https://sites.google.com/site/homeofmahavir/Home) and [Debayan Gupta](https://www.ashoka.edu.in/profile/debayan-gupta/). I worked on topics such as secure neural network training, adversarial attacks on ML models, and privacy vulnerabilities in encrypted email systems.
+
+Along the way, I've explored projects in abstractive text summarization, one-shot learning, and full-stack web development. I enjoy working on problems that require both creativity and technical depth, especially where real-world impact is involved.
+
+Outside of work and research, I enjoy watching science fiction, mystery, and thriller movies. I'm a big Chelsea FC fan and follow football closely, as well as cricket and Formula 1 occasionally. I also like to swim and run during my free time.
