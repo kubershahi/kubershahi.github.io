@@ -12,21 +12,16 @@
             {% else %}
               <td class="list-group-category-icon"></td>
             {% endif %}
-            <!-- Calculate colspan number for category title -->
-            {% assign i = 1 %}
-            {% for item in content.items %}
-              {% assign i = i | plus: 1 %}
-            {% endfor %}
-            <td colspan="{{ i }}" class="list-group-category">
+            <td colspan="2" class="list-group-category">
               <a href="{{ content.url | default: # }}">{{ content.name }}</a>
             </td>
           </tr>
           <tr>
             <td></td>
-            <td class="list-group-name">
+            <td class="list-group-name" style="width: 60%; padding-right: 10px;">
               <b>{{ content.issuer }}</b>
             </td>
-            <td class="list-group-name">{{ content.date }}</td>
+            <td class="list-group-name" style="width: 40%; padding-left: 5px;">{{ content.date | date: '%b %Y' }}</td>
           </tr>
         </tbody>
       </table>

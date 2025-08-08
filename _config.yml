@@ -265,7 +265,7 @@ display_categories: ["tech-insights", "research", "coursework", "tutorials", "pe
 
 scholar:
   last_name: [Shahi]
-  first_name: [Kuber, K.]
+  first_name: [Kuber]
 
   style: apa
   locale: en
@@ -633,11 +633,13 @@ jsonresume:
   - basics
   - work
   - education
-  - publications
-  - projects
-  - volunteer
-  - awards
+  - research
+  - teaching
   - certificates
+  - awards
+  - volunteer
+  - projects
+  - publications
   - skills
   - languages
   - interests
