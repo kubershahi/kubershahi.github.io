@@ -2,10 +2,10 @@
 layout: page
 title: projects
 permalink: /projects/
-description: "A portfolio of my projects, featuring work from personal interests, academic studies, and professional experiences."
+description: "Engineering solutions in Applied Machine Learning and Software Architecture, featuring task-specific ML models and interactive full-stack web applications."
 nav: true
 nav_order: 2
-display_categories: [Machine Learning, Data Science, Software Engineering, work, fun]
+display_categories: [Machine Learning, Data Science, Software Engineering, Presenations]
 horizontal: false
 ---
 
