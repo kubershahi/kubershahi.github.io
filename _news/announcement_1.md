@@ -1,8 +1,8 @@
 ---
 layout: post
-date: 2026-03-16
+date: 2025-12-20
 inline: true
 related_posts: false
 ---
 
-Released findings from our [study on LLM agent planning under deception](https://github.com/kubershahi/llm-agent-deception) 🤖, evaluating four agent architectures across deceptive text environments.
+Wrapped up my Machine Learning internship at [Melio](https://melio.tech/) 🎉, where I rebuilt ML training infrastructure for blood diagnostic time series classification.
