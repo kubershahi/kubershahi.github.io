@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Headline Generation
-description: "Two-stage abstractive pipeline: PEGASUS-large summarizes a news article, then a PEGASUS model fine-tuned on ~98K Inshorts summary-headline pairs (released on Hugging Face) writes the headline."
+description: "News headline generation with a fine-tuned PEGASUS model."
 img: assets/img/headline-generation.png
 importance: 4
 category: Machine Learning

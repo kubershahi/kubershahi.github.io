@@ -58,11 +58,8 @@
       "endDate": "Present",
       "summary": "",
       "highlights": [
-        "First author of [EEGDash Corpus](https://arxiv.org/abs/2611.06356) (MLESP @ IEEE BIBM 2026): rebuilt 77 public EEG datasets (14,075 hours, 7,272 subjects) into a checksummed, training-ready Zarr store on [Hugging Face](https://huggingface.co/datasets/EEGDash/eegdash-corpus-v0), each dataset keeping its licence.",
-        "Built the corpus pipeline in [EEGDash](https://github.com/eegdash/EEGDash): planning, download and verification across many datasets with pinned versions and integrity checks, sharded Zarr conversion, and merging or extending released stores.",
-        "Wrote `eegdash.to_bids`, which converts gated clinical archives (TUEG; I-CARE from WFDB) to BIDS.",
-        "Pretrained REVE-Base from scratch twice on SDSC Expanse and NCSA Delta (Slurm) and evaluated it on OpenEEGBench: under linear probing the encoder matches the released model (0.331 vs 0.333 chance-adjusted balanced accuracy).",
-        "[28 merged pull requests](https://github.com/pulls?q=is%3Apr+author%3Akubershahi+org%3Aeegdash+is%3Amerged) across the EEGDash projects, plus a contribution to [braindecode](https://github.com/braindecode/braindecode) (REVE block masks)."
+        "Building data and model-layer tooling for EEG foundation model training and research in the open-source [EEGDash](https://github.com/eegdash/EEGDash) and [braindecode](https://github.com/braindecode/braindecode) libraries.",
+        "First author of [EEGDash Corpus](https://eegdash.org/corpus/) (MLESP @ IEEE BIBM 2026): a training-ready public corpus of 78 EEG datasets, validated by pretraining the REVE foundation model from scratch."
       ]
     },
     {
@@ -218,67 +215,28 @@
   ],
   "skills": [
     {
-      "name": "Programming Languages",
+      "name": "Languages",
       "level": "",
       "icon": "fa-solid fa-code",
-      "keywords": ["Python", "C/C++", "JavaScript", "TypeScript", "SQL", "R", "Bash"]
+      "keywords": ["Python", "C/C++", "SQL", "MongoDB", "JavaScript", "TypeScript", "R", "Bash"]
     },
     {
-      "name": "Machine Learning & AI",
+      "name": "ML & AI",
       "level": "",
       "icon": "fa-solid fa-brain",
-      "keywords": [
-        "PyTorch",
-        "TensorFlow",
-        "Scikit-learn",
-        "XGBoost",
-        "Hugging Face (Transformers, PEFT)",
-        "TorchIO",
-        "CUDA",
-        "LLMs",
-        "RAG & Hybrid Retrieval",
-        "NLP",
-        "Computer Vision"
-      ]
-    },
-    {
-      "name": "EEG & Research Data",
-      "level": "",
-      "icon": "fa-solid fa-wave-square",
-      "keywords": ["EEGDash", "braindecode", "BIDS", "Zarr", "Hugging Face Hub", "Slurm / HPC"]
-    },
-    {
-      "name": "Data & Distributed Systems",
-      "level": "",
-      "icon": "fa-solid fa-database",
-      "keywords": ["PySpark", "Hive/Hadoop", "Delta Lake", "Airflow", "ETL", "MySQL", "PostgreSQL", "MongoDB", "Qdrant"]
+      "keywords": ["PyTorch", "TensorFlow", "Scikit-learn", "XGBoost", "Hugging Face", "PEFT", "TorchIO", "CUDA", "LLMs", "RAG"]
     },
     {
       "name": "MLOps & Cloud",
       "level": "",
       "icon": "fa-solid fa-cloud",
-      "keywords": [
-        "AWS (S3, EMR, EC2, Lambda)",
-        "GCP (Vertex AI, Cloud Storage)",
-        "Docker",
-        "Kubernetes",
-        "Weights & Biases",
-        "CI/CD (GitHub Actions)",
-        "Git",
-        "Linux"
-      ]
+      "keywords": ["AWS", "GCP (Vertex AI)", "Docker", "Kubernetes", "Slurm", "W&B", "PySpark", "Hadoop", "Airflow", "CI/CD"]
     },
     {
-      "name": "Web & Software",
+      "name": "Web & Tools",
       "level": "",
       "icon": "fa-solid fa-laptop-code",
-      "keywords": ["React", "Node.js", "Express.js", "Django", "REST APIs", "Solidity"]
-    },
-    {
-      "name": "Analysis & Visualization",
-      "level": "",
-      "icon": "fa-solid fa-chart-line",
-      "keywords": ["Pandas", "NumPy", "Jupyter", "Plotly", "Dash", "Apache Superset", "Power BI", "Selenium"]
+      "keywords": ["React", "Node.js", "Express.js", "Django", "REST APIs", "Git", "Linux", "Apache Superset", "Power BI"]
     }
   ],
   "certificates": [

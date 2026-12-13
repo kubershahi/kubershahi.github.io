@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Gamified Kanban Board
-description: "Team project (CSE 210, UCSD): a full-stack gamified task manager with a React frontend and Node.js backend, reward-based incentives, and interactive task cards. I set up CI/CD with GitHub Actions for automated linting, testing, and deployment."
+description: "A gamified Kanban board for team task management (team project)."
 img: assets/img/gamified-kanban.png
 importance: 1
 category: Software Engineering

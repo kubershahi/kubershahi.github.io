@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Applied Cryptography
-description: 'Independent study (Ashoka, 2021): reproduced attacks on OpenPGP and S/MIME email clients from "Mailto: Me Your Secrets" and proposed countermeasures.'
+description: "Attacks on end-to-end encrypted email and how to defend against them."
 img: assets/img/email-encryption.png
 importance: 6
 category:

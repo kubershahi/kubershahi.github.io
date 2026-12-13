@@ -2,7 +2,7 @@
 layout: page
 title: research
 permalink: /research/
-description: "Research in machine learning: EEG foundation models at UCSD's SCCN, uncertainty for medical image registration at UCSD's BIAG, and privacy-preserving ML, adversarial attacks, and applied cryptography at Ashoka University."
+description: "EEG foundation models, medical image registration, and privacy-preserving ML."
 nav: true
 nav_order: 3
 display_categories: []

@@ -51,8 +51,3 @@ linkedin_username: kubershahi
 #   url: https://www.alberteinstein.com/
 
 scholar_userid: aalsQaoAAAAJ # Google Scholar
-orcid_id: 0009-0006-2824-5626 # ORCID
-hugging_face: # no built-in Hugging Face icon, so this uses the custom_social format
-  logo: https://huggingface.co/front/assets/huggingface_logo-noborder.svg
-  title: Hugging Face
-  url: https://huggingface.co/kubershahi
