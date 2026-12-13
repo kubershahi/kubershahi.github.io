@@ -2,7 +2,7 @@
 layout: page
 title: Secure Machine Learning
 description: "How data-poisoning and evasion attacks degrade ML models."
-img: assets/img/secureml.png
+img: assets/img/secureml.jpg
 importance: 5
 category:
 sitemap: false

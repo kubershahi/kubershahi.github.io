@@ -2,7 +2,7 @@
 layout: page
 title: Headline Generation
 description: "News headline generation with a fine-tuned PEGASUS model."
-img: assets/img/headline-generation.png
+img: assets/img/headline-generation.jpg
 importance: 4
 category: Machine Learning
 sitemap: false

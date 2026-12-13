@@ -2,7 +2,7 @@
 layout: page
 title: aCERT - Academic Credential Verification
 description: "Blockchain-based academic credential verification (team project)."
-img: assets/img/certificate-verification.png
+img: assets/img/certificate-verification.jpg
 importance: 2
 category: Software Engineering
 sitemap: false
