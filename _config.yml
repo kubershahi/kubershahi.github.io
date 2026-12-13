@@ -175,7 +175,7 @@ kramdown:
       start_line: 1
 
 # Includes & excludes
-include: ["_pages", "_scripts"]
+include: ["_pages", "_scripts", ".nojekyll"] # .nojekyll stops GitHub Pages from running Jekyll again on the built site
 exclude:
   - bin/
   - CONTRIBUTING.md
@@ -245,6 +245,7 @@ sass:
 
 jekyll-minifier:
   compress_javascript: false # set to false since we are using terser as the js minifier
+  compress_css: false # sass already outputs compressed CSS; re-minifying main.css took ~140 s of a ~165 s build
   exclude: ["robots.txt", "assets/js/search/*.js"]
 
 # -----------------------------------------------------------------------------
