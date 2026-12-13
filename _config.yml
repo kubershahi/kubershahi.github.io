@@ -9,7 +9,7 @@ last_name: Shahi
 contact_note: >
   the best way to reach out to me is via email or linkedIn
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
-  personal website/portfolio of Kuber Shahi, a Computer Science graduate student at UC San Diego specializing in AI, with 2+ years of experience in machine learning, data science, and software engineering.
+  Kuber Shahi: ML engineer and researcher. Builds data and training infrastructure for EEG foundation models at UCSD's Swartz Center (SCCN); first author, EEGDash Corpus (MLESP @ IEEE BIBM 2026); MS CS (AI), UC San Diego.
 footer_text: >
   Powered by <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme.
 
@@ -194,7 +194,6 @@ exclude:
   - _pages/about_einstein.md
   - _pages/blog.md
   - _pages/books.md
-  - _pages/news.md
   - _pages/profiles.md
   - _pages/publications.md
   - _pages/repositories.md
