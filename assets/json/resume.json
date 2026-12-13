@@ -58,7 +58,11 @@
       "endDate": "Present",
       "summary": "",
       "highlights": [
-        "Building data-collation and pretraining infrastructure on EEGDash and braindecode for electroencephalography (EEG) foundation model pretraining, validated by pretraining REVE on SDSC Slurm HPC."
+        "First author of [EEGDash Corpus](https://arxiv.org/abs/2611.06356) (MLESP @ IEEE BIBM 2026): rebuilt 77 public EEG datasets (14,075 hours, 7,272 subjects) into a checksummed, training-ready Zarr store on [Hugging Face](https://huggingface.co/datasets/EEGDash/eegdash-corpus-v0), each dataset keeping its licence.",
+        "Built the corpus pipeline in [EEGDash](https://github.com/eegdash/EEGDash): planning, download and verification across many datasets with pinned versions and integrity checks, sharded Zarr conversion, and merging or extending released stores.",
+        "Wrote `eegdash.to_bids`, which converts gated clinical archives (TUEG; I-CARE from WFDB) to BIDS.",
+        "Pretrained REVE-Base from scratch twice on SDSC Expanse and NCSA Delta (Slurm) and evaluated it on OpenEEGBench: under linear probing the encoder matches the released model (0.331 vs 0.333 chance-adjusted balanced accuracy).",
+        "[28 merged pull requests](https://github.com/pulls?q=is%3Apr+author%3Akubershahi+org%3Aeegdash+is%3Amerged) across the EEGDash projects, plus a contribution to [braindecode](https://github.com/braindecode/braindecode) (REVE block masks)."
       ]
     },
     {
@@ -165,6 +169,15 @@
         "Examined and evaluated the security vulnerabilities in email clients that support the two primary forms of end-to-end email encryption: OpenPGP and S/MIME.",
         "Illustrated the attacks on various email clients outlined in the [Mailto: Me Your Secrets](https://doi.org/10.1109/CNS48642.2020.9162218) paper and suggested countermeasures against them."
       ]
+    }
+  ],
+  "publications": [
+    {
+      "name": "EEGDash Corpus: A Training-Ready Public Corpus for EEG Foundation Models",
+      "publisher": "Workshop on Machine Learning for EEG Signal Processing (MLESP), IEEE BIBM 2026",
+      "releaseDate": "2026-11-04",
+      "url": "https://arxiv.org/abs/2611.06356",
+      "summary": "Kuber Shahi, Bruno Aristimunha, Arnaud Delorme"
     }
   ],
   "teaching": [
