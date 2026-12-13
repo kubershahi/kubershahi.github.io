@@ -68,7 +68,7 @@ max_width: 1000px
 # see https://schema.org/docs/faq.html for more information
 serve_og_meta: true # Include Open Graph meta tags in the HTML head
 serve_schema_org: true # Include Schema.org in the HTML head
-og_image: # The site-wide (default for all links) Open Graph preview image
+og_image: https://kubershahi.github.io/assets/img/og-image.jpg # The site-wide (default for all links) Open Graph preview image
 
 # -----------------------------------------------------------------------------
 # Analytics and search engine verification
@@ -195,12 +195,10 @@ exclude:
   - _pages/blog.md
   - _pages/books.md
   - _pages/profiles.md
-  - _pages/publications.md
   - _pages/repositories.md
   - _pages/teaching.md
   - _posts # remove when you add your own blog posts
   - _books # default al-folio sample book
-  - _bibliography # default al-folio sample publications
   - purgecss.config.js
   - README.md
   - readme_preview/

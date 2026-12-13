@@ -6,7 +6,7 @@
     "email": "kshahi@ucsd.edu",
     "phone": "",
     "url": "https://kubershahi.github.io/",
-    "summary": "Machine Learning Engineer and Data Scientist with 3+ years of experience architecting scalable AI systems, production data pipelines, and NLP solutions. Currently researching EEG Foundation Models @ SCCN Lab and Medical Image Registration Uncertainty @ BIAG Lab"
+    "summary": "ML engineer and researcher with 3+ years of industry experience in production data pipelines, ML training infrastructure, and NLP. Currently building data and pretraining infrastructure for EEG foundation models at UCSD's SCCN (first author, EEGDash Corpus, MLESP @ IEEE BIBM 2026) and researching uncertainty for medical image registration at UCSD's BIAG."
   },
   "education": [
     {
@@ -58,7 +58,8 @@
       "endDate": "Present",
       "summary": "",
       "highlights": [
-        "Building data-collation and pretraining infrastructure on EEGDash and braindecode for electroencephalography (EEG) foundation model pretraining, validated by pretraining REVE on SDSC Slurm HPC."
+        "Building data and model-layer tooling for EEG foundation model training and research in the open-source [EEGDash](https://github.com/eegdash/EEGDash) and [braindecode](https://github.com/braindecode/braindecode) libraries.",
+        "First author of [EEGDash Corpus](https://eegdash.org/corpus/) (MLESP @ IEEE BIBM 2026): a training-ready public corpus of 78 EEG datasets, validated by pretraining the REVE foundation model from scratch."
       ]
     },
     {
@@ -69,8 +70,8 @@
       "endDate": "2025-12-20",
       "summary": "",
       "highlights": [
-        "Architected a modular GCP Vertex AI training pipeline to migrate legacy notebook code into decoupled, containerized modules, accelerating experimentation and cross-team feedback loops by 20%.",
-        "Engineered a model-agnostic architecture to enable multi-model support for rapid development, leveraging Vertex AI Experiments for automated performance tracking and versioning."
+        "Designed a modular Vertex AI training pipeline for 3+ time series classifiers, replacing ad hoc notebook runs with parallelized training and optimized Docker images, cutting experiment turnaround by 20%.",
+        "Implemented an evaluation harness on GCS-centralized data with Vertex AI Experiments, enabling reliable comparison of classifier performance across DNA melting-signature experiments."
       ]
     },
     {
@@ -81,11 +82,10 @@
       "endDate": "2024-05-03",
       "summary": "",
       "highlights": [
-        "Optimized distributed data pipelines with PySpark on AWS EMR/S3 to process millions of invoices, reducing ETL latency by 20% and improving analytics reliability.",
-        "Developed a Business Network Analysis platform using NetworkX and community detection algorithms, identifying high-value customers and contributing to 15% business growth.",
-        "Designed and deployed a Management Information System (MIS) with Apache Superset for real-time reporting, improving cross-functional decision-making by 15%.",
-        "Spearheaded an Entity Resolution system using NLP-based vectorization and blocking techniques to deduplicate company records, improving data accuracy by 30% through scalable string-matching algorithms.",
-        "Developed rapid proofs-of-concept (PoCs) to evaluate emerging ML technologies and architected ad-hoc data solutions, driving operational agility and data-informed strategic decision-making."
+        "Engineered 10+ distributed PySpark ETL pipelines on AWS EMR/S3 processing 5M+ invoices annually, cutting ETL latency by 20% via Parquet-based columnar storage and date-based repartitioning.",
+        "Spearheaded an Entity Resolution system using NLP vectorization, blocking techniques, and web scraping to deduplicate and enrich 100K+ company records annually, improving data accuracy by 30%.",
+        "Developed a Business Network Analysis platform using NetworkX and Louvain community detection, identifying high-value customer networks and contributing to 15% revenue growth quarterly.",
+        "Delivered 20+ Apache Superset BI dashboards for real-time reporting on invoice flows and business metrics, serving 100+ internal users across cross-functional teams."
       ]
     },
     {
@@ -97,7 +97,7 @@
       "summary": "",
       "highlights": [
         "Led the design and prototyping of a wearable-based fitness recommendation system, coordinating a team of 3 interns to develop a personalized engine that improved user engagement and retention by 20%",
-        "Applied causal inference and statistical modeling using Python and Plotly to identify key drivers of user health outcomes, enhancing de-aging research insights by 15%"
+        "Applied causal inference and statistical modeling in Python and Plotly to identify key drivers of user health outcomes for the company's de-aging research."
       ]
     }
   ],
@@ -167,6 +167,15 @@
       ]
     }
   ],
+  "publications": [
+    {
+      "name": "EEGDash Corpus: A Training-Ready Public Corpus for EEG Foundation Models",
+      "publisher": "Workshop on Machine Learning for EEG Signal Processing (MLESP), IEEE BIBM 2026",
+      "releaseDate": "2026-11-04",
+      "url": "https://arxiv.org/abs/2611.06356",
+      "summary": "Kuber Shahi, Bruno Aristimunha, Arnaud Delorme"
+    }
+  ],
   "teaching": [
     {
       "institution": "Pol Sci Department, UC San Diego",
@@ -206,59 +215,28 @@
   ],
   "skills": [
     {
-      "name": "Programming Languages",
+      "name": "Languages",
       "level": "",
       "icon": "fa-solid fa-code",
-      "keywords": ["Python", "C/C++", "JavaScript", "SQL (NoSQL)", "R", "Shell Scripting (Bash)", "HTML/CSS", "MATLAB"]
+      "keywords": ["Python", "C/C++", "SQL", "MongoDB", "JavaScript", "TypeScript", "R", "Bash"]
     },
     {
-      "name": "Machine Learning & AI",
+      "name": "ML & AI",
       "level": "",
-      "icon": "fa-solid fa-layer-group",
-      "keywords": [
-        "PyTorch",
-        "TensorFlow",
-        "LLMs",
-        "Hugging Face",
-        "LangChain",
-        "Scikit-learn",
-        "Pandas",
-        "NumPy",
-        "NLP",
-        "Computer Vision",
-        "Causal Inference"
-      ]
+      "icon": "fa-solid fa-brain",
+      "keywords": ["PyTorch", "TensorFlow", "Scikit-learn", "XGBoost", "Hugging Face", "PEFT", "TorchIO", "CUDA", "LLMs", "RAG"]
     },
     {
-      "name": "Data & Distributed Systems",
+      "name": "MLOps & Cloud",
       "level": "",
       "icon": "fa-solid fa-cloud",
-      "keywords": ["Apache Spark", "Hive/Hadoop", "ETL", "GCP (Cloud Storage, Vertex AI)", "AWS (S3, EC2, Lambda)", "MySQL", "PostgreSQL", "MongoDB"]
+      "keywords": ["AWS", "GCP (Vertex AI)", "Docker", "Kubernetes", "Slurm", "W&B", "PySpark", "Hadoop", "Airflow", "CI/CD"]
     },
     {
-      "name": "Software & Infrastructure",
+      "name": "Web & Tools",
       "level": "",
-      "icon": "fa-solid fa-database",
-      "keywords": ["React.js", "Node.js", "Django", "CI/CD", "Git", "Kubernetes", "Docker", "Linux", "Selenium"]
-    },
-    {
-      "name": "Analytics & Visualization",
-      "level": "",
-      "icon": "fa-solid fa-database",
-      "keywords": ["Apache Superset", "Power BI", "Plotly", "Dash", "Statistical Data Analysis"]
-    },
-    {
-      "name": "Professional Skills",
-      "level": "",
-      "icon": "fa-solid fa-users",
-      "keywords": [
-        "Project Management",
-        "Technical Communication",
-        "Problem Solving",
-        "Analytical Thinking",
-        "Team Leadership",
-        "Cross-functional Collaboration"
-      ]
+      "icon": "fa-solid fa-laptop-code",
+      "keywords": ["React", "Node.js", "Express.js", "Django", "REST APIs", "Git", "Linux", "Apache Superset", "Power BI"]
     }
   ],
   "certificates": [

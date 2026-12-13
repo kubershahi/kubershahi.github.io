@@ -1,9 +1,10 @@
 ---
 layout: page
 title: Applied Cryptography
-description: Independent study examining security vulnerabilities in OpenPGP and S/MIME email encryption, with analysis of real-world attacks on major email clients and proposed countermeasures.
+description: "Attacks on end-to-end encrypted email and how to defend against them."
 img: assets/img/email-encryption.png
-importance: 5
+importance: 6
 category:
+sitemap: false
 redirect: https://github.com/kubershahi/email-encryption
 ---

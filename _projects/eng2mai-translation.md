@@ -1,9 +1,10 @@
 ---
 layout: page
 title: Efficient English-Maithili Translation
-description: A lightweight translation model for the Maithili language using efficient fine-tuning techniques
+description: "Lightweight English-to-Maithili translation for a low-resource language."
 img: assets/img/english-maithili.png
 importance: 3
 category: Machine Learning
+sitemap: false
 redirect: https://github.com/kubershahi/eng2mai-translation
 ---

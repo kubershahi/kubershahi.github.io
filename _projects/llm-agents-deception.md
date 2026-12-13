@@ -1,9 +1,10 @@
 ---
 layout: page
 title: LLM Agent Planning under Deception
-description: A collaborative effort to evaluate LLM agent architectures in deceptive text environments to understand the limits of multi-step planning and reasoning.
+description: "How LLM agents plan when the characters they talk to might lie."
 img: assets/img/llm-agents-deception.png
 importance: 2
 category: Machine Learning
+sitemap: false
 redirect: https://github.com/kubershahi/llm-agents-deception
 ---

@@ -1,9 +1,10 @@
 ---
 layout: page
 title: PPML Protocol Design and Evaluation
-description: Research internship at Mphasis Lab implementing and evaluating PPML protocols including SecureML and BLAZE, and co-developing an optimized protocol for business-specific applications.
+description: "Implementing and evaluating privacy-preserving ML protocols."
 img: assets/img/mphasis-ppml.png
-importance: 3
+importance: 4
 category:
+sitemap: false
 redirect: https://github.com/kubershahi/mphasis_ppml
 ---
