@@ -1,0 +1,16 @@
+# Local build environment for this site (no Docker needed).
+#   mamba env create -f environment.yml   # or: conda env create -f environment.yml
+#   conda activate portfolio
+#   gem install bundler -v 2.6.6 && bundle install
+# Gems install into the environment's own gem directory, so removing the env removes them.
+name: portfolio
+channels:
+  - conda-forge
+dependencies:
+  - ruby=3.3 # CI uses Ruby 3.3.x
+  - compilers # native gem extensions (eventmachine, bigdecimal, json, racc)
+  - make
+  - pkg-config
+  - imagemagick # jekyll-imagemagick: responsive WebP images
+  - nodejs>=20 # JS runtime for terser; purgecss and prettier via npx
+  - lychee # link checker, same tool as CI
