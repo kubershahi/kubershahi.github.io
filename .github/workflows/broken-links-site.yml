@@ -40,8 +40,19 @@ jobs:
           npm install -g purgecss
           purgecss -c purgecss.config.js
       - name: Link Checker 🔗
-        uses: lycheeverse/lychee-action@v1.9.0
+        uses: lycheeverse/lychee-action@v2.9.0
         with:
           fail: true
-          # only check local links
-          args: --offline --remap '_site(/?.*)/assets/(.*) _site/assets/$2' --verbose --no-progress '_site/**/*.html'
+          # Checks local and external links (sites that block bots are listed in .lycheeignore).
+          # --root-dir resolves root-relative links such as /news/, and --index-files requires
+          # an index.html in linked folders, because GitHub Pages returns 404 for a folder without one.
+          # The first --remap works around lychee misreading srcset entries as relative paths;
+          # the second checks absolute links to this site against the new build, not the live site.
+          args: >-
+            --no-progress --max-concurrency 8 --max-retries 2
+            --accept '200..=299,429'
+            --root-dir ${{ github.workspace }}/_site
+            --index-files index.html
+            --remap '_site(/?.*)/assets/(.*) _site/assets/$2'
+            --remap 'https://kubershahi\.github\.io/(.*) file://${{ github.workspace }}/_site/$1'
+            '_site/**/*.html'
