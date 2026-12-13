@@ -2,7 +2,7 @@
 layout: page
 title: research
 permalink: /research/
-description: "Graduate and undergraduate research in machine learning and security, spanning medical image analysis at UCSD and privacy-preserving ML, adversarial attacks, and applied cryptography at Ashoka University."
+description: "Research in machine learning: EEG foundation models at UCSD's SCCN, uncertainty for medical image registration at UCSD's BIAG, and privacy-preserving ML, adversarial attacks, and applied cryptography at Ashoka University."
 nav: true
 nav_order: 3
 display_categories: []

@@ -6,5 +6,6 @@ img: assets/img/dfas-rnn.png
 importance: 6
 category: Machine Learning
 published: false
+sitemap: false
 redirect: https://github.com/kubershahi/dfas-rnn
 ---
