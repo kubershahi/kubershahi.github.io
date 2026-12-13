@@ -76,7 +76,7 @@
     {
       "name": "Vayana Network",
       "position": "Data Scientist",
-      "url": "https://vayana.com/",
+      "url": "https://www.vayana.com/",
       "startDate": "2022-06-01",
       "endDate": "2024-05-03",
       "summary": "",
@@ -163,7 +163,7 @@
       "highlights": [
         "Advisor: [Professor Mahavir Jhawar](https://sites.google.com/site/homeofmahavir/Home)",
         "Examined and evaluated the security vulnerabilities in email clients that support the two primary forms of end-to-end email encryption: OpenPGP and S/MIME.",
-        "Illustrated the attacks on various email clients outlined in the [Mailto: Me Your Secrets](https://arxiv.org/abs/2006.14026) paper and suggested countermeasures against them."
+        "Illustrated the attacks on various email clients outlined in the [Mailto: Me Your Secrets](https://doi.org/10.1109/CNS48642.2020.9162218) paper and suggested countermeasures against them."
       ]
     }
   ],
@@ -304,7 +304,7 @@
     {
       "organization": "Ashoka University Resident Assistants",
       "position": "Resident Assistant",
-      "url": "https://sg.ashoka.edu.in/resources/aura",
+      "url": "",
       "startDate": "2021-08-15",
       "endDate": "2022-05-15",
       "summary": "",
