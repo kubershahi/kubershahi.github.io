@@ -13,6 +13,11 @@ Built with [Jekyll](https://jekyllrb.com/) on the [al-folio](https://github.com/
 | News items                | `_news/*.md`                                                                    |
 | CV page                   | `assets/json/resume.json` (loaded into `site.data.resume` by `jekyll-get-json`) |
 | Site settings             | `_config.yml`                                                                   |
+| Publications              | `_bibliography/papers.bib`; co-author links in `_data/coauthors.yml`            |
+| Social icons              | `_data/socials.yml`                                                             |
+| Images                    | `assets/img/`                                                                   |
+
+Everything else is the al-folio theme (`_layouts`, `_includes`, `_sass`, `_plugins`, `_scripts`) and rarely needs editing. Jekyll expects these folders at the repository root.
 
 ## Run locally (conda, no Docker)
 

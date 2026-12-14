@@ -233,11 +233,20 @@ ul.task-list input[type="checkbox"] {
 
   a {
     color: inherit;
+    text-decoration: underline;
 
     &:hover {
       color: var(--global-theme-color);
       text-decoration: none;
     }
+  }
+}
+
+// Justified text on wider screens only: in a phone-width column it leaves wide gaps between words
+
+@media (min-width: 768px) {
+  .text-justify-md {
+    text-align: justify;
   }
 }
 

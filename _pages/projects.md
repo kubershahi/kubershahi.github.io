@@ -2,7 +2,7 @@
 layout: page
 title: projects
 permalink: /projects/
-description: "Engineering solutions in Applied Machine Learning and Software Architecture, featuring task-specific ML models and interactive full-stack web applications."
+description: ML systems and software I've built, from research prototypes to full-stack apps.
 nav: true
 nav_order: 2
 display_categories: [Machine Learning, Software Engineering]
