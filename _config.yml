@@ -13,6 +13,18 @@ description: > # the ">" symbol means to ignore newlines until "footer_text:"
 footer_text: >
   Powered by <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme.
 
+# Used for the homepage's structured data (how search engines describe you)
+person:
+  job_title: ML Engineer and Researcher
+  works_for:
+    name: Swartz Center for Computational Neuroscience (SCCN), UC San Diego
+    url: https://sccn.ucsd.edu/
+  alumni_of:
+    - name: University of California San Diego
+      url: https://ucsd.edu/
+    - name: Ashoka University
+      url: https://www.ashoka.edu.in/
+
 keywords: Kuber Shahi, kuber-shahi, personal-website, personal-portfolio, academic, industry, computer science, UC San Diego, machine learning, data science, software engineering # add your own keywords or leave empty
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
 icon: 👨‍💻 # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
