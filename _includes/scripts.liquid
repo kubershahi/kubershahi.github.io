@@ -244,6 +244,10 @@
   <script async src="https://rum.cronitor.io/script.js"></script>
   <script defer src="{{ '/assets/js/cronitor-analytics-setup.js' | relative_url }}"></script>
 {% endif %}
+{% if site.enable_goatcounter_analytics and site.goatcounter_code and jekyll.environment == 'production' %}
+  <!-- GoatCounter: privacy-friendly visit counts, no cookies -->
+  <script data-goatcounter="https://{{ site.goatcounter_code }}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+{% endif %}
 {% if site.enable_pirsch_analytics %}
   <script
     defer
