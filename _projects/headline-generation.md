@@ -1,9 +1,10 @@
 ---
 layout: page
 title: Headline Generation
-description: Fine-tuned Google's Pegasus LLM for generating concise and accurate headlines from news articles.
-img: assets/img/headline-generation.png
+description: "News headline generation with a fine-tuned PEGASUS model."
+img: assets/img/headline-generation.jpg
 importance: 4
 category: Machine Learning
+sitemap: false
 redirect: https://github.com/kubershahi/headline-generation
 ---

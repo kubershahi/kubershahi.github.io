@@ -5,7 +5,7 @@ permalink: /projects/
 description: "Engineering solutions in Applied Machine Learning and Software Architecture, featuring task-specific ML models and interactive full-stack web applications."
 nav: true
 nav_order: 2
-display_categories: [Machine Learning, Data Science, Software Engineering, Presenations]
+display_categories: [Machine Learning, Software Engineering]
 horizontal: false
 ---
 
