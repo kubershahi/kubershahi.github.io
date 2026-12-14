@@ -6,7 +6,7 @@
     "email": "kshahi@ucsd.edu",
     "phone": "",
     "url": "https://kubershahi.github.io/",
-    "summary": "ML engineer and researcher with 3+ years of industry experience in production data pipelines, ML training infrastructure, and NLP. Currently building data and pretraining infrastructure for EEG foundation models at UCSD's SCCN (first author, EEGDash Corpus, MLESP @ IEEE BIBM 2026) and researching uncertainty for medical image registration at UCSD's BIAG."
+    "summary": "ML engineer and researcher with 3+ years of experience across industry and research in production data pipelines, ML training infrastructure, and NLP. Currently building data and pretraining infrastructure for EEG foundation models at UCSD's SCCN (first author, EEGDash Corpus, MLESP @ IEEE BIBM 2026) and researching uncertainty for medical image registration at UCSD's BIAG."
   },
   "education": [
     {
@@ -40,7 +40,7 @@
       "location": "Sonipat, India",
       "url": "https://www.ashoka.edu.in/",
       "area": "Computer Science",
-      "studyType": "Bachelor's",
+      "studyType": "Bachelor's (Hons)",
       "startDate": "2018-06-15",
       "endDate": "2021-05-15",
       "score": "3.8",
@@ -51,7 +51,7 @@
   ],
   "work": [
     {
-      "name": "SCCN Lab, UCSD",
+      "name": "SCCN, UC San Diego",
       "position": "Staff Research Associate I",
       "url": "https://sccn.ucsd.edu/",
       "startDate": "2026-08-26",
@@ -96,14 +96,14 @@
       "endDate": "2022-03-31",
       "summary": "",
       "highlights": [
-        "Led the design and prototyping of a wearable-based fitness recommendation system, coordinating a team of 3 interns to develop a personalized engine that improved user engagement and retention by 20%",
+        "Led the design and prototyping of a wearable-based fitness recommendation system, coordinating a team of 3 interns to develop a personalized engine that improved user engagement and retention by 20%.",
         "Applied causal inference and statistical modeling in Python and Plotly to identify key drivers of user health outcomes for the company's de-aging research."
       ]
     }
   ],
   "research": [
     {
-      "name": "BIAG Lab, UCSD",
+      "name": "BIAG, UC San Diego",
       "position": "Research Assistant",
       "url": "https://cseweb.ucsd.edu/~mniethammer/",
       "startDate": "2026-01-05",
@@ -170,7 +170,7 @@
   "publications": [
     {
       "name": "EEGDash Corpus: A Training-Ready Public Corpus for EEG Foundation Models",
-      "publisher": "Workshop on Machine Learning for EEG Signal Processing (MLESP), IEEE BIBM 2026",
+      "publisher": "MLESP @ IEEE BIBM 2026 (7th International Workshop on Machine Learning for EEG Signal Processing)",
       "releaseDate": "2026-11-04",
       "url": "https://arxiv.org/abs/2611.06356",
       "summary": "Kuber Shahi, Bruno Aristimunha, Arnaud Delorme"
@@ -178,15 +178,15 @@
   ],
   "teaching": [
     {
-      "institution": "Pol Sci Department, UC San Diego",
+      "institution": "Political Science Department, UC San Diego",
       "position": "Teaching Assistant",
       "url": "https://polisci.ucsd.edu/",
       "startDate": "2025-09-20",
       "endDate": "2026-06-16",
       "summary": "",
       "highlights": [
-        "**Theories of Technology and National Security (Poli 145)**, Spring 2026, Prof. Michael F. Joseph, Class Size: 180. Tasks: hold office hours, grade assignments and exams, and assist students with technological concepts (both old and emerging) and their impact on state security.",
-        "**Political Inquiry (Poli 30D)**, Fall 2025, Prof. Scott Desposato, Class Size: 210. Tasks: conduct weekly discussion sections, hold office hours, grade assignments and exams, and assist students with statistical concepts and STATA."
+        "**Theories of Technology and National Security (POLI 145)**, Spring 2026, Prof. Michael F. Joseph, Class Size: 180. Tasks: hold office hours, grade assignments and exams, and assist students with technological concepts (both old and emerging) and their impact on state security.",
+        "**Political Inquiry (POLI 30D)**, Fall 2025, Prof. Scott Desposato, Class Size: 210. Tasks: conduct weekly discussion sections, hold office hours, grade assignments and exams, and assist students with statistical concepts and Stata."
       ]
     },
     {
@@ -197,8 +197,8 @@
       "endDate": "2021-05-31",
       "summary": "",
       "highlights": [
-        "**Discrete Mathematics (CS-1104)**, Spring 2021, Prof. Subash Bhalla, Class Size: 100. Tasks: holding weekly office hours, setting and grading assignments and test papers, and facilitating online lectures.",
-        "**Probability & Statistics (CS-1208)**, Monsoon 2020, Prof. Mahavir Jhawar, Class Size: 80. Tasks: holding weekly office hours, grading assignments and test papers, and facilitating online lectures."
+        "**Discrete Mathematics (CS-1104)**, Spring 2021, Prof. Subhash Bhalla, Class Size: 100. Tasks: hold weekly office hours, set and grade assignments and test papers, and facilitate online lectures.",
+        "**Probability & Statistics (CS-1208)**, Monsoon 2020, Prof. Mahavir Jhawar, Class Size: 80. Tasks: hold weekly office hours, grade assignments and test papers, and facilitate online lectures."
       ]
     },
     {
@@ -209,7 +209,7 @@
       "endDate": "2019-07-31",
       "summary": "",
       "highlights": [
-        "Partnered with MakersBox Delhi to establish a STEM lab at the school by leading equipment selection, procurement, and setup while teaching students hands-on projects in cutting-edge technologies like Robotics, IoT, VR, and Lego."
+        "Partnered with MakersBox Delhi to establish a STEM lab at the school by leading equipment selection, procurement, and setup while teaching students hands-on projects in robotics, IoT, VR, and Lego."
       ]
     }
   ],
@@ -218,7 +218,7 @@
       "name": "Languages",
       "level": "",
       "icon": "fa-solid fa-code",
-      "keywords": ["Python", "C/C++", "SQL", "MongoDB", "JavaScript", "TypeScript", "R", "Bash"]
+      "keywords": ["Python", "C/C++", "SQL", "JavaScript", "TypeScript", "R", "Bash"]
     },
     {
       "name": "ML & AI",
@@ -236,7 +236,7 @@
       "name": "Web & Tools",
       "level": "",
       "icon": "fa-solid fa-laptop-code",
-      "keywords": ["React", "Node.js", "Express.js", "Django", "REST APIs", "Git", "Linux", "Apache Superset", "Power BI"]
+      "keywords": ["React", "Node.js", "Express.js", "Django", "MongoDB", "REST APIs", "Git", "Linux", "Apache Superset", "Power BI"]
     }
   ],
   "certificates": [
@@ -250,7 +250,7 @@
     {
       "name": "HTML, CSS, and JavaScript for Web Developers",
       "date": "2020-07-01",
-      "issuer": "Stanford University",
+      "issuer": "Johns Hopkins University",
       "url": "https://www.coursera.org/account/accomplishments/certificate/W3SEL8WCZSEJ",
       "icon": "fa-solid fa-code"
     }
@@ -261,7 +261,7 @@
       "date": "2022-06-01",
       "awarder": "CS Awards, Ashoka University",
       "url": "",
-      "summary": "Awarded for being ranked third in my batch during my PG Diploma degree."
+      "summary": "Awarded for being ranked third in my batch during my PG Diploma."
     },
     {
       "title": "Silver Medal",
@@ -302,7 +302,7 @@
       ]
     },
     {
-      "organization": "Ashoka University International Student Association (AUISA)",
+      "organization": "Ashoka University International Students Association (AUISA)",
       "position": "Events Team and Member",
       "url": "https://www.linkedin.com/company/ashoka-university-international-students/",
       "startDate": "2018-09-01",
