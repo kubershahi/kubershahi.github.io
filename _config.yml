@@ -13,6 +13,18 @@ description: > # the ">" symbol means to ignore newlines until "footer_text:"
 footer_text: >
   Powered by <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme.
 
+# Used for the homepage's structured data (how search engines describe you)
+person:
+  job_title: ML Engineer and Researcher
+  works_for:
+    name: Swartz Center for Computational Neuroscience (SCCN), UC San Diego
+    url: https://sccn.ucsd.edu/
+  alumni_of:
+    - name: University of California San Diego
+      url: https://ucsd.edu/
+    - name: Ashoka University
+      url: https://www.ashoka.edu.in/
+
 keywords: Kuber Shahi, kuber-shahi, personal-website, personal-portfolio, academic, industry, computer science, UC San Diego, machine learning, data science, software engineering # add your own keywords or leave empty
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
 icon: 👨‍💻 # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
@@ -54,6 +66,7 @@ og_image: https://kubershahi.github.io/assets/img/og-image.jpg # The site-wide (
 # and follow the instructions for Google Sites. You will need to create a Google Analytics property and copy the Google tag ID.
 google_analytics: # your Google Analytics measurement ID (format: G-XXXXXXXXXX)
 cronitor_analytics: # cronitor RUM analytics site ID (format: XXXXXXXXX)
+goatcounter_code: kubershahi # GoatCounter site code (https://kubershahi.goatcounter.com): free, no cookies
 pirsch_analytics: # your Pirsch analytics site ID (length 32 characters)
 openpanel_analytics: # your Openpanel analytics client ID (format: XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX)
 
@@ -273,6 +286,7 @@ lazy_loading_images: true # enables lazy loading of images (recommended)
 
 enable_google_analytics: false # enables google analytics
 enable_cronitor_analytics: false # enables cronitor RUM analytics
+enable_goatcounter_analytics: true # counts visits on the live site only (not local previews)
 enable_pirsch_analytics: false # enables Pirsch analytics (https://pirsch.io/)
 enable_openpanel_analytics: false # enables Openpanel analytics (https://openpanel.dev/)
 enable_google_verification: true # enables google site verification
