@@ -1,0 +1,8 @@
+# Co-author links on publications, matched by last name (lowercase, no accents), then first name.
+"aristimunha":
+  - firstname: ["Bruno", "B."]
+    url: https://bruaristimunha.github.io/
+
+"delorme":
+  - firstname: ["Arnaud", "A."]
+    url: https://arnauddelorme.com/

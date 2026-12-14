@@ -58,7 +58,7 @@
       "endDate": "Present",
       "summary": "",
       "highlights": [
-        "Building data and model-layer tooling for EEG foundation model training and research in the open-source [EEGDash](https://github.com/eegdash/EEGDash) and [braindecode](https://github.com/braindecode/braindecode) libraries.",
+        "Building data and model-layer tooling for EEG foundation model training and research in the open-source [EEGDash](https://eegdash.org/) and [braindecode](https://braindecode.org/stable/index.html) libraries.",
         "First author of [EEGDash Corpus](https://eegdash.org/corpus/) (MLESP @ IEEE BIBM 2026): a training-ready public corpus of 78 EEG datasets, validated by pretraining the REVE foundation model from scratch."
       ]
     },
