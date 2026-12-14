@@ -38,3 +38,4 @@ jobs:
         uses: JamesIves/github-pages-deploy-action@v4
         with:
           folder: _site
+          single-commit: true # replace gh-pages with one commit each deploy, so old builds don't pile up in the repo
