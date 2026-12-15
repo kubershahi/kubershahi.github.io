@@ -27,6 +27,7 @@ person:
 
 keywords: Kuber Shahi, kuber-shahi, personal-website, personal-portfolio, academic, industry, computer science, UC San Diego, machine learning, data science, software engineering # add your own keywords or leave empty
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
+timezone: America/Los_Angeles # dates in the footer and news use Pacific time
 icon: 👨‍💻 # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
 
 url: https://kubershahi.github.io # the base hostname & protocol for your site
@@ -123,6 +124,9 @@ exclude:
   - purgecss.config.js
   - README.md
   - vendor
+  # local notes, kept out of git (.git/info/exclude) and out of the build
+  - PLAN.md
+  - TODO.md
 keep_files:
   - CNAME
   - .nojekyll
