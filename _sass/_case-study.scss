@@ -1,0 +1,914 @@
+// Case-study pages (_research/*.md): stat tiles, pipeline diagrams, small charts
+// built in HTML/CSS (_includes/cs/*), callouts and figure grids.
+// Chart colours: series 1 blue, reference grey, and three more categorical slots,
+// stepped separately for the light and dark surfaces (validated for colour-vision deficiency).
+
+:root {
+  --cs-accent: #257de0;
+  --cs-ref: #8c8c8c;
+  --cs-s2: #f47230;
+  --cs-s3: #00b894;
+  --cs-s4: #f2a600;
+  --cs-ink-2: #666666; // secondary text: axis ticks, legends, captions
+  --cs-grid: #e7e7e7;
+  --cs-axis: #c2c2c2;
+  --cs-tile: rgba(0, 0, 0, 0.035);
+  --cs-on-s4: #0b0b0b; // text inside the yellow fill
+}
+
+html[data-theme="dark"] {
+  --cs-accent: #338ced;
+  --cs-ref: #8c8c8c;
+  --cs-s2: #e76624;
+  --cs-s3: #00a888;
+  --cs-s4: #d28e05;
+  --cs-ink-2: #a3a3a3;
+  --cs-grid: #303030;
+  --cs-axis: #474747;
+  --cs-tile: rgba(255, 255, 255, 0.05);
+  --cs-on-s4: #ffffff;
+}
+
+.cs {
+  h2 {
+    margin-top: 2.75rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .cs-kicker {
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--cs-ink-2);
+    margin: 2.75rem 0 0;
+  }
+
+  .cs-kicker + h2 {
+    margin-top: 0.2rem;
+  }
+
+  .cs-section-lede {
+    color: var(--cs-ink-2);
+    max-width: 46rem;
+  }
+}
+
+.cs-lede {
+  font-size: 1.15rem;
+  line-height: 1.6;
+  max-width: 48rem;
+}
+
+.cs-role {
+  font-size: 0.92rem;
+  color: var(--cs-ink-2);
+}
+
+// Pill links under the lede
+.cs-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.1rem 0 0.9rem;
+
+  a {
+    border: 1px solid var(--global-divider-color);
+    border-radius: 999px;
+    padding: 0.25rem 0.85rem;
+    font-size: 0.88rem;
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      border-color: var(--global-theme-color);
+    }
+  }
+}
+
+// KPI row of stat tiles
+.cs-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+  gap: 0.75rem;
+  margin: 1.5rem 0 0.5rem;
+}
+
+.cs-kpi {
+  background: var(--cs-tile);
+  border-radius: 8px;
+  padding: 0.85rem 1rem 0.8rem;
+
+  .value {
+    font-size: 1.85rem;
+    font-weight: 500;
+    line-height: 1.1;
+  }
+
+  .unit {
+    font-size: 1rem;
+    font-weight: 400;
+    margin-left: 0.15rem;
+  }
+
+  .label {
+    font-size: 0.84rem;
+    line-height: 1.35;
+    color: var(--cs-ink-2);
+    margin-top: 0.3rem;
+  }
+}
+
+// Cards in a row (problem statements, limits / next)
+.cs-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 0.9rem;
+  margin: 1.2rem 0;
+}
+
+.cs-card {
+  background: var(--cs-tile);
+  border-radius: 8px;
+  padding: 1rem 1.1rem;
+  font-size: 0.93rem;
+  line-height: 1.5;
+
+  .title {
+    font-weight: 500;
+    font-size: 1rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .figure {
+    font-size: 1.6rem;
+    font-weight: 500;
+    line-height: 1.1;
+    margin-bottom: 0.3rem;
+  }
+
+  ul {
+    padding-left: 1.1rem;
+    margin: 0.3rem 0 0;
+  }
+
+  li + li {
+    margin-top: 0.3rem;
+  }
+
+  p:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.cs-card.accent {
+  border-top: 3px solid var(--cs-accent);
+}
+
+// Pipeline diagram: numbered steps, arrows between them
+.cs-flow {
+  list-style: none;
+  padding: 0;
+  margin: 1.4rem 0 1.8rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.6rem;
+
+  > li {
+    position: relative;
+    background: var(--cs-tile);
+    border-radius: 8px;
+    border-top: 3px solid var(--cs-accent);
+    padding: 0.85rem 1rem 0.9rem;
+  }
+
+  .step {
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--cs-ink-2);
+  }
+
+  .title {
+    font-weight: 500;
+    margin: 0.15rem 0 0.4rem;
+  }
+
+  .detail {
+    font-size: 0.86rem;
+    line-height: 1.45;
+    color: var(--cs-ink-2);
+
+    ul {
+      padding-left: 1rem;
+      margin: 0;
+    }
+  }
+
+  .out {
+    margin-top: 0.55rem;
+    font-size: 0.82rem;
+    color: var(--global-text-color);
+  }
+
+  > li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -1.25rem;
+    width: 0.7rem;
+    height: 0.7rem;
+    border-right: 2px solid var(--cs-axis);
+    border-bottom: 2px solid var(--cs-axis);
+    transform: translateX(-50%) rotate(45deg);
+  }
+
+  @media (min-width: 768px) {
+    grid-template-columns: repeat(var(--cs-steps, 4), minmax(0, 1fr));
+
+    > li:not(:last-child)::after {
+      left: auto;
+      bottom: auto;
+      right: -1.1rem;
+      top: 50%;
+      transform: translateY(-50%) rotate(-45deg);
+    }
+  }
+}
+
+// Chart frame
+.cs-chart {
+  margin: 1.6rem 0;
+}
+
+.cs-chart-title {
+  font-weight: 500;
+}
+
+.cs-chart-sub {
+  font-size: 0.85rem;
+  color: var(--cs-ink-2);
+  margin-bottom: 0.8rem;
+}
+
+.cs-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.1rem;
+  font-size: 0.82rem;
+  color: var(--cs-ink-2);
+  margin-bottom: 0.6rem;
+
+  .key {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .swatch {
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 2px;
+    background: var(--c);
+  }
+
+  .dotkey {
+    width: 0.65rem;
+    height: 0.65rem;
+    border-radius: 50%;
+    background: var(--c);
+  }
+
+  .linekey {
+    width: 1rem;
+    height: 2px;
+    background: var(--c);
+  }
+}
+
+// Ranked horizontal bars
+.cs-bars {
+  display: grid;
+  grid-template-columns: minmax(7rem, max-content) minmax(0, 1fr);
+  column-gap: 0.75rem;
+  row-gap: 0.4rem;
+  align-items: center;
+  font-size: 0.86rem;
+
+  .name {
+    text-align: right;
+    line-height: 1.2;
+  }
+
+  .track {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 1.1rem;
+  }
+
+  .bar {
+    flex: 0 0 auto;
+    width: calc((100% - 6.5rem) * var(--w));
+    min-width: 2px;
+    height: 14px;
+    border-radius: 0 4px 4px 0;
+    background: var(--cs-accent);
+  }
+
+  .val {
+    color: var(--cs-ink-2);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+// Dumbbell / dot plot on a 0-1 scale (one row per item)
+.cs-dumbbell {
+  display: grid;
+  grid-template-columns: minmax(6.5rem, max-content) minmax(0, 1fr);
+  column-gap: 0.9rem;
+  align-items: center;
+  font-size: 0.86rem;
+
+  .name {
+    text-align: right;
+    line-height: 1.15;
+    padding: 0.35rem 0;
+
+    small {
+      display: block;
+      color: var(--cs-ink-2);
+      font-size: 0.75rem;
+    }
+  }
+
+  .name.mean,
+  .plot.mean {
+    border-top: 1px solid var(--cs-axis);
+    font-weight: 500;
+  }
+
+  .plot {
+    position: relative;
+    height: 100%;
+    min-height: 2.1rem;
+    margin-right: 0.6rem;
+    background-image: linear-gradient(to right, var(--cs-grid) 1px, transparent 1px);
+    background-size: calc(100% / var(--ticks, 4)) 100%;
+  }
+
+  .link {
+    position: absolute;
+    top: 50%;
+    height: 2px;
+    background: var(--cs-axis);
+    left: calc(var(--a) * 100%);
+    width: calc((var(--b) - var(--a)) * 100%);
+    transform: translateY(-50%);
+  }
+
+  .dot {
+    position: absolute;
+    top: 50%;
+    left: calc(var(--x) * 100%);
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--c);
+    box-shadow: 0 0 0 2px var(--global-bg-color);
+    transform: translate(-50%, -50%);
+  }
+
+  .delta {
+    position: absolute;
+    top: 50%;
+    left: calc(var(--x) * 100%);
+    transform: translate(0.55rem, -50%);
+    font-size: 0.75rem;
+    color: var(--cs-ink-2);
+    white-space: nowrap;
+  }
+
+  .delta.left {
+    transform: translate(calc(-100% - 0.55rem), -50%);
+  }
+
+  .axis {
+    position: relative;
+    height: 1.3rem;
+    margin-right: 0.6rem;
+    font-size: 0.72rem;
+    color: var(--cs-ink-2);
+    font-variant-numeric: tabular-nums;
+
+    span {
+      position: absolute;
+      top: 0.2rem;
+      transform: translateX(-50%);
+    }
+  }
+}
+
+// Tall segmented bar (one whole split into parts)
+.cs-seg {
+  display: flex;
+  gap: 2px;
+  height: 28px;
+  margin: 0.2rem 0 0.7rem;
+
+  .part {
+    flex: 0 0 auto;
+    width: calc(var(--w) * (100% - 6px));
+    border-radius: 4px;
+    background: var(--c);
+    color: #ffffff;
+    font-size: 0.78rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    padding-left: 0.45rem;
+    white-space: nowrap;
+  }
+
+  .part.on-yellow {
+    color: var(--cs-on-s4);
+  }
+}
+
+.cs-seg.thin {
+  height: 10px;
+  margin-bottom: 0.5rem;
+
+  .part {
+    padding: 0;
+  }
+}
+
+// Hover/focus tooltip for chart marks (values are also in the table view)
+.cs [data-tip] {
+  cursor: default;
+}
+
+.cs [data-tip]:not(.dot) {
+  position: relative;
+}
+
+.cs [data-tip]:hover::before,
+.cs [data-tip]:focus-visible::before {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  padding: 0.3rem 0.55rem;
+  border-radius: 4px;
+  background: var(--global-text-color);
+  color: var(--global-bg-color);
+  font-size: 0.76rem;
+  font-weight: 400;
+  line-height: 1.3;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.cs .dot[data-tip]:hover,
+.cs .dot[data-tip]:focus-visible {
+  outline: 2px solid var(--global-text-color);
+  outline-offset: 2px;
+}
+
+// Table view behind a disclosure
+.cs-data {
+  margin-top: 0.6rem;
+  font-size: 0.85rem;
+
+  summary {
+    color: var(--cs-ink-2);
+    cursor: pointer;
+  }
+
+  table {
+    margin-top: 0.5rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  th,
+  td {
+    padding: 0.2rem 0.75rem 0.2rem 0;
+    text-align: right;
+  }
+
+  th:first-child,
+  td:first-child {
+    text-align: left;
+  }
+}
+
+// SVG line chart: scrolls sideways on narrow screens rather than shrinking its text
+.cs-svg-wrap {
+  overflow-x: auto;
+}
+
+.cs-svg {
+  width: 100%;
+  min-width: 520px;
+  max-width: 760px;
+  height: auto;
+  overflow: visible;
+  font-size: 12.5px;
+
+  .grid line {
+    stroke: var(--cs-grid);
+    stroke-width: 1;
+  }
+
+  .axis-label {
+    fill: var(--cs-ink-2);
+  }
+
+  .series {
+    fill: none;
+    stroke-width: 2;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+
+  .ref {
+    stroke: var(--cs-ink-2);
+    stroke-width: 1.5;
+    stroke-dasharray: 6 4;
+  }
+
+  .ref-label,
+  .note {
+    fill: var(--global-text-color);
+    font-size: 12.5px;
+  }
+
+  .marker {
+    stroke: var(--global-bg-color);
+    stroke-width: 2;
+  }
+
+  .hit {
+    fill: transparent;
+  }
+
+  .hit:hover + .marker,
+  .hit:focus + .marker {
+    r: 5;
+  }
+}
+
+// Two columns on wide screens
+.cs-cols {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem 2.5rem;
+
+  @media (min-width: 900px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  > * {
+    min-width: 0;
+  }
+}
+
+// Image grid with per-row labels (example strips)
+.cs-strip {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.9rem;
+  margin: 1rem 0;
+
+  figure {
+    margin: 0;
+  }
+
+  .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    font-size: 0.86rem;
+    margin-bottom: 0.3rem;
+
+    .name {
+      font-weight: 500;
+    }
+
+    .nums {
+      color: var(--cs-ink-2);
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  img {
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+    aspect-ratio: 840 / 332;
+  }
+
+  @media (min-width: 900px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.cs-strip-cols {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  font-size: 0.75rem;
+  color: var(--cs-ink-2);
+  text-align: center;
+  margin-top: 0.2rem;
+}
+
+.cs-note {
+  font-size: 0.84rem;
+  color: var(--cs-ink-2);
+}
+
+// Input -> model -> output diagram
+.cs-io {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  align-items: center;
+  margin: 1.2rem 0;
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .chip {
+    border: 1px solid var(--global-divider-color);
+    border-radius: 6px;
+    padding: 0.2rem 0.55rem;
+    font-size: 0.84rem;
+    background: var(--global-bg-color);
+  }
+
+  .box {
+    background: var(--cs-tile);
+    border-radius: 8px;
+    border-top: 3px solid var(--cs-accent);
+    padding: 0.8rem 1rem;
+    font-size: 0.86rem;
+
+    .title {
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    .detail {
+      color: var(--cs-ink-2);
+      margin-top: 0.2rem;
+    }
+  }
+
+  .arrow {
+    justify-self: center;
+    width: 0.7rem;
+    height: 0.7rem;
+    border-right: 2px solid var(--cs-axis);
+    border-bottom: 2px solid var(--cs-axis);
+    transform: rotate(45deg);
+  }
+
+  .label {
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--cs-ink-2);
+    margin-bottom: 0.35rem;
+  }
+
+  @media (min-width: 900px) {
+    grid-template-columns: minmax(0, 1.3fr) auto minmax(0, 1.1fr) auto minmax(0, 1fr);
+
+    .arrow {
+      transform: rotate(-45deg);
+    }
+  }
+}
+
+.cs .cs-subhead {
+  font-size: 1.1rem;
+  font-weight: 500;
+  margin: 1.8rem 0 0.2rem;
+}
+
+// Future work: lanes of planned items, outlined because not yet done
+.cs-roadmap {
+  display: grid;
+  gap: 1.1rem;
+  margin: 1rem 0 1.5rem;
+}
+
+.cs-lane {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.6rem;
+
+  @media (min-width: 768px) {
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    gap: 0.9rem;
+  }
+}
+
+.cs-lane-label {
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cs-ink-2);
+  border-left: 3px solid var(--cs-accent);
+  padding-left: 0.6rem;
+
+  i {
+    color: var(--cs-accent);
+    margin-right: 0.25rem;
+  }
+
+  @media (min-width: 768px) {
+    border-left: 0;
+    border-right: 3px solid var(--cs-accent);
+    padding: 0.9rem 0.8rem 0 0;
+    text-align: right;
+  }
+}
+
+.cs-lane-items {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.9rem;
+
+  @media (min-width: 768px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.cs-plan {
+  border: 1px dashed var(--cs-axis);
+  border-radius: 8px;
+  padding: 0.9rem 1rem;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--cs-ink-2);
+
+  > i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: 50%;
+    background: var(--cs-tile);
+    color: var(--cs-accent);
+    font-size: 0.95rem;
+    margin-bottom: 0.55rem;
+  }
+
+  .title {
+    color: var(--global-text-color);
+    font-weight: 500;
+    margin-bottom: 0.25rem;
+  }
+}
+
+.cs-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-top: 0.65rem;
+
+  span {
+    font-size: 0.75rem;
+    line-height: 1.5;
+    padding: 0 0.55rem;
+    border-radius: 999px;
+    border: 1px solid var(--cs-grid);
+    background: var(--cs-tile);
+    color: var(--global-text-color);
+  }
+
+  span.on {
+    border-color: var(--cs-accent);
+    font-weight: 500;
+  }
+}
+
+// Now / next pipelines: one row of nodes per variant
+.cs-pipes {
+  display: grid;
+  gap: 1rem;
+  margin: 1.2rem 0 0.4rem;
+}
+
+.cs-pipe {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.5rem;
+  align-items: center;
+
+  @media (min-width: 768px) {
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    gap: 0.9rem;
+  }
+}
+
+.cs-pipe-label {
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cs-ink-2);
+
+  span {
+    display: block;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+
+  @media (min-width: 768px) {
+    text-align: right;
+  }
+}
+
+.cs-pipe-row {
+  display: flex;
+  flex-direction: column;
+  gap: 1.3rem;
+
+  @media (min-width: 768px) {
+    flex-direction: row;
+    align-items: stretch;
+    gap: 1.5rem;
+  }
+
+  .node {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: var(--cs-tile);
+    border-radius: 8px;
+    padding: 0.55rem 0.85rem;
+    font-size: 0.88rem;
+    line-height: 1.3;
+
+    span {
+      font-size: 0.78rem;
+      color: var(--cs-ink-2);
+    }
+  }
+
+  .node.strong {
+    font-weight: 500;
+    border-top: 3px solid var(--cs-accent);
+
+    span {
+      font-weight: 400;
+    }
+  }
+
+  .node.out {
+    border: 1px solid var(--cs-accent);
+  }
+
+  .node:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -0.95rem;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-right: 2px solid var(--cs-axis);
+    border-bottom: 2px solid var(--cs-axis);
+    transform: translateX(-50%) rotate(45deg);
+
+    @media (min-width: 768px) {
+      left: auto;
+      bottom: auto;
+      right: -1rem;
+      top: 50%;
+      transform: translateY(-50%) rotate(-45deg);
+    }
+  }
+}
+
+.cs-pipe.next .node {
+  background: transparent;
+  border: 1px dashed var(--cs-axis);
+}
+
+.cs-pipe.next .node.strong {
+  border-top: 3px solid var(--cs-accent);
+}
+
+.cs-pipe.next .node.out {
+  border-color: var(--cs-accent);
+}

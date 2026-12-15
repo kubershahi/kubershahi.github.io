@@ -5,3 +5,5 @@ assets/css/main.scss
 assets/js/search/*.js
 _sass/font-awesome/*.scss
 _scripts/*
+# Case-study pages: hand-laid-out HTML with code samples that Prettier would reflow
+_research/*.md
