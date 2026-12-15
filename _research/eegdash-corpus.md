@@ -1,10 +1,10 @@
 ---
 layout: page
-title: "EEG Foundation Models: EEGDash Corpus"
+title: EEGDash REVE Corpus
 description: "A training-ready public EEG corpus for pretraining foundation models."
 img: assets/img/eegdash-corpus.jpg
 importance: 1
-category:
+category: EEG Foundation Models
 ---
 
 {% assign d = site.data.case_studies.eegdash_corpus %}
@@ -14,13 +14,15 @@ category:
 <p class="cs-lede">
   EEG foundation models are pretrained on tens of thousands of hours of recordings. Most of those hours sit in clinical archives under registration
   or data-use terms, and the public rest is scattered across archives with different formats and licences. We turned the public part of REVE's pretraining
-  data into one training-ready store of 78 datasets that can be selected by name, then pretrained REVE from scratch on it.
+  data into one training-ready store of 78 datasets that can be selected by name, then pretrained REVE from scratch on it. The paper is the first
+  published step: the corpus now includes the gated datasets too, and the work is moving to <a href="#beyond-the-paper">pretraining tooling, larger open corpora and other brain-imaging modalities</a>.
 </p>
 
 <div class="cs-links">
   <a href="https://arxiv.org/abs/2611.06356">Paper (arXiv)</a>
   <a href="https://video.computer.org/BIBM26/6hdzljWzJDUEAfOeem0DkV-S02215-shahi.mp4">Talk at MLESP @ IEEE BIBM 2026</a>
   <a href="https://eegdash.org/corpus/">Corpus page</a>
+  <a href="https://eegdash.org/corpus/reve_full_v0.html">REVE full corpus</a>
   <a href="https://github.com/eegdash/eegdash-corpus">Code</a>
 </div>
 
@@ -249,31 +251,72 @@ x = b["data"][0]
   </div>
 </div>
 
-<p class="cs-kicker">Limits and next steps</p>
-<h2>What this does and doesn't show</h2>
+<p class="cs-kicker">Limits</p>
+<h2>What this release does and doesn't show</h2>
 
 <div class="cs-cards">
   <div class="cs-card">
-    <div class="title">Limits</div>
-    <ul>
-      <li>One recipe, one model. Other models may need different filtering, referencing, normalisation or windowing.</li>
-      <li>One seed on this release, two in the paper: a range, not a distribution, so no claim of statistical equivalence.</li>
-      <li>{{ d.paradigms[0].share }}% memory and cognition; one seizure dataset; no sleep or intracranial EEG.</li>
-    </ul>
+    <div class="title">One recipe, one model</div>
+    Other models may need different filtering, referencing, normalisation or windowing.
   </div>
   <div class="cs-card">
-    <div class="title">Next</div>
-    <ul>
-      <li>Add the public, non-gated EEGDash datasets that REVE's corpus doesn't name, to cover the missing paradigms.</li>
-      <li>A braindecode recipe step, so one set of bytes serves REVE, LaBraM, CBraMod, BIOT and EEGPT.</li>
-      <li>Stream samples from the hosted store, so training no longer needs the 3.75 TB download.</li>
-    </ul>
+    <div class="title">One seed</div>
+    One seed on this release, two in the paper: a range, not a distribution, so no claim of statistical equivalence.
+  </div>
+  <div class="cs-card">
+    <div class="title">A narrow paradigm mix</div>
+    {{ d.paradigms[0].share }}% memory and cognition, one seizure dataset, and no sleep or intracranial EEG.
   </div>
 </div>
 
-<p class="cs-note">
-  The paper describes the first release, eegdash-corpus-v0: 77 datasets and 14,075 hours. The current release, eegdash-corpus-reve-v0, reconverts
-  the same 77 with EEGDash's converter, keeps one copy of recordings that five datasets held twice, and adds Zhou2016 from its original 250 Hz deposit.
-</p>
+<p class="cs-kicker">Beyond the paper</p>
+<h2 id="beyond-the-paper">The paper was the first step</h2>
+<p class="cs-section-lede">Three corpus releases so far. The results above use the second; the third adds the gated datasets.</p>
+
+<ol class="cs-flow" style="--cs-steps: 3">
+  <li>
+    <div class="step">Published · the paper</div>
+    <div class="title">eegdash-corpus-v0</div>
+    <div class="detail">77 datasets and 14,075 hours of REVE's public pretraining data, with REVE pretrained from scratch on it.</div>
+    <div class="out">MLESP @ IEEE BIBM 2026</div>
+  </li>
+  <li>
+    <div class="step">Released · scored on this page</div>
+    <div class="title">eegdash-corpus-reve-v0</div>
+    <div class="detail">The same 77 reconverted with EEGDash's converter, one copy kept of recordings that five datasets held twice, and Zhou2016 added from its original 250 Hz deposit.</div>
+    <div class="out">78 datasets, 13,854 hours</div>
+  </li>
+  <li>
+    <div class="step">Released</div>
+    <div class="title">REVE full corpus v0</div>
+    <div class="detail">Adds the gated datasets to the public ones, for pretraining with EEGDash.</div>
+    <div class="out">89 datasets · <a href="https://eegdash.org/corpus/reve_full_v0.html">details</a></div>
+  </li>
+</ol>
+
+<h3 class="cs-subhead">Future work</h3>
+
+<div class="cs-cards cs-cards-wide">
+  <div class="cs-card planned">
+    <div class="title">Pretraining in EEGDash and braindecode</div>
+    Full pretraining support in the two libraries, from corpus to trained model, without a patched copy of one model's trainer.
+  </div>
+  <div class="cs-card planned">
+    <div class="title">Better recipes</div>
+    Experiments with normalisation, masking and the architecture itself, for performance gains.
+  </div>
+  <div class="cs-card planned">
+    <div class="title">A BCI corpus</div>
+    Collating brain–computer-interface datasets into a training-ready corpus.
+  </div>
+  <div class="cs-card planned">
+    <div class="title">An open-EEG corpus</div>
+    Collating the largest public corpus for training EEG foundation models.
+  </div>
+  <div class="cs-card planned">
+    <div class="title">A multimodal corpus</div>
+    MEG, intracranial EEG, fMRI and fNIRS alongside EEG, for pretraining multimodal brain models.
+  </div>
+</div>
 
 </div>
