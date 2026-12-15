@@ -26,7 +26,7 @@
 @font-face {
   font-family: "Roboto Fallback";
   src: local("Arial");
-  size-adjust: 100.3%;
+  size-adjust: 97.9%; // matches Roboto Light (300), the body weight; Regular would be 99.5%
   ascent-override: 92.77%;
   descent-override: 24.41%;
   line-gap-override: 0%;
