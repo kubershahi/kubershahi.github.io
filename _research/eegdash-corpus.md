@@ -309,7 +309,7 @@ x = b["data"][0]
       <div class="cs-plan">
         <i class="fa-solid fa-brain" aria-hidden="true"></i>
         <div class="title">A BCI corpus</div>
-        Brain–computer-interface datasets, collated into a training-ready corpus.
+        Brain-computer interface (BCI) datasets, collated into a training-ready corpus.
       </div>
       <div class="cs-plan">
         <i class="fa-solid fa-globe" aria-hidden="true"></i>
