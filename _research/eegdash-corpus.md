@@ -3,6 +3,7 @@ layout: page
 title: EEG Foundation Models
 description: "Training-ready EEG corpora and the tooling to pretrain foundation models on them."
 img: assets/img/eegdash-corpus.jpg
+github: https://github.com/eegdash/eegdash-corpus
 importance: 1
 category: Machine Learning
 ---
@@ -289,14 +290,14 @@ x = b["data"][0]
   <li>
     <div class="step">Released · scored on this page</div>
     <div class="title">eegdash-corpus-reve-v0</div>
-    <div class="detail">The same 77 reconverted with EEGDash's converter, one copy kept of recordings that five datasets held twice, and Zhou2016 added from its original 250 Hz deposit.</div>
-    <div class="out">78 datasets, 13,854 hours</div>
+    <div class="detail">The same 77 reconverted with EEGDash's converter, with Zhou2016 and stronger data deduplication checks, replacing eegdash-corpus-v0.</div>
+    <div class="out">78 datasets, 13,854 hours · <a href="https://eegdash.org/corpus/reve_v0.html">More Details</a></div>
   </li>
   <li>
     <div class="step">Released</div>
     <div class="title">REVE full corpus v0</div>
-    <div class="detail">Adds the gated datasets to the public ones, for pretraining with EEGDash.</div>
-    <div class="out">89 datasets · <a href="https://eegdash.org/corpus/reve_full_v0.html">details</a></div>
+    <div class="detail">Adds 11 gated datasets to the 78 public ones, for pretraining with EEGDash.</div>
+    <div class="out">89 datasets · <a href="https://eegdash.org/corpus/reve_full_v0.html">More Details</a></div>
   </li>
 </ol>
 
