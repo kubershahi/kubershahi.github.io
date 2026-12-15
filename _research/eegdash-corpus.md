@@ -4,7 +4,7 @@ title: EEG Foundation Models
 description: "Training-ready EEG corpora and the tooling to pretrain foundation models on them."
 img: assets/img/eegdash-corpus.jpg
 importance: 1
-category:
+category: Machine Learning
 ---
 
 {% assign d = site.data.case_studies.eegdash_corpus %}
