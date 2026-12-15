@@ -1,0 +1,65 @@
+{% comment %}
+  Dot plot of two values per row on a 0..max scale: `ref` (grey) and `main` (accent), joined by a line.
+  rows: hashes with `task`, `paradigm`, the two value fields, optional `mean: true` (drawn last, labelled).
+  ref / main: field names; ref_name / main_name: legend names; max: scale end; ticks: number of tick intervals.
+  The difference is printed only on the mean row and on rows that differ by at least `flag` (default 0.05).
+{% endcomment %}
+{%- assign cs_max = include.max | times: 1.0 -%}
+{%- assign cs_flag = include.flag | default: 0.05 -%}
+{%- assign cs_ticks = include.ticks | default: 3 -%}
+{%- assign cs_dp = include.dp | default: 3 -%}
+<div class="cs-dumbbell" style="--ticks: {{ cs_ticks }}">
+  {%- for cs_r in include.rows -%}
+    {%- assign cs_a = cs_r[include.ref] | divided_by: cs_max | round: 4 -%}
+    {%- assign cs_b = cs_r[include.main] | divided_by: cs_max | round: 4 -%}
+    {%- assign cs_lo = cs_a | at_most: cs_b -%}
+    {%- assign cs_hi = cs_a | at_least: cs_b -%}
+    {%- assign cs_d = cs_r[include.main] | minus: cs_r[include.ref] | round: 3 -%}
+    {%- assign cs_dabs = cs_d | abs -%}
+    <div class="name{% if cs_r.mean %} mean{% endif %}">
+      {{- cs_r.task -}}
+      {%- if cs_r.paradigm != '' -%}
+        <small>{{ cs_r.paradigm }}</small>
+      {%- endif -%}
+    </div>
+    <div class="plot{% if cs_r.mean %} mean{% endif %}">
+      <span class="link" style="--a: {{ cs_lo }}; --b: {{ cs_hi }}"></span>
+      <span
+        class="dot"
+        style="--x: {{ cs_a }}; --c: var(--cs-ref)"
+        tabindex="0"
+        data-tip="{{ cs_r.task }}, {{ include.ref_name }}: {{ cs_r[include.ref] }}"
+      ></span>
+      <span
+        class="dot"
+        style="--x: {{ cs_b }}; --c: var(--cs-accent)"
+        tabindex="0"
+        data-tip="{{ cs_r.task }}, {{ include.main_name }}: {{ cs_r[include.main] }}"
+      ></span>
+      {%- if cs_r.mean or cs_dabs >= cs_flag -%}
+        {%- comment -%} difference with a fixed number of decimals (dp, default 3) {%- endcomment -%}
+        {%- assign cs_scale = 1 -%}
+        {%- for cs_k in (1..cs_dp) -%}
+          {%- assign cs_scale = cs_scale | times: 10 -%}
+        {%- endfor -%}
+        {%- assign cs_n = cs_dabs | times: cs_scale | round -%}
+        {%- assign cs_whole = cs_n | divided_by: cs_scale -%}
+        {%- assign cs_neg_dp = 0 | minus: cs_dp -%}
+        {%- assign cs_frac = cs_n | modulo: cs_scale | prepend: '000000' | slice: cs_neg_dp, cs_dp -%}
+        {%- capture cs_txt -%}{% if cs_d > 0 %}+{% elsif cs_d < 0 %}−{% endif %}{{ cs_whole }}.{{ cs_frac }}{%- endcapture -%}
+        {%- if cs_hi > 0.8 -%}
+          <span class="delta left" style="--x: {{ cs_lo }}">{{ cs_txt }}</span>
+        {%- else -%}
+          <span class="delta" style="--x: {{ cs_hi }}">{{ cs_txt }}</span>
+        {%- endif -%}
+      {%- endif -%}
+    </div>
+  {%- endfor -%}
+  <div></div>
+  <div class="axis" aria-hidden="true">
+    {%- for cs_i in (0..cs_ticks) -%}
+      {%- assign cs_t = cs_max | times: cs_i | divided_by: cs_ticks -%}
+      <span style="left: calc(100% * {{ cs_i }} / {{ cs_ticks }})">{{ cs_t | round: 2 }}</span>
+    {%- endfor -%}
+  </div>
+</div>

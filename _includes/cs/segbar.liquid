@@ -1,0 +1,26 @@
+{% comment %}
+  Tall segmented bar: one whole split into parts (each part's `share` in percent, `slot` 1-4 for its colour).
+  A part prints its share inside only when it is wide enough; every share is in the legend's tooltip and the table view.
+{% endcomment %}
+<div class="cs-seg" role="img" aria-label="{{ include.aria }}">
+  {%- for cs_p in include.parts -%}
+    {%- assign cs_w = cs_p.share | divided_by: 100.0 | round: 4 -%}
+    <span
+      class="part{% if cs_p.slot == 4 %} on-yellow{% endif %}"
+      style="--w: {{ cs_w }}; --c: var({% if cs_p.slot == 1 %}--cs-accent{% else %}--cs-s{{ cs_p.slot }}{% endif %})"
+      tabindex="0"
+      data-tip="{{ cs_p.name }}: {{ cs_p.label }}, {{ cs_p.tip }}"
+    >
+      {%- if cs_p.share >= 8 %}{{ cs_p.share | round }}%{% endif -%}
+    </span>
+  {%- endfor -%}
+</div>
+<div class="cs-legend">
+  {%- for cs_p in include.parts -%}
+    <span class="key"
+      ><span class="swatch" style="--c: var({% if cs_p.slot == 1 %}--cs-accent{% else %}--cs-s{{ cs_p.slot }}{% endif %})"></span>{{ cs_p.name }} (
+      {{- cs_p.datasets -}}
+      )</span
+    >
+  {%- endfor -%}
+</div>
