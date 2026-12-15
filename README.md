@@ -29,9 +29,11 @@ bundle install                        # once, and after Gemfile changes
 
 bundle exec jekyll serve --livereload            # preview at http://127.0.0.1:4000
 JEKYLL_ENV=production bundle exec jekyll build   # the same build CI runs (~20 s)
+npm ci && npx purgecss -c purgecss.config.js     # then, as CI does: drop unused CSS
+python .github/scripts/subset_icon_fonts.py _site # and keep only the icons the site uses
 ```
 
-Differences from the live site: GitHub Pages returns 404 for a folder without an `index.html`, but the local server doesn't, so test links with the link checker below. CI also runs PurgeCSS (`npx purgecss -c purgecss.config.js` after a production build) to shrink `main.css`.
+Differences from the live site: GitHub Pages returns 404 for a folder without an `index.html`, but the local server doesn't, so test links with the link checker below. The last two steps only shrink files; skip them for a quick preview.
 
 Check links the way CI does (after a production build):
 
@@ -43,7 +45,7 @@ lychee --no-progress --root-dir "$PWD/_site" --index-files index.html \
 
 ## Deploy
 
-A push to `main` runs `.github/workflows/deploy.yml`. It builds the site, purges unused CSS and publishes `_site` to the `gh-pages` branch, which GitHub Pages serves (`.nojekyll` stops Pages from running Jekyll a second time). Pull requests run the same build without publishing. After each deploy, `broken-links-site.yml` checks local and external links.
+A push to `main` runs `.github/workflows/deploy.yml`. It builds the site, purges unused CSS, shrinks the icon fonts to the icons in use and publishes `_site` to the `gh-pages` branch, which GitHub Pages serves (`.nojekyll` stops Pages from running Jekyll a second time). Pull requests run the same build without publishing. After each deploy, `broken-links-site.yml` checks local and external links.
 
 ## License
 

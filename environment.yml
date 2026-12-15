@@ -12,5 +12,10 @@ dependencies:
   - make
   - pkg-config
   - imagemagick # jekyll-imagemagick: responsive WebP images
-  - nodejs>=20 # JS runtime for terser; purgecss and prettier via npx
+  - nodejs>=20 # JS runtime for terser; purgecss and prettier via npm ci + npx
   - lychee # link checker, same tool as CI
+  - actionlint # checks .github/workflows
+  - pip
+  - pip:
+      - fonttools==4.69.1 # shrink icon fonts (.github/scripts/subset_icon_fonts.py), same pins as CI
+      - brotli==1.2.1

@@ -33,6 +33,10 @@ jobs:
         with:
           node-version: lts/*
           cache: npm
+      - name: Setup Python 🐍
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
       - name: Install and Build 🔧
         run: |
           sudo apt-get update && sudo apt-get install -y imagemagick
@@ -42,6 +46,11 @@ jobs:
         run: |
           npm ci # PurgeCSS at the version pinned in package-lock.json
           npx purgecss -c purgecss.config.js
+      - name: Shrink icon fonts 🔤
+        run: |
+          # keep only the icons left in the purged CSS (Font Awesome 271 KB -> ~3 KB)
+          pip install fonttools==4.69.1 brotli==1.2.1
+          python .github/scripts/subset_icon_fonts.py _site
       - name: Upload site 📦
         if: github.event_name != 'pull_request'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
