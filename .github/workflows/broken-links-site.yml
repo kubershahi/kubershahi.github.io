@@ -1,21 +1,33 @@
 name: Check for broken links on site
 
 on:
+  # after each deploy of main (not after PR builds, which publish nothing)
   workflow_run:
     workflows: [Deploy site]
     types: [completed]
+  # weekly, to catch link rot on external sites between deploys
+  schedule:
+    - cron: "0 15 * * 1" # Mondays 15:00 UTC (7-8 am Pacific)
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   check-links-on-site:
     # https://docs.github.com/en/actions/using-workflows/events-that-trigger-workflows#running-a-workflow-based-on-the-conclusion-of-another-workflow
-    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    if: ${{ github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event != 'pull_request') }}
     # available images: https://github.com/actions/runner-images#available-images
     runs-on: ubuntu-latest
     steps:
       - name: Checkout 🛎️
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # the commit that was just deployed (main's head for schedule and manual runs)
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          persist-credentials: false
       - name: Setup Ruby
-        uses: ruby/setup-ruby@v1
+        uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
         with:
           ruby-version: "3.4" # latest 3.4.x, same as deploy.yml
           bundler-cache: true
@@ -24,12 +36,8 @@ jobs:
           sudo apt-get update && sudo apt-get install -y imagemagick
           export JEKYLL_ENV=production
           bundle exec jekyll build
-      - name: Purge unused CSS 🧹
-        run: |
-          npm install -g purgecss
-          purgecss -c purgecss.config.js
       - name: Link Checker 🔗
-        uses: lycheeverse/lychee-action@v2.9.0
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
         with:
           fail: true
           # Checks local and external links (sites that block bots are listed in .lycheeignore).

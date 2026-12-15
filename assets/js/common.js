@@ -1,21 +1,18 @@
 $(document).ready(function () {
-  // add toggle functionality to abstract, award and bibtex buttons
-  $("a.abstract").click(function () {
-    $(this).parent().parent().find(".abstract.hidden").toggleClass("open");
-    $(this).parent().parent().find(".award.hidden.open").toggleClass("open");
-    $(this).parent().parent().find(".bibtex.hidden.open").toggleClass("open");
+  // add toggle functionality to abstract, award and bibtex buttons:
+  // open the clicked panel, close the others, and keep aria-expanded in sync
+  ["abstract", "award", "bibtex"].forEach(function (kind) {
+    $(".links button." + kind).click(function () {
+      var entry = $(this).parent().parent();
+      ["abstract", "award", "bibtex"].forEach(function (other) {
+        var panel = entry.find("div." + other + ".hidden");
+        var open = other === kind ? !panel.hasClass("open") : false;
+        panel.toggleClass("open", open);
+        entry.find(".links button." + other).attr("aria-expanded", open ? "true" : "false");
+      });
+    });
   });
-  $("a.award").click(function () {
-    $(this).parent().parent().find(".abstract.hidden.open").toggleClass("open");
-    $(this).parent().parent().find(".award.hidden").toggleClass("open");
-    $(this).parent().parent().find(".bibtex.hidden.open").toggleClass("open");
-  });
-  $("a.bibtex").click(function () {
-    $(this).parent().parent().find(".abstract.hidden.open").toggleClass("open");
-    $(this).parent().parent().find(".award.hidden.open").toggleClass("open");
-    $(this).parent().parent().find(".bibtex.hidden").toggleClass("open");
-  });
-  $("a").removeClass("waves-effect waves-light");
+  $("a, .links button").removeClass("waves-effect waves-light");
 
   // bootstrap-toc
   if ($("#toc-sidebar").length) {

@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Gamified Kanban Board
-description: "A gamified Kanban board for team task management (team project)."
+description: "A gamified Kanban board for personal task tracking (team project)."
 img: assets/img/gamified-kanban.jpg
 importance: 1
 category: Software Engineering
