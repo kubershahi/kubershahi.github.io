@@ -1,0 +1,73 @@
+{% comment %}
+  Training curve of the HCP error-map U-Net: training and validation masked MAE per epoch,
+  with the test MAE as a reference line. Data: site.data.case_studies.uq (train, val).
+  Plot area: x 48..620 for epochs 0..75, y 228..16 for MAE 0.2..1.0.
+{% endcomment %}
+{%- assign cs_uq = site.data.case_studies.uq -%}
+{%- capture train_pts -%}
+  {%- for cs_p in cs_uq.train -%}
+    {%- assign cs_x = cs_p[0] | times: 7.6267 | plus: 48 | round: 1 -%}
+    {%- assign cs_yy = cs_p[1] | minus: 0.2 | times: 265 -%}
+    {%- assign cs_y = 228 | minus: cs_yy | round: 1 -%}
+    {{ cs_x }},{{ cs_y }}{% unless forloop.last %}{{ ' ' }}{% endunless %}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- capture val_pts -%}
+  {%- for cs_p in cs_uq.val -%}
+    {%- assign cs_x = cs_p[0] | times: 7.6267 | plus: 48 | round: 1 -%}
+    {%- assign cs_yy = cs_p[1] | minus: 0.2 | times: 265 -%}
+    {%- assign cs_y = 228 | minus: cs_yy | round: 1 -%}
+    {{ cs_x }},{{ cs_y }}{% unless forloop.last %}{{ ' ' }}{% endunless %}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- assign cs_best = cs_uq.val | first -%}
+{%- for cs_p in cs_uq.val -%}
+  {%- if cs_p[1] < cs_best[1] -%}{%- assign cs_best = cs_p -%}{%- endif -%}
+{%- endfor -%}
+{%- assign cs_bx = cs_best[0] | times: 7.6267 | plus: 48 | round: 1 -%}
+{%- assign cs_byy = cs_best[1] | minus: 0.2 | times: 265 -%}
+{%- assign cs_by = 228 | minus: cs_byy | round: 1 -%}
+{%- assign cs_tyy = 0.338 | minus: 0.2 | times: 265 -%}
+{%- assign cs_ty = 228 | minus: cs_tyy | round: 1 -%}
+<div class="cs-legend">
+  <span class="key"><span class="linekey" style="--c: var(--cs-accent)"></span>validation (every 3 epochs)</span>
+  <span class="key"><span class="linekey" style="--c: var(--cs-ref)"></span>training</span>
+</div>
+<svg class="cs-svg" viewBox="0 0 640 266" role="img" aria-labelledby="uq-curve-title uq-curve-desc">
+  <title id="uq-curve-title">Masked MAE per epoch, training and validation</title>
+  <desc id="uq-curve-desc">
+    Both curves fall from about 0.9 and 0.78 voxels to about 0.3. The best validation MAE is {{ cs_best[1] | round: 3 }} at epoch {{ cs_best[0] }};
+    the test MAE of the selected model is 0.338.
+  </desc>
+  <g class="grid">
+    {%- for cs_t in (0..4) -%}
+      {%- assign cs_v = cs_t | times: 0.2 | plus: 0.2 -%}
+      {%- assign cs_yy = cs_v | minus: 0.2 | times: 265 -%}
+      {%- assign cs_y = 228 | minus: cs_yy -%}
+      <line x1="48" x2="620" y1="{{ cs_y }}" y2="{{ cs_y }}"></line>
+      <text class="axis-label" x="40" y="{{ cs_y | plus: 4 }}" text-anchor="end">{{ cs_v | round: 1 }}</text>
+    {%- endfor -%}
+  </g>
+  {%- for cs_e in (0..5) -%}
+    {%- assign cs_ep = cs_e | times: 15 -%}
+    {%- assign cs_x = cs_ep | times: 7.6267 | plus: 48 | round: 1 -%}
+    <text class="axis-label" x="{{ cs_x }}" y="246" text-anchor="middle">{{ cs_ep }}</text>
+  {%- endfor -%}
+  <text class="axis-label" x="334" y="263" text-anchor="middle">epoch</text>
+  <text class="axis-label" x="48" y="4">MAE (voxels)</text>
+  <line class="ref" x1="48" x2="620" y1="{{ cs_ty }}" y2="{{ cs_ty }}"></line>
+  <text class="ref-label" x="54" y="{{ cs_ty | plus: 17 }}">test MAE of the kept checkpoint: 0.338</text>
+  <polyline class="series" style="stroke: var(--cs-ref)" points="{{ train_pts | strip }}"></polyline>
+  <polyline class="series" style="stroke: var(--cs-accent)" points="{{ val_pts | strip }}"></polyline>
+  {%- for cs_p in cs_uq.val -%}
+    {%- assign cs_x = cs_p[0] | times: 7.6267 | plus: 48 | round: 1 -%}
+    {%- assign cs_yy = cs_p[1] | minus: 0.2 | times: 265 -%}
+    {%- assign cs_y = 228 | minus: cs_yy | round: 1 -%}
+    <circle class="hit" cx="{{ cs_x }}" cy="{{ cs_y }}" r="11" tabindex="0">
+      <title>Epoch {{ cs_p[0] }}: validation MAE {{ cs_p[1] | round: 3 }}, Pearson r {{ cs_p[2] | round: 3 }}</title></circle
+    ><circle class="marker" cx="{{ cs_x }}" cy="{{ cs_y }}" r="3" style="fill: var(--cs-accent)"></circle>
+  {%- endfor -%}
+  <circle class="marker" cx="{{ cs_bx }}" cy="{{ cs_by }}" r="5" style="fill: var(--cs-accent)"></circle>
+  <text class="note" x="{{ cs_bx }}" y="{{ cs_by | minus: 30 }}" text-anchor="end">best validation: {{ cs_best[1] | round: 3 }} at epoch {{ cs_best[0] }}</text>
+  <line x1="{{ cs_bx }}" x2="{{ cs_bx }}" y1="{{ cs_by | minus: 26 }}" y2="{{ cs_by | minus: 8 }}" style="stroke: var(--cs-ink-2); stroke-width: 1"></line>
+</svg>

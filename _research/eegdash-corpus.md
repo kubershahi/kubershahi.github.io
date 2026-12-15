@@ -7,63 +7,269 @@ importance: 1
 category:
 ---
 
-**In short.** EEG foundation models are pretrained on tens of thousands of hours of recordings, much of it in clinical archives that can't be redistributed, while the public rest is scattered across archives with different formats and licences. We rebuilt the 77 redistributable public datasets of the REVE foundation model's pretraining corpus (14,075 hours, 7,272 subjects) as one checksummed store, in which every dataset keeps its licence and can be selected by name. Then we retrained REVE-Base from scratch on it. With the encoder frozen, the retrained model scores 0.331 against the released model's 0.333, a gap smaller than the spread between our two pretraining runs.
+{% assign d = site.data.case_studies.eegdash_corpus %}
 
-[Paper (arXiv)](https://arxiv.org/abs/2611.06356) · [Talk at MLESP @ IEEE BIBM 2026](https://video.computer.org/BIBM26/6hdzljWzJDUEAfOeem0DkV-S02215-shahi.mp4) · [Corpus page](https://eegdash.org/corpus/) · [Code](https://github.com/eegdash/eegdash-corpus)
+<div class="cs">
 
-I'm the first author, with Bruno Aristimunha and Arnaud Delorme. I built the conversion pipeline and the store on [EEGDash](https://eegdash.org/) and [braindecode](https://braindecode.org/stable/index.html), and validated the store by pretraining.
+<p class="cs-lede">
+  EEG foundation models are pretrained on tens of thousands of hours of recordings. Most of those hours sit in clinical archives that can't be
+  shared, and the public rest is scattered across archives with different formats and licences. We turned the public part of REVE's pretraining
+  data into one training-ready store of 78 datasets that can be selected by name, then pretrained REVE from scratch on it.
+</p>
 
-## The problem
+<div class="cs-links">
+  <a href="https://arxiv.org/abs/2611.06356">Paper (arXiv)</a>
+  <a href="https://video.computer.org/BIBM26/6hdzljWzJDUEAfOeem0DkV-S02215-shahi.mp4">Talk at MLESP @ IEEE BIBM 2026</a>
+  <a href="https://eegdash.org/corpus/">Corpus page</a>
+  <a href="https://github.com/eegdash/eegdash-corpus">Code</a>
+</div>
 
-- The largest clinical EEG archives restrict redistribution. Four of them hold over 80% of the hours REVE was trained on.
-- Public datasets are scattered. Archives differ in access paths, file formats, channel names, sampling rates and montages, and every recording has to be fetched, read, resampled, filtered, segmented and licence-checked before training.
-- So groups assemble their corpora by hand from tables of sources. Models pooling 106 to 521 datasets release code and weights but no processed data. REVE's release card does provide a processed copy of 70 public datasets, but auditing that conversion, or a dataset's terms, still requires the raw archives.
+<p class="cs-role">
+  First author, with Bruno Aristimunha and Arnaud Delorme. I built the conversion pipeline and the store on
+  <a href="https://eegdash.org/">EEGDash</a> and <a href="https://braindecode.org/stable/index.html">braindecode</a>, and validated it by pretraining.
+</p>
 
-## What we built
+<div class="cs-kpis">
+  <div class="cs-kpi"><div class="value">78</div><div class="label">public datasets: 56 OpenNeuro, 22 NEMAR</div></div>
+  <div class="cs-kpi"><div class="value">13,854</div><div class="label">hours of EEG at 200 Hz</div></div>
+  <div class="cs-kpi"><div class="value">7,268</div><div class="label">subjects in 39,096 sessions</div></div>
+  <div class="cs-kpi"><div class="value">6.16<span class="unit">B</span></div><div class="label">tokens per epoch, 4.97 M ten-second samples</div></div>
+  <div class="cs-kpi"><div class="value">3.75<span class="unit">TB</span></div><div class="label">in 758 Zarr buckets, each with its licence</div></div>
+</div>
 
-- **Scope.** The 76 redistributable datasets named in REVE's paper plus one more on its release card, all meeting REVE's 200 Hz input: 77 datasets (56 from OpenNeuro, 21 from NEMAR), 6.21 billion tokens per epoch.
-- **One recipe, nothing added.** Each recording is fetched as deposited and converted once with REVE's own preprocessing: keep the channels REVE has electrode positions for, band-pass 0.5–99.5 Hz, resample to 200 Hz, and store float32 microvolts with per-session statistics for z-scoring at load time.
-- **A store you can audit.** 632 Zarr buckets, one per dataset and channel set, about 3.8 TB with lossless compression, published as a gated [Hugging Face dataset](https://huggingface.co/datasets/EEGDash/eegdash-corpus-v0) (an account accepts the datasets' terms before downloading). A SHA-256 list ships with the store. Every bucket carries its dataset's licence, so any subset can be selected by name; the 75 datasets under CC0, CC-BY or CC-BY-SA hold 98.7% of the hours.
-- **Raw files by name.** Through EEGDash, the same name also fetches the source recordings as deposited, checked against their SHA-256 hashes. This corpus interface is in EEGDash's development version, installed from GitHub (see the [corpus README](https://github.com/eegdash/eegdash-corpus)).
+<p class="cs-kicker">The problem</p>
+<h2>Public EEG isn't training-ready</h2>
 
-```python
-from eegdash import EEGDashCorpus
-
-corpus = EEGDashCorpus("eegdash-corpus-v0")
-# fetch the raw files of all 77 datasets
-corpus.download()
-for raw in corpus.records():
-    ...
-```
-
-<div class="row justify-content-center mt-3">
-  <div class="col-12">
-    {% include figure.liquid path="assets/img/publication_preview/eegdash-corpus.png" sizes="(min-width: 930px) 900px, 95vw" class="img-fluid rounded z-depth-1" zoomable=true alt="Corpus composition: the 77 datasets by paradigm, subjects, hours and tokens, and hours against channels per dataset" %}
+<div class="cs-cards">
+  <div class="cs-card accent">
+    <div class="figure">&gt; 80%</div>
+    <div class="title">of REVE's hours can't be shared</div>
+    Four clinical archives, released under registration or data-use agreements, hold about 50,000 of the 61,415 hours REVE was trained on.
+  </div>
+  <div class="cs-card accent">
+    <div class="figure">5</div>
+    <div class="title">ways public archives differ</div>
+    Access paths, file formats, channel names, sampling rates and montages. Every recording has to be fetched, read, resampled, filtered, segmented
+    and licence-checked before training.
+  </div>
+  <div class="cs-card accent">
+    <div class="figure">106–521</div>
+    <div class="title">datasets pooled, no processed data</div>
+    Recent models release code and weights but not the data they trained on. REVE ships a processed copy, but auditing that conversion or a
+    dataset's terms still needs the raw archives.
   </div>
 </div>
-<div class="caption">
-  The corpus, from the paper (Fig. 2): (a) the 77 datasets by paradigm, then their share of subjects, hours and tokens; one dataset, PEERS, holds 65% of the hours. (b) Hours against channels for each dataset, with filled markers for CC0 and open markers for other open licences.
+
+<p class="cs-kicker">Approach</p>
+<h2>From archive to training batch, by name</h2>
+<p class="cs-section-lede">Every recording is converted once with REVE's own recipe, nothing added, and lands in a bucket that carries its dataset's licence.</p>
+
+<ol class="cs-flow" style="--cs-steps: 4">
+  <li>
+    <div class="step">1 · Resolve</div>
+    <div class="title">78 datasets by name</div>
+    <div class="detail">REVE's public datasets resolved to deposits in the EEGDash catalogue. The 12 whose rights forbid redistribution are left out.</div>
+    <div class="out">Raw files, each checked against its SHA-256</div>
+  </li>
+  <li>
+    <div class="step">2 · Convert</div>
+    <div class="title">REVE's recipe, nothing added</div>
+    <div class="detail">
+      <ul>
+        <li>EEG channels with known positions</li>
+        <li>band-pass 0.5–99.5 Hz</li>
+        <li>resample to 200 Hz</li>
+        <li>float32 µV, per-session mean and SD</li>
+      </ul>
+    </div>
+    <div class="out">10-s samples of 2,000 time points</div>
+  </li>
+  <li>
+    <div class="step">3 · Store</div>
+    <div class="title">758 Zarr buckets</div>
+    <div class="detail">One bucket per dataset and channel set. Licence and electrode positions travel with it; every file has a SHA-256.</div>
+    <div class="out">3.75 TB, served by EEGDash</div>
+  </li>
+  <li>
+    <div class="step">4 · Train</div>
+    <div class="title">Pick datasets, pretrain</div>
+    <div class="detail">Select or exclude datasets by id. A patched Zarr loader lets REVE's own trainer read the store directly.</div>
+    <div class="out">REVE-Base on 16 GPUs in 28 h 42 min</div>
+  </li>
+</ol>
+
+<div class="cs-cols">
+  <div>
+    <div class="cs-chart-title">Fetch the raw recordings by name</div>
+    <div class="cs-chart-sub">EEGDash development version, installed from GitHub</div>
+
+{% highlight python %}
+from eegdash import EEGDashCorpus
+
+corpus = EEGDashCorpus(
+    "eegdash-corpus-reve-v0",
+    cache_dir="eegdash-cache",
+)
+corpus.download()
+corpus.verify(level="hash")
+{% endhighlight %}
+
+  </div>
+  <div>
+    <div class="cs-chart-title">Read a training sample from the store</div>
+    <div class="cs-chart-sub">One bucket: one dataset, one channel set</div>
+
+{% highlight python %}
+import zarr
+
+root = zarr.open("eegdash-corpus-reve-v0.zarr")
+b = root["0"]
+b.attrs["dataset"], b.attrs["licence"]
+# one 10-s sample: (2000, channels), µV
+x = b["data"][0]
+{% endhighlight %}
+
+  </div>
 </div>
 
-## Does it actually pretrain a foundation model?
+<p class="cs-kicker">What's in it</p>
+<h2>Mostly memory and cognition, mostly CC0</h2>
 
-We trained REVE-Base (69 M parameters) twice from scratch with REVE's released trainer, patched only for loading, seeding, logging and resuming: 17 epochs, seeds 2 and 3, taking 23.5 hours on 16 A40 GPUs and 29.7 hours on 16 V100 GPUs. Both models were scored on seven public tasks from OpenEEGBench (motor imagery on two datasets, imagined speech, emotion, clinical resting state, mental arithmetic and seizure detection) in chance-adjusted balanced accuracy, where 0 is chance. Sleep staging was left out because the corpus holds no sleep recordings.
+<div class="cs-cols">
+  <div class="cs-chart">
+    <div class="cs-chart-title">Hours by paradigm</div>
+    <div class="cs-chart-sub">One study, PEERS, holds {{ d.largest.share }}% of all hours.</div>
+    {% include cs/bars.liquid rows=d.paradigms key="hours" name="name" %}
+    <details class="cs-data">
+      <summary>Show the numbers</summary>
+      <table>
+        <tr><th>Paradigm</th><th>Datasets</th><th>Hours</th><th>Share</th></tr>
+        {% for r in d.paradigms %}<tr><td>{{ r.name }}</td><td>{{ r.datasets }}</td><td>{{ r.label }}</td><td>{{ r.share }}%</td></tr>{% endfor %}
+      </table>
+    </details>
+  </div>
+  <div class="cs-chart">
+    <div class="cs-chart-title">Hours by licence</div>
+    <div class="cs-chart-sub">Each dataset keeps its own licence; the number of datasets is in brackets.</div>
+    {% include cs/segbar.liquid parts=d.licences aria="Hours by licence: CC0 79.8%, CC-BY-SA 15.8%, CC-BY 3.0%, GPL-3.0 and CC-BY-NC 1.3%" %}
+    <details class="cs-data">
+      <summary>Show the numbers</summary>
+      <table>
+        <tr><th>Licence</th><th>Datasets</th><th>Hours</th><th>Share</th></tr>
+        {% for r in d.licences %}<tr><td>{{ r.name }}</td><td>{{ r.datasets }}</td><td>{{ r.label }}</td><td>{{ r.share }}%</td></tr>{% endfor %}
+      </table>
+    </details>
+    <div class="cs-card" style="margin-top: 1.2rem">
+      <div class="title">What the mix means for training</div>
+      <ul>
+        <li>The whole store obliges attribution for every dataset, share-alike for 12, GPL-3.0 terms for one and non-commercial use for one.</li>
+        <li>
+          Memory and cognition is {{ d.paradigms[0].share }}% of the hours, with one seizure dataset and no sleep or intracranial recordings. Seizure detection
+          is also where the frozen encoder trails most (below).
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
 
-| Model                             | Frozen encoder (linear probe) | Fine-tuned |
-| --------------------------------- | ----------------------------: | ---------: |
-| REVE-Base as released\*           |                         0.333 |      0.325 |
-| REVE-Base retrained on the corpus |                         0.331 |      0.273 |
-| Untrained encoder                 |                         0.200 |      0.205 |
+<p class="cs-kicker">Results</p>
+<h2>Does it pretrain a foundation model?</h2>
+<p class="cs-section-lede">
+  REVE-Base (69 M parameters), pretrained from scratch on the latest release (seed 1, 17 epochs, 16 V100 GPUs, 28 h 42 min) and scored on seven
+  public OpenEEGBench tasks against the released REVE-Base. Scores are chance-adjusted balanced accuracy, where 0 is chance.
+</p>
 
-\* Published scores on six tasks; for CHB-MIT, which the leaderboard doesn't score, our run of the released weights through the same pipeline. Scores are means over the seven tasks.
-{: .small }
+<div class="cs-cards">
+  <div class="cs-card accent">
+    <div class="title">Frozen encoder (linear probe)</div>
+    <div class="figure">0.317 <span class="cs-note">vs 0.333 released</span></div>
+    <ul>
+      <li>The paper's two runs on the earlier 77-dataset release: 0.331</li>
+      <li>Untrained encoder: 0.200 (paper)</li>
+    </ul>
+  </div>
+  <div class="cs-card accent">
+    <div class="title">Fine-tuned</div>
+    <div class="figure">0.280 <span class="cs-note">vs 0.325 released</span></div>
+    <ul>
+      <li>The paper's two runs on the earlier release: 0.273</li>
+      <li>Released weights rerun through this scoring pipeline: 0.301 (paper)</li>
+    </ul>
+  </div>
+</div>
 
-- **Frozen, it matches.** 0.331 against 0.333 is a difference of 0.002, inside the 0.013 spread between our two seeds.
-- **Fine-tuned, part of the gap is the scoring pipeline.** The 0.052 gap exceeds the 0.027 spread between seeds. Rerun through the same fine-tuning schedule, the released weights score 0.301, which leaves 0.028 like for like. The paper names two candidate explanations that our data can't separate: the released model's larger clinical corpus, or a fine-tuning schedule that favours the released weights.
+<div class="cs-legend">
+  <span class="key"><span class="dotkey" style="--c: var(--cs-ref)"></span>released REVE-Base</span>
+  <span class="key"><span class="dotkey" style="--c: var(--cs-accent)"></span>pretrained on the corpus</span>
+  <span class="key">labels: difference, shown where it is 0.05 or more</span>
+</div>
 
-## Limits, and what's next
+<div class="cs-cols">
+  <div class="cs-chart">
+    <div class="cs-chart-title">Frozen encoder, per task</div>
+    {% include cs/dumbbell.liquid rows=d.probe ref="released" main="corpus" ref_name="released" main_name="corpus" max=0.75 ticks=3 %}
+  </div>
+  <div class="cs-chart">
+    <div class="cs-chart-title">Fine-tuned, per task</div>
+    {% include cs/dumbbell.liquid rows=d.finetune ref="released" main="corpus" ref_name="released" main_name="corpus" max=0.75 ticks=3 %}
+  </div>
+</div>
 
-- One recipe and one model. Two seeds bound run-to-run variation by a range, not a distribution, so this is not a claim of statistical equivalence.
-- Memory and cognition make up 69% of the hours, with one seizure dataset and no sleep or intracranial recordings.
-- Next: add the public, non-gated EEGDash datasets that REVE's corpus doesn't name; a braindecode recipe step so one set of bytes can serve REVE, LaBraM, CBraMod, BIOT and EEGPT; and streaming samples from the hosted store, so training no longer needs the full local download.
-- The current release, `eegdash-corpus-reve-v0`, holds 78 datasets. It adds Zhou2016 (motor imagery) from NEMAR's original 250 Hz deposit, which the paper left out because the copy REVE listed is a 100 Hz version. It was also reconverted with the duplicated recordings in five datasets removed, so it holds 13,854 hours.
+<details class="cs-data">
+  <summary>Show the numbers</summary>
+  <table>
+    <tr><th>Task</th><th>Paradigm</th><th>Probe, released</th><th>Probe, corpus</th><th>Fine-tuned, released</th><th>Fine-tuned, corpus</th></tr>
+    {% for r in d.probe %}{% assign f = d.finetune[forloop.index0] %}<tr><td>{{ r.task }}</td><td>{{ r.paradigm }}</td><td>{{ r.released }}</td><td>{{ r.corpus }}</td><td>{{ f.released }}</td><td>{{ f.corpus }}</td></tr>{% endfor %}
+  </table>
+  <p class="cs-note">
+    Released scores are the OpenEEGBench leaderboard's; CHB-MIT, which the leaderboard doesn't score, is the released weights run through the same
+    scoring. Each cell is the mean of three scoring seeds.
+  </p>
+</details>
+
+<div class="cs-cards">
+  <div class="cs-card">
+    <div class="title">Frozen, the gap is one task</div>
+    The corpus-trained encoder wins 4 of 7 tasks. Seizure detection (CHB-MIT) alone accounts for 0.024 of the 0.016 mean gap: without it, the
+    corpus encoder averages 0.310 against 0.300. CHB-MIT also varies most between runs (SD 0.18–0.28 in the paper).
+  </div>
+  <div class="cs-card">
+    <div class="title">Fine-tuned, one task carries most of it</div>
+    Mental arithmetic (Zyma) drops from 0.323 to 0.127 and accounts for 0.028 of the 0.045 mean gap. On the other six tasks the corpus encoder
+    averages 0.306 against 0.325.
+  </div>
+  <div class="cs-card">
+    <div class="title">Read with care</div>
+    This is one seed, with different optimiser betas from the paper's runs. In the paper, rerunning the released weights through the same
+    fine-tuning schedule gave 0.301, not the published 0.325, so part of any fine-tuning gap is the scoring pipeline.
+  </div>
+</div>
+
+<p class="cs-kicker">Limits and next steps</p>
+<h2>What this does and doesn't show</h2>
+
+<div class="cs-cards">
+  <div class="cs-card">
+    <div class="title">Limits</div>
+    <ul>
+      <li>One recipe, one model. Other models may need different filtering, referencing, normalisation or windowing.</li>
+      <li>One seed on this release, two in the paper: a range, not a distribution, so no claim of statistical equivalence.</li>
+      <li>{{ d.paradigms[0].share }}% memory and cognition; one seizure dataset; no sleep or intracranial EEG.</li>
+    </ul>
+  </div>
+  <div class="cs-card">
+    <div class="title">Next</div>
+    <ul>
+      <li>Add the public, non-gated EEGDash datasets that REVE's corpus doesn't name, to cover the missing paradigms.</li>
+      <li>A braindecode recipe step, so one set of bytes serves REVE, LaBraM, CBraMod, BIOT and EEGPT.</li>
+      <li>Stream samples from the hosted store, so training no longer needs the 3.75 TB download.</li>
+    </ul>
+  </div>
+</div>
+
+<p class="cs-note">
+  The paper describes the first release, eegdash-corpus-v0: 77 datasets and 14,075 hours. The current release, eegdash-corpus-reve-v0, reconverts
+  the same 77 with EEGDash's converter, keeps one copy of recordings that five datasets held twice, and adds Zhou2016 at its original 250 Hz.
+</p>
+
+</div>

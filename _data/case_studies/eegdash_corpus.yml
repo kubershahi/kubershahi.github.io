@@ -1,0 +1,39 @@
+# EEGDash Corpus case study (/research/eegdash-corpus/).
+# Corpus numbers: eegdash-corpus-reve-v0, from github.com/eegdash/eegdash-corpus
+# (corpus/eegdash-corpus-reve-v0.csv and README, fetched 2026-12-14). Scores: README section 1, Results.
+total_hours: 13853.5
+largest: { name: PEERS, hours: 9110.8, share: 65.8 }
+paradigms: # hours of 200 Hz EEG by paradigm, largest first
+  - { name: "memory & cognition", datasets: 5, hours: 9658.9, share: 69.7, label: "9,659 h", tip: "5 datasets, 69.7% of hours" }
+  - { name: "development (rest & tasks)", datasets: 9, hours: 1694.0, share: 12.2, label: "1,694 h", tip: "9 datasets, 12.2% of hours" }
+  - { name: "perception & emotion", datasets: 20, hours: 671.0, share: 4.8, label: "671 h", tip: "20 datasets, 4.8% of hours" }
+  - { name: "clinical routine EEG", datasets: 1, hours: 489.0, share: 3.5, label: "489 h", tip: "1 dataset, 3.5% of hours" }
+  - { name: "BCI (MI & P300)", datasets: 16, hours: 405.7, share: 2.9, label: "406 h", tip: "16 datasets, 2.9% of hours" }
+  - { name: "resting & consciousness", datasets: 9, hours: 318.6, share: 2.3, label: "319 h", tip: "9 datasets, 2.3% of hours" }
+  - { name: "auditory & language", datasets: 6, hours: 312.2, share: 2.3, label: "312 h", tip: "6 datasets, 2.3% of hours" }
+  - { name: "seizure", datasets: 1, hours: 141.0, share: 1.0, label: "141 h", tip: "1 dataset, 1.0% of hours" }
+  - { name: "learning & reward", datasets: 9, hours: 119.9, share: 0.9, label: "120 h", tip: "9 datasets, 0.9% of hours" }
+  - { name: "SSVEP", datasets: 2, hours: 43.2, share: 0.3, label: "43 h", tip: "2 datasets, 0.3% of hours" }
+licences: # hours by dataset licence; GPL-3.0 and CC-BY-NC-4.0 folded into other
+  - { name: "CC0-1.0", datasets: 52, hours: 11061.4, share: 79.8, slot: 1, label: "11,061 h", tip: "52 datasets, 79.8% of hours" }
+  - { name: "CC-BY-SA-4.0", datasets: 12, hours: 2193.9, share: 15.8, slot: 2, label: "2,194 h", tip: "12 datasets, 15.8% of hours" }
+  - { name: "CC-BY-4.0", datasets: 12, hours: 413.5, share: 3.0, slot: 3, label: "414 h", tip: "12 datasets, 3.0% of hours" }
+  - { name: "GPL-3.0, CC-BY-NC-4.0", datasets: 2, hours: 184.7, share: 1.3, slot: 4, label: "185 h", tip: "2 datasets, 1.3% of hours" }
+probe:
+  - { task: "PhysioNet-MI", paradigm: "motor imagery", released: 0.377, corpus: 0.391 }
+  - { task: "BCIC-IV-2a", paradigm: "motor imagery", released: 0.191, corpus: 0.247 }
+  - { task: "BCIC-2020-3", paradigm: "imagined speech", released: 0.088, corpus: 0.081 }
+  - { task: "FACED", paradigm: "emotion", released: 0.167, corpus: 0.178 }
+  - { task: "Mumtaz", paradigm: "clinical resting state", released: 0.681, corpus: 0.692 }
+  - { task: "Zyma", paradigm: "mental arithmetic", released: 0.295, corpus: 0.269 }
+  - { task: "CHB-MIT", paradigm: "seizure detection", released: 0.529, corpus: 0.363 }
+  - { task: "Mean of 7", paradigm: "", released: 0.333, corpus: 0.317, mean: true }
+finetune:
+  - { task: "PhysioNet-MI", paradigm: "motor imagery", released: 0.436, corpus: 0.374 }
+  - { task: "BCIC-IV-2a", paradigm: "motor imagery", released: 0.352, corpus: 0.322 }
+  - { task: "BCIC-2020-3", paradigm: "imagined speech", released: 0.041, corpus: 0.046 }
+  - { task: "FACED", paradigm: "emotion", released: 0.183, corpus: 0.166 }
+  - { task: "Mumtaz", paradigm: "clinical resting state", released: 0.675, corpus: 0.705 }
+  - { task: "Zyma", paradigm: "mental arithmetic", released: 0.323, corpus: 0.127 }
+  - { task: "CHB-MIT", paradigm: "seizure detection", released: 0.264, corpus: 0.222 }
+  - { task: "Mean of 7", paradigm: "", released: 0.325, corpus: 0.28, mean: true }

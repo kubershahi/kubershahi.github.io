@@ -1,0 +1,26 @@
+{% comment %}
+  Ranked horizontal bars, one hue. Bar length is the value over the largest value.
+  rows: list of hashes; key: numeric field; name: label field; each row also needs `label` (value text) and `tip` (tooltip).
+{% endcomment %}
+{%- assign cs_max = 0.0 -%}
+{%- for cs_r in include.rows -%}
+  {%- assign cs_v = cs_r[include.key] | times: 1.0 -%}
+  {%- if cs_v > cs_max -%}{%- assign cs_max = cs_v -%}{%- endif -%}
+{%- endfor -%}
+<div class="cs-bars">
+  {%- for cs_r in include.rows -%}
+    {%- assign cs_v = cs_r[include.key] | times: 1.0 -%}
+    {%- assign cs_w = cs_v | divided_by: cs_max | round: 4 -%}
+    <div class="name">{{ cs_r[include.name] }}</div>
+    <div class="track">
+      <span
+        class="bar"
+        style="--w: {{ cs_w }}"
+        tabindex="0"
+        data-tip="{{ cs_r.tip }}"
+        aria-label="{{ cs_r[include.name] }}: {{ cs_r.label }}, {{ cs_r.tip }}"
+      ></span
+      ><span class="val">{{ cs_r.label }}</span>
+    </div>
+  {%- endfor -%}
+</div>

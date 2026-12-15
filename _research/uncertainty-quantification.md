@@ -8,46 +8,213 @@ category:
 github: https://github.com/kubershahi/uncertainty-quantification
 ---
 
-**In short.** Registration models line up two scans, but they don't say where the alignment is wrong, and real scans have no ground truth to check against. Using known synthetic deformations of 1,113 brain MRIs, I computed the true per-voxel error of a registration foundation model (UniGradICON) and trained a 3D U-Net to predict that error from what is available at inference. On 147 test volumes held out from the U-Net, the predicted error map correlates with the true one at r = 0.874, with a mean absolute error of 0.338 voxels.
+{% assign uq = site.data.case_studies.uq %}
 
-[Code and docs](https://github.com/kubershahi/uncertainty-quantification) · [Report (PDF)](https://github.com/kubershahi/uncertainty-quantification/blob/main/reports/Uncertainty_Quantification.pdf)
+<div class="cs">
 
-Ongoing research with [UCSD's Biomedical Image Analysis Group](https://cseweb.ucsd.edu/~mniethammer/), which I started during my MS. I built the pipeline end to end, from data generation to training and evaluation.
+<p class="cs-lede">
+  Registration models line up two brain scans, but they don't say where the alignment is wrong, and real scans have no ground truth to check
+  against. I made the error measurable with known synthetic deformations, then trained a 3D U-Net to predict a registration foundation model's
+  per-voxel error from what is available at inference time.
+</p>
 
-## The problem
+<div class="cs-links">
+  <a href="https://github.com/kubershahi/uncertainty-quantification">Code and docs</a>
+  <a href="https://github.com/kubershahi/uncertainty-quantification/blob/main/reports/Uncertainty_Quantification.pdf">Report (PDF)</a>
+</div>
 
-Image registration finds the deformation that maps one scan onto another, so the two can be compared voxel by voxel. Foundation models such as [UniGradICON](https://github.com/uncbiag/uniGradICON) register new scans without retraining, but they return a single answer with no sign of where it is unreliable. Building and checking an uncertainty estimate needs a reference for what the error actually is, and for real scans the dense ground truth is usually unknown.
+<p class="cs-role">
+  Ongoing research with <a href="https://cseweb.ucsd.edu/~mniethammer/">UCSD's Biomedical Image Analysis Group</a>, started during my MS. I built the
+  pipeline end to end: data generation, registration, training and evaluation.
+</p>
 
-## Approach
+<div class="cs-kpis">
+  <div class="cs-kpi"><div class="value">1,113</div><div class="label">subjects' T1-weighted brain MRIs (HCP)</div></div>
+  <div class="cs-kpi"><div class="value">5</div><div class="label">deformation classes, from none to affine + elastic</div></div>
+  <div class="cs-kpi"><div class="value">0.874</div><div class="label">Pearson r, predicted vs true error map</div></div>
+  <div class="cs-kpi"><div class="value">0.338</div><div class="label">voxels mean absolute error</div></div>
+  <div class="cs-kpi"><div class="value">147</div><div class="label">test volumes, held out from the U-Net</div></div>
+</div>
 
-1. **Make the error measurable.** I took T1-weighted brain MRIs of 1,113 subjects from the Human Connectome Project (HCP Young Adult) and applied a known deformation to each with TorchIO: none, rigid, affine, elastic, or affine plus elastic. Inverting the warp numerically with SimpleITK gives a ground-truth displacement field. The subjects are split 857 / 109 / 147 for training, validation and test.
-2. **Register and score.** UniGradICON aligns each warped scan back to its source in a single forward pass, without instance optimization. The true error map is the per-voxel distance between the true and the predicted displacement, ‖u<sub>gt</sub> − u<sub>pred</sub>‖.
-3. **Learn to predict the error.** A 3D U-Net gets only what exists at inference time: the two images and the three components of UniGradICON's predicted displacement. It predicts the error map and is trained with mean absolute error inside the brain mask. The trained network is an uncertainty proxy: from one registration, it estimates where that registration is likely wrong.
+<p class="cs-kicker">The problem</p>
+<h2>A registration has no error bar</h2>
 
-The pipeline is PyTorch and CUDA, with TorchIO and SimpleITK for the deformations. Experiments are tracked in Weights & Biases and trained on the National Research Platform's Kubernetes cluster.
+<div class="cs-cards">
+  <div class="cs-card accent">
+    <div class="title">One answer, no confidence</div>
+    Foundation models such as <a href="https://github.com/uncbiag/uniGradICON">UniGradICON</a> register new scans without retraining, but return a
+    single deformation with no sign of where it is unreliable.
+  </div>
+  <div class="cs-card accent">
+    <div class="title">No ground truth on real scans</div>
+    For two real scans, the true deformation is unknown, so the error of a registration can't be measured voxel by voxel.
+  </div>
+  <div class="cs-card accent">
+    <div class="title">So: make the error measurable</div>
+    Apply a known deformation, register it back, and the true error of every voxel is known. That gives a target to learn from and to check
+    uncertainty estimates against.
+  </div>
+</div>
 
-## Results
+<p class="cs-kicker">Approach</p>
+<h2>Synthesize, register, learn the error</h2>
 
-| Test set | Volumes | Mean absolute error |         RMSE | Pearson r |
-| -------- | ------: | ------------------: | -----------: | --------: |
-| HCP test |     147 |    **0.338** voxels | 0.485 voxels | **0.874** |
+<ol class="cs-flow" style="--cs-steps: 3">
+  <li>
+    <div class="step">1 · Synthesize</div>
+    <div class="title">Known deformations</div>
+    <div class="detail">
+      HCP Young Adult T1w scans. TorchIO applies one of five deformation classes per subject; SimpleITK inverts it numerically.
+    </div>
+    <div class="out">Ground-truth displacement u<sub>gt</sub></div>
+  </li>
+  <li>
+    <div class="step">2 · Register</div>
+    <div class="title">UniGradICON, one forward pass</div>
+    <div class="detail">Aligns each warped scan back to its source, without instance optimization, predicting u<sub>pred</sub>.</div>
+    <div class="out">True error map ‖u<sub>gt</sub> − u<sub>pred</sub>‖ per voxel</div>
+  </li>
+  <li>
+    <div class="step">3 · Learn</div>
+    <div class="title">3D U-Net error regression</div>
+    <div class="detail">Predicts the error map from inputs that exist at inference time, trained on masked MAE inside the brain mask.</div>
+    <div class="out">Predicted error map, from one registration</div>
+  </li>
+</ol>
 
-Means over the test volumes, inside the brain mask. The test subjects are held out from the U-Net. UniGradICON itself was trained partly on HCP, so this measures its error on data like its training set.
-{: .small }
+<div class="cs-io">
+  <div>
+    <div class="label">Inputs (5 channels)</div>
+    <div class="chips">
+      <span class="chip">source scan</span>
+      <span class="chip">warped scan</span>
+      <span class="chip">u<sub>pred</sub> x</span>
+      <span class="chip">u<sub>pred</sub> y</span>
+      <span class="chip">u<sub>pred</sub> z</span>
+    </div>
+  </div>
+  <span class="arrow" aria-hidden="true"></span>
+  <div class="box">
+    <div class="title">3D U-Net</div>
+    <div class="detail">Encoder–decoder with 4 poolings, GroupNorm, 16 base channels</div>
+  </div>
+  <span class="arrow" aria-hidden="true"></span>
+  <div class="box">
+    <div class="title">Error map</div>
+    <div class="detail">One value per voxel, in voxels; loss and metrics inside the brain mask</div>
+  </div>
+</div>
 
-<div class="row justify-content-center mt-3">
+<div class="cs-chart" style="max-width: 32rem">
+  <div class="cs-chart-title">Subjects per split</div>
+  <div class="cs-chart-sub">One synthetic pair per subject, deformation classes balanced across splits</div>
+  <div class="cs-seg" role="img" aria-label="Train 857, validation 109, test 147 subjects">
+    {%- for s in uq.split -%}
+      {%- assign w = s.n | divided_by: 1113.0 | round: 4 -%}
+      <span class="part{% if forloop.index == 3 %} on-yellow{% endif %}" style="--w: {{ w }}; --c: var({% if forloop.index == 1 %}--cs-accent{% elsif forloop.index == 2 %}--cs-s2{% else %}--cs-s4{% endif %})" tabindex="0" data-tip="{{ s.name }}: {{ s.n }} subjects">{{ s.n }}</span>
+    {%- endfor -%}
+  </div>
+  <div class="cs-legend">
+    <span class="key"><span class="swatch" style="--c: var(--cs-accent)"></span>train</span>
+    <span class="key"><span class="swatch" style="--c: var(--cs-s2)"></span>validation</span>
+    <span class="key"><span class="swatch" style="--c: var(--cs-s4)"></span>test</span>
+  </div>
+</div>
+
+<div class="cs-chart">
+  <div class="cs-chart-title">Training</div>
+  <div class="cs-chart-sub">
+    PyTorch and CUDA, tracked in Weights &amp; Biases, trained on the National Research Platform's Kubernetes cluster. The checkpoint kept is the best
+    on validation.
+  </div>
+  <div class="cs-svg-wrap">{% include cs/uq-curve.liquid %}</div>
+</div>
+
+<p class="cs-kicker">Results</p>
+<h2>It predicts how much went wrong, and roughly where</h2>
+<p class="cs-section-lede">
+  On the 147 test volumes, the predicted error map correlates with the true one at r = 0.874, with a mean absolute error of 0.338 voxels (RMSE 0.485),
+  averaged per volume inside the brain mask.
+</p>
+
+<div class="cs-strip">
+  {%- for e in uq.examples -%}
+    <figure>
+      <div class="head">
+        <span class="name">{{ e.task }}</span><span class="nums">mean error: true {{ e.actual }}, predicted {{ e.predicted }}</span>
+      </div>
+      <img
+        src="{{ '/assets/img/case-studies/uq-class-' | append: e.class | replace: '_', '-' | append: '.jpg' | relative_url }}"
+        alt="{{ e.task }}: axial slice of the source scan, the true error map and the predicted error map"
+        loading="lazy"
+        width="840"
+        height="332"
+      >
+      <div class="cs-strip-cols" aria-hidden="true"><span>source scan</span><span>true error</span><span>predicted error</span></div>
+    </figure>
+  {%- endfor -%}
+</div>
+<p class="cs-note">
+  One random test volume per class, axial slice. Brighter is more error; each row has its own colour scale, so compare the true and predicted maps
+  within a row, not across rows. Means are over the brain, in voxels.
+</p>
+
+<div class="cs-cols">
+  <div class="cs-chart">
+    <div class="cs-chart-title">Mean error per example, true vs predicted</div>
+    <div class="cs-legend">
+      <span class="key"><span class="dotkey" style="--c: var(--cs-ref)"></span>true</span>
+      <span class="key"><span class="dotkey" style="--c: var(--cs-accent)"></span>predicted</span>
+    </div>
+    {% include cs/dumbbell.liquid rows=uq.examples ref="actual" main="predicted" ref_name="true" main_name="predicted" max=2.0 ticks=4 flag=0.1 %}
+  </div>
+  <div class="cs-cards" style="grid-template-columns: 1fr; margin-top: 0">
+    <div class="cs-card">
+      <div class="title">It ranks the cases like the truth</div>
+      In these five examples the predicted mean error is within 0.12 voxels of the true one, and both put rigid and affine + elastic highest and no deformation lowest.
+    </div>
+    <div class="cs-card">
+      <div class="title">It finds the regions, smoothed</div>
+      The predicted maps light up where the true error concentrates, often at the edge of the brain, but they are smoother than the true maps.
+    </div>
+    <div class="cs-card">
+      <div class="title">Even no deformation has error</div>
+      With no deformation applied, UniGradICON still predicts some displacement: a true mean error of 0.46 voxels in this example, which the U-Net
+      puts at 0.35.
+    </div>
+  </div>
+</div>
+
+<div class="row justify-content-center mt-4">
   <div class="col-12">
-    {% include figure.liquid path="assets/img/uq-error-map-median.jpg" sizes="(min-width: 930px) 900px, 95vw" class="img-fluid rounded z-depth-1" zoomable=true alt="A median test case in three planes: source and warped scans, true and predicted displacement, then the true error map next to the U-Net's predicted error map" %}
+    {% include figure.liquid path="assets/img/case-studies/uq-error-map-median.jpg" sizes="(min-width: 930px) 900px, 95vw" class="img-fluid rounded z-depth-1" zoomable=true alt="The test case with the median deformation size in three planes: source and warped scans, true and predicted displacement, then the true error map next to the U-Net's predicted error map" %}
   </div>
 </div>
 <div class="caption">
-  The test case with the median deformation size (an affine deformation), in three planes. Left to right: the source and warped scans, the true and the predicted displacement, then the true error map next to the U-Net's prediction. Mean error over the brain: 0.92 voxels true, 0.88 predicted.
+  All three planes for the test case with the median deformation size (an affine deformation). Left to right: source and warped scans, true and
+  predicted displacement, then the true error map next to the U-Net's prediction. Mean error over the brain: 0.92 voxels true, 0.88 predicted.
 </div>
 
-In this example the prediction finds where the error concentrates, at the edge of the brain, but it is smoother than the true error map.
+<p class="cs-kicker">Limits and next steps</p>
+<h2>From synthetic errors to real scans</h2>
 
-## Real scans, and what's next
+<div class="cs-cards">
+  <div class="cs-card">
+    <div class="title">What this shows, and what it doesn't</div>
+    <ul>
+      <li>The test subjects are held out from the U-Net, but UniGradICON was trained partly on HCP, so this is its error on data like its training set.</li>
+      <li>Synthetic deformations make the error measurable; they don't by themselves solve uncertainty on clinical scans.</li>
+    </ul>
+  </div>
+  <div class="cs-card">
+    <div class="title">Real scans: the IXI experiment</div>
+    On real brain MRIs from IXI, with no ground truth, the target is how much UniGradICON's instance optimization changes its zero-shot answer. A similar
+    5-channel 3D U-Net reaches a mean absolute error of 0.479 voxels on 115 test volumes.
+  </div>
+  <div class="cs-card">
+    <div class="title">Next</div>
+    Use error maps like these to train, calibrate and interpret uncertainty estimates for registration where ground truth is unknown.
+  </div>
+</div>
 
-Synthetic deformations make the error measurable, but they don't solve uncertainty on real scans by themselves. A second experiment uses real brain MRIs from the IXI dataset, which have no ground truth. There, the target is how much UniGradICON's instance optimization changes its zero-shot answer. A similar 5-channel 3D U-Net reaches a mean absolute error of 0.479 voxels on 115 test volumes.
-
-The longer-term aim is to use error maps like these to train, calibrate and interpret uncertainty estimates for registration where ground truth is unknown.
+</div>
