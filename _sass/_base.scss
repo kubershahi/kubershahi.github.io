@@ -180,6 +180,11 @@ ul.task-list input[type="checkbox"] {
 
   .card-body {
     padding: 1.25rem 1.25rem 1.25rem 1.25rem;
+
+    // same specificity as mdb's rule, which loads earlier
+    .card-text {
+      color: var(--global-card-text-color);
+    }
   }
 }
 
@@ -256,7 +261,6 @@ ul.task-list input[type="checkbox"] {
   box-shadow: none;
   border-bottom: 1px solid var(--global-divider-color);
   background-color: var(--global-bg-color);
-  opacity: 0.95;
 }
 
 .navbar .dropdown-menu {
@@ -667,12 +671,25 @@ footer.sticky-bottom {
 .projects {
   a {
     text-decoration: none;
+  }
 
-    &:hover {
-      .card-title {
-        color: var(--global-theme-color);
-      }
-    }
+  .card-title a {
+    color: inherit;
+  }
+
+  .card:hover .card-title,
+  .card-title a:focus-visible {
+    color: var(--global-theme-color);
+  }
+
+  .card-repo-link {
+    position: relative; // above the card-wide stretched link
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    min-height: 24px;
   }
 
   .card {
@@ -708,12 +725,25 @@ footer.sticky-bottom {
 .research {
   a {
     text-decoration: none;
+  }
 
-    &:hover {
-      .card-title {
-        color: var(--global-theme-color);
-      }
-    }
+  .card-title a {
+    color: inherit;
+  }
+
+  .card:hover .card-title,
+  .card-title a:focus-visible {
+    color: var(--global-theme-color);
+  }
+
+  .card-repo-link {
+    position: relative; // above the card-wide stretched link
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    min-height: 24px;
   }
 
   .card {
@@ -764,7 +794,7 @@ footer.sticky-bottom {
   }
 
   h2.bibliography {
-    color: var(--global-divider-color);
+    color: var(--global-text-color-light);
     border-top: 1px solid var(--global-divider-color);
     padding-top: 1rem;
     margin-top: 2rem;
@@ -838,7 +868,8 @@ footer.sticky-bottom {
       }
 
       .links {
-        a.btn {
+        .btn {
+          background-color: transparent;
           color: var(--global-text-color);
           border: 1px solid var(--global-text-color);
           padding-left: 1rem;
@@ -851,8 +882,15 @@ footer.sticky-bottom {
             color: var(--global-theme-color);
             border-color: var(--global-theme-color);
           }
+
+          &:focus-visible {
+            color: var(--global-theme-color);
+            border-color: var(--global-theme-color);
+            outline: 2px solid var(--global-theme-color);
+            outline-offset: 2px;
+          }
         }
-        a.award.btn {
+        .award.btn {
           border-color: var(--global-highlight-color);
         }
       }
@@ -876,6 +914,7 @@ footer.sticky-bottom {
         font-size: 0.875rem;
         max-height: 0px;
         overflow: hidden;
+        visibility: hidden; // keep closed panels out of the tab order
         text-align: justify;
         transition-property: 0.15s ease;
         -moz-transition: 0.15s ease;
@@ -897,6 +936,7 @@ footer.sticky-bottom {
 
       .hidden.open {
         max-height: 100em;
+        visibility: visible;
         transition-property: 0.15s ease;
         -moz-transition: 0.15s ease;
         -ms-transition: 0.15s ease;
@@ -955,6 +995,15 @@ html.transition *:before,
 html.transition *:after {
   transition: all 750ms !important;
   transition-delay: 0 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.transition,
+  html.transition *,
+  html.transition *:before,
+  html.transition *:after {
+    transition: none !important;
+  }
 }
 
 // Extra Markdown style (post Customization)

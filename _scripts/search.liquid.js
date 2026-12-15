@@ -107,14 +107,21 @@ ninja.data = [
             {%- assign title = item.title | newline_to_br | replace: "<br />", " " | replace: "<br/>", " " | strip_html | strip_newlines | escape | strip -%}
           {%- endif -%}
           id: "{{ collection.label }}-{{ title | slugify }}",
-          title: '{{ title | escape | emojify | truncatewords: 13 }}',
+          title: '{{ title | escape | truncatewords: 13 }}',
           description: "{{ item.description | strip_html | strip_newlines | escape | strip }}",
           section: "{{ collection.label | capitalize }}",
-          {%- unless item.inline -%}
-            handler: () => {
-              window.location.href = "{{ item.url | relative_url }}";
-            },
-          {%- endunless -%}
+          {%- if item.inline -%}
+            {%- comment -%} inline news items have no page of their own {%- endcomment -%}
+            {%- assign item_href = '/news/' | relative_url -%}
+          {%- elsif item.redirect and item.redirect contains '://' -%}
+            {%- comment -%} cards that redirect: open the target, not the stub page {%- endcomment -%}
+            {%- assign item_href = item.redirect -%}
+          {%- else -%}
+            {%- assign item_href = item.url | relative_url -%}
+          {%- endif -%}
+          handler: () => {
+            window.location.href = "{{ item_href }}";
+          },
         },
       {%- endfor -%}
     {%- endif -%}
