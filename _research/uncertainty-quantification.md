@@ -5,7 +5,6 @@ description: "Estimating where medical image registration goes wrong."
 img: assets/img/uncertainty-quantification.jpg
 importance: 2
 category: Machine Learning
-github: https://github.com/kubershahi/uncertainty-quantification
 ---
 
 {% assign uq = site.data.case_studies.uq %}

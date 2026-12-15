@@ -3,7 +3,6 @@ layout: page
 title: EEG Foundation Models
 description: "Training-ready EEG corpora and the tooling to pretrain foundation models on them."
 img: assets/img/eegdash-corpus.jpg
-github: https://github.com/eegdash/eegdash-corpus
 importance: 1
 category: Machine Learning
 ---
