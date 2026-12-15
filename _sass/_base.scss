@@ -695,6 +695,8 @@ footer.sticky-bottom {
   .card {
     img {
       width: 100%;
+      aspect-ratio: 1 / 1; // card images are square; reserve their space so text doesn't jump as they load
+      object-fit: cover;
     }
   }
 
@@ -749,6 +751,8 @@ footer.sticky-bottom {
   .card {
     img {
       width: 100%;
+      aspect-ratio: 1 / 1; // card images are square; reserve their space so text doesn't jump as they load
+      object-fit: cover;
     }
   }
 
