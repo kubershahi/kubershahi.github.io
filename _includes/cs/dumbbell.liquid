@@ -7,6 +7,7 @@
 {%- assign cs_max = include.max | times: 1.0 -%}
 {%- assign cs_flag = include.flag | default: 0.05 -%}
 {%- assign cs_ticks = include.ticks | default: 3 -%}
+{%- assign cs_dp = include.dp | default: 3 -%}
 <div class="cs-dumbbell" style="--ticks: {{ cs_ticks }}">
   {%- for cs_r in include.rows -%}
     {%- assign cs_a = cs_r[include.ref] | divided_by: cs_max | round: 4 -%}
@@ -36,16 +37,20 @@
         data-tip="{{ cs_r.task }}, {{ include.main_name }}: {{ cs_r[include.main] }}"
       ></span>
       {%- if cs_r.mean or cs_dabs >= cs_flag -%}
+        {%- comment -%} difference with a fixed number of decimals (dp, default 3) {%- endcomment -%}
+        {%- assign cs_scale = 1 -%}
+        {%- for cs_k in (1..cs_dp) -%}
+          {%- assign cs_scale = cs_scale | times: 10 -%}
+        {%- endfor -%}
+        {%- assign cs_n = cs_dabs | times: cs_scale | round -%}
+        {%- assign cs_whole = cs_n | divided_by: cs_scale -%}
+        {%- assign cs_neg_dp = 0 | minus: cs_dp -%}
+        {%- assign cs_frac = cs_n | modulo: cs_scale | prepend: '000000' | slice: cs_neg_dp, cs_dp -%}
+        {%- capture cs_txt -%}{% if cs_d > 0 %}+{% elsif cs_d < 0 %}−{% endif %}{{ cs_whole }}.{{ cs_frac }}{%- endcapture -%}
         {%- if cs_hi > 0.8 -%}
-          <span class="delta left" style="--x: {{ cs_lo }}">
-            {%- if cs_d > 0 %}+{% endif -%}
-            {{- cs_d -}}
-          </span>
+          <span class="delta left" style="--x: {{ cs_lo }}">{{ cs_txt }}</span>
         {%- else -%}
-          <span class="delta" style="--x: {{ cs_hi }}">
-            {%- if cs_d > 0 %}+{% endif -%}
-            {{- cs_d -}}
-          </span>
+          <span class="delta" style="--x: {{ cs_hi }}">{{ cs_txt }}</span>
         {%- endif -%}
       {%- endif -%}
     </div>

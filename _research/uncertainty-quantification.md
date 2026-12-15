@@ -107,7 +107,7 @@ github: https://github.com/kubershahi/uncertainty-quantification
 
 <div class="cs-chart" style="max-width: 32rem">
   <div class="cs-chart-title">Subjects per split</div>
-  <div class="cs-chart-sub">One synthetic pair per subject, deformation classes balanced across splits</div>
+  <div class="cs-chart-sub">One synthetic pair per subject, with the same deformation-class mix in every split</div>
   <div class="cs-seg" role="img" aria-label="Train 857, validation 109, test 147 subjects">
     {%- for s in uq.split -%}
       {%- assign w = s.n | divided_by: 1113.0 | round: 4 -%}
@@ -124,8 +124,8 @@ github: https://github.com/kubershahi/uncertainty-quantification
 <div class="cs-chart">
   <div class="cs-chart-title">Training</div>
   <div class="cs-chart-sub">
-    PyTorch and CUDA, tracked in Weights &amp; Biases, trained on the National Research Platform's Kubernetes cluster. The checkpoint kept is the best
-    on validation.
+    PyTorch and CUDA, tracked in Weights &amp; Biases, trained on the National Research Platform's Kubernetes cluster. The checkpoint kept is the
+    last one that improved validation MAE by at least 0.005, the early-stopping margin.
   </div>
   <div class="cs-svg-wrap">{% include cs/uq-curve.liquid %}</div>
 </div>
@@ -155,8 +155,8 @@ github: https://github.com/kubershahi/uncertainty-quantification
   {%- endfor -%}
 </div>
 <p class="cs-note">
-  One random test volume per class, axial slice. Brighter is more error; each row has its own colour scale, so compare the true and predicted maps
-  within a row, not across rows. Means are over the brain, in voxels.
+  One random test volume per class, axial slice. Brighter is more error. Each example has its own colour scale, shared by its true and predicted
+  maps, so compare those two within an example only. Means are over the brain, in voxels.
 </p>
 
 <div class="cs-cols">
@@ -165,8 +165,9 @@ github: https://github.com/kubershahi/uncertainty-quantification
     <div class="cs-legend">
       <span class="key"><span class="dotkey" style="--c: var(--cs-ref)"></span>true</span>
       <span class="key"><span class="dotkey" style="--c: var(--cs-accent)"></span>predicted</span>
+      <span class="key">labels: difference where it is 0.10 or more</span>
     </div>
-    {% include cs/dumbbell.liquid rows=uq.examples ref="actual" main="predicted" ref_name="true" main_name="predicted" max=2.0 ticks=4 flag=0.1 %}
+    {% include cs/dumbbell.liquid rows=uq.examples ref="actual" main="predicted" ref_name="true" main_name="predicted" max=2.0 ticks=4 flag=0.1 dp=2 %}
   </div>
   <div class="cs-cards" style="grid-template-columns: 1fr; margin-top: 0">
     <div class="cs-card">
@@ -192,7 +193,8 @@ github: https://github.com/kubershahi/uncertainty-quantification
 </div>
 <div class="caption">
   All three planes for the test case with the median deformation size (an affine deformation). Left to right: source and warped scans, true and
-  predicted displacement, then the true error map next to the U-Net's prediction. Mean error over the brain: 0.92 voxels true, 0.88 predicted.
+  predicted displacement, then the true error map next to the U-Net's prediction. Mean error over the brain: 0.92 voxels true, 0.88 predicted. Each
+  plane has its own colour scale; the colour bars show the bottom (sagittal) row's.
 </div>
 
 <p class="cs-kicker">Limits and next steps</p>

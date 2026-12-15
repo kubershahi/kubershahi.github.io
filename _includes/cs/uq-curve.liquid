@@ -36,7 +36,7 @@
 <svg class="cs-svg" viewBox="0 0 640 266" role="img" aria-labelledby="uq-curve-title uq-curve-desc">
   <title id="uq-curve-title">Masked MAE per epoch, training and validation</title>
   <desc id="uq-curve-desc">
-    Both curves fall from about 0.9 and 0.78 voxels to about 0.3. The best validation MAE is {{ cs_best[1] | round: 3 }} at epoch {{ cs_best[0] }};
+    Both curves fall from about 0.9 and 0.78 voxels to about 0.3. The lowest validation MAE is {{ cs_best[1] | round: 3 }}, at epoch {{ cs_best[0] }};
     the test MAE of the selected model is 0.338.
   </desc>
   <g class="grid">
@@ -68,6 +68,6 @@
     ><circle class="marker" cx="{{ cs_x }}" cy="{{ cs_y }}" r="3" style="fill: var(--cs-accent)"></circle>
   {%- endfor -%}
   <circle class="marker" cx="{{ cs_bx }}" cy="{{ cs_by }}" r="5" style="fill: var(--cs-accent)"></circle>
-  <text class="note" x="{{ cs_bx }}" y="{{ cs_by | minus: 30 }}" text-anchor="end">best validation: {{ cs_best[1] | round: 3 }} at epoch {{ cs_best[0] }}</text>
+  <text class="note" x="{{ cs_bx }}" y="{{ cs_by | minus: 30 }}" text-anchor="end">lowest validation: {{ cs_best[1] | round: 3 }} at epoch {{ cs_best[0] }}</text>
   <line x1="{{ cs_bx }}" x2="{{ cs_bx }}" y1="{{ cs_by | minus: 26 }}" y2="{{ cs_by | minus: 8 }}" style="stroke: var(--cs-ink-2); stroke-width: 1"></line>
 </svg>

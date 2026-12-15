@@ -36,4 +36,4 @@ finetune:
   - { task: "Mumtaz", paradigm: "clinical resting state", released: 0.675, corpus: 0.705 }
   - { task: "Zyma", paradigm: "mental arithmetic", released: 0.323, corpus: 0.127 }
   - { task: "CHB-MIT", paradigm: "seizure detection", released: 0.264, corpus: 0.222 }
-  - { task: "Mean of 7", paradigm: "", released: 0.325, corpus: 0.28, mean: true }
+  - { task: "Mean of 7", paradigm: "", released: 0.325, corpus: "0.280", mean: true }

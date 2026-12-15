@@ -12,8 +12,8 @@ category:
 <div class="cs">
 
 <p class="cs-lede">
-  EEG foundation models are pretrained on tens of thousands of hours of recordings. Most of those hours sit in clinical archives that can't be
-  shared, and the public rest is scattered across archives with different formats and licences. We turned the public part of REVE's pretraining
+  EEG foundation models are pretrained on tens of thousands of hours of recordings. Most of those hours sit in clinical archives under registration
+  or data-use terms, and the public rest is scattered across archives with different formats and licences. We turned the public part of REVE's pretraining
   data into one training-ready store of 78 datasets that can be selected by name, then pretrained REVE from scratch on it.
 </p>
 
@@ -43,7 +43,7 @@ category:
 <div class="cs-cards">
   <div class="cs-card accent">
     <div class="figure">&gt; 80%</div>
-    <div class="title">of REVE's hours can't be shared</div>
+    <div class="title">of REVE's hours are under access terms</div>
     Four clinical archives, released under registration or data-use agreements, hold about 50,000 of the 61,415 hours REVE was trained on.
   </div>
   <div class="cs-card accent">
@@ -68,7 +68,7 @@ category:
   <li>
     <div class="step">1 · Resolve</div>
     <div class="title">78 datasets by name</div>
-    <div class="detail">REVE's public datasets resolved to deposits in the EEGDash catalogue. The 12 whose rights forbid redistribution are left out.</div>
+    <div class="detail">REVE's public datasets resolved to deposits in the EEGDash catalogue. 12 are left out for their terms: clinical archives behind data-use agreements, no-derivatives licences, or no stated licence.</div>
     <div class="out">Raw files, each checked against its SHA-256</div>
   </li>
   <li>
@@ -87,7 +87,7 @@ category:
   <li>
     <div class="step">3 · Store</div>
     <div class="title">758 Zarr buckets</div>
-    <div class="detail">One bucket per dataset and channel set. Licence and electrode positions travel with it; every file has a SHA-256.</div>
+    <div class="detail">Each bucket holds one dataset and one channel set; large datasets span several. Licence and electrode positions travel with it; every file has a SHA-256.</div>
     <div class="out">3.75 TB, served by EEGDash</div>
   </li>
   <li>
@@ -122,7 +122,9 @@ corpus.verify(level="hash")
 {% highlight python %}
 import zarr
 
-root = zarr.open("eegdash-corpus-reve-v0.zarr")
+root = zarr.open(
+    "eegdash-corpus-reve-v0.zarr", mode="r"
+)
 b = root["0"]
 b.attrs["dataset"], b.attrs["licence"]
 # one 10-s sample: (2000, channels), µV
@@ -162,7 +164,7 @@ x = b["data"][0]
     <div class="cs-card" style="margin-top: 1.2rem">
       <div class="title">What the mix means for training</div>
       <ul>
-        <li>The whole store obliges attribution for every dataset, share-alike for 12, GPL-3.0 terms for one and non-commercial use for one.</li>
+        <li>Using the whole store means attribution for the 26 non-CC0 datasets (the corpus asks users to cite all 78), share-alike for 12, GPL-3.0 terms for one and non-commercial use for one.</li>
         <li>
           Memory and cognition is {{ d.paradigms[0].share }}% of the hours, with one seizure dataset and no sleep or intracranial recordings. Seizure detection
           is also where the frozen encoder trails most (below).
@@ -201,7 +203,7 @@ x = b["data"][0]
 <div class="cs-legend">
   <span class="key"><span class="dotkey" style="--c: var(--cs-ref)"></span>released REVE-Base</span>
   <span class="key"><span class="dotkey" style="--c: var(--cs-accent)"></span>pretrained on the corpus</span>
-  <span class="key">labels: difference, shown where it is 0.05 or more</span>
+  <span class="key">labels: difference, on the mean and where it is 0.05 or more</span>
 </div>
 
 <div class="cs-cols">
@@ -230,18 +232,20 @@ x = b["data"][0]
 <div class="cs-cards">
   <div class="cs-card">
     <div class="title">Frozen, the gap is one task</div>
-    The corpus-trained encoder wins 4 of 7 tasks. Seizure detection (CHB-MIT) alone accounts for 0.024 of the 0.016 mean gap: without it, the
-    corpus encoder averages 0.310 against 0.300. CHB-MIT also varies most between runs (SD 0.18–0.28 in the paper).
+    The corpus-trained encoder scores higher on 4 of 7 tasks, three of them by 0.011–0.014. Seizure detection (CHB-MIT) accounts for more than the
+    whole 0.016 mean gap: without it, the corpus encoder averages 0.310 against 0.300. CHB-MIT also varies most between runs (SD 0.18–0.28 in the paper).
   </div>
   <div class="cs-card">
-    <div class="title">Fine-tuned, one task carries most of it</div>
-    Mental arithmetic (Zyma) drops from 0.323 to 0.127 and accounts for 0.028 of the 0.045 mean gap. On the other six tasks the corpus encoder
-    averages 0.306 against 0.325.
+    <div class="title">Fine-tuned, mostly one task and the pipeline</div>
+    On mental arithmetic (Zyma) the corpus-trained model scores 0.127 against the released model's published 0.323, which is 0.028 of the 0.045
+    mean gap. But the released weights themselves score 0.168 ± 0.094 on Zyma in this scoring pipeline (paper, Fig. 6), so most of that difference
+    is the pipeline, not the corpus.
   </div>
   <div class="cs-card">
     <div class="title">Read with care</div>
-    This is one seed, with different optimiser betas from the paper's runs. In the paper, rerunning the released weights through the same
-    fine-tuning schedule gave 0.301, not the published 0.325, so part of any fine-tuning gap is the scoring pipeline.
+    One seed, and the run differs from the paper's in more than its data: optimiser betas (0.9, 0.95), two later masking fixes (patches 11 and 12),
+    and torch 2.10 instead of 2.5.1. So 0.317 against the paper's 0.331 is not a clean release-to-release comparison. In the paper, the released
+    weights rerun through the same fine-tuning scored 0.301, not the published 0.325.
   </div>
 </div>
 
@@ -269,7 +273,7 @@ x = b["data"][0]
 
 <p class="cs-note">
   The paper describes the first release, eegdash-corpus-v0: 77 datasets and 14,075 hours. The current release, eegdash-corpus-reve-v0, reconverts
-  the same 77 with EEGDash's converter, keeps one copy of recordings that five datasets held twice, and adds Zhou2016 at its original 250 Hz.
+  the same 77 with EEGDash's converter, keeps one copy of recordings that five datasets held twice, and adds Zhou2016 from its original 250 Hz deposit.
 </p>
 
 </div>
