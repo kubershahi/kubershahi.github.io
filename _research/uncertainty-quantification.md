@@ -4,7 +4,7 @@ title: Uncertainty Quantification for Medical Image Registration
 description: "Estimating where medical image registration goes wrong."
 img: assets/img/uncertainty-quantification.jpg
 importance: 2
-category: Medical Image Registration
+category:
 github: https://github.com/kubershahi/uncertainty-quantification
 ---
 
@@ -197,7 +197,7 @@ github: https://github.com/kubershahi/uncertainty-quantification
   plane has its own colour scale; the colour bars show the bottom (sagittal) row's.
 </div>
 
-<p class="cs-kicker">Limits and next steps</p>
+<p class="cs-kicker">Limits</p>
 <h2>From synthetic errors to real scans</h2>
 
 <div class="cs-cards">
@@ -213,9 +213,44 @@ github: https://github.com/kubershahi/uncertainty-quantification
     On real brain MRIs from IXI, with no ground truth, the target is how much UniGradICON's instance optimization changes its zero-shot answer. A similar
     5-channel 3D U-Net reaches a mean absolute error of 0.479 voxels on 115 test volumes.
   </div>
-  <div class="cs-card">
-    <div class="title">Next</div>
-    Use error maps like these to train, calibrate and interpret uncertainty estimates for registration where ground truth is unknown.
+</div>
+
+<p class="cs-kicker">Next</p>
+<h2>UniGradICON with an uncertainty head</h2>
+<p class="cs-section-lede">
+  This study estimates the error after the fact, with a second network. The next step builds the estimate into the registration model itself.
+</p>
+
+<div class="cs-pipes">
+  <div class="cs-pipe">
+    <div class="cs-pipe-label">Now<span>this study</span></div>
+    <div class="cs-pipe-row">
+      <div class="node">Scan pair</div>
+      <div class="node strong">UniGradICON</div>
+      <div class="node">Displacement</div>
+      <div class="node strong">3D U-Net<span>trained separately</span></div>
+      <div class="node out">Error map</div>
+    </div>
+  </div>
+  <div class="cs-pipe next">
+    <div class="cs-pipe-label">Next</div>
+    <div class="cs-pipe-row">
+      <div class="node">Scan pair</div>
+      <div class="node strong">UniGradICON<span>+ uncertainty head</span></div>
+      <div class="node out">Displacement<span>+ error map</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="cs-cards">
+  <div class="cs-card accent">
+    <div class="title">One model, one pass</div>
+    The registration and its error map come out together, and the head can use UniGradICON's own features, not only its output.
+  </div>
+  <div class="cs-card accent">
+    <div class="title">What carries over</div>
+    The synthetic deformations give the head a known error to learn, with the same five classes and splits. The U-Net's r of 0.874 is the
+    baseline it has to beat.
   </div>
 </div>
 

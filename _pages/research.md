@@ -5,7 +5,7 @@ permalink: /research/
 description: "EEG foundation models, medical image registration, and privacy-preserving ML."
 nav: true
 nav_order: 3
-display_categories: [EEG Foundation Models, Medical Image Registration, Privacy and Security]
+display_categories: []
 horizontal: false
 ---
 

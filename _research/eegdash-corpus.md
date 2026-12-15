@@ -1,10 +1,10 @@
 ---
 layout: page
-title: EEGDash REVE Corpus
-description: "A training-ready public EEG corpus for pretraining foundation models."
+title: EEG Foundation Models
+description: "Training-ready EEG corpora and the tooling to pretrain foundation models on them."
 img: assets/img/eegdash-corpus.jpg
 importance: 1
-category: EEG Foundation Models
+category:
 ---
 
 {% assign d = site.data.case_studies.eegdash_corpus %}
@@ -13,9 +13,16 @@ category: EEG Foundation Models
 
 <p class="cs-lede">
   EEG foundation models are pretrained on tens of thousands of hours of recordings. Most of those hours sit in clinical archives under registration
-  or data-use terms, and the public rest is scattered across archives with different formats and licences. We turned the public part of REVE's pretraining
-  data into one training-ready store of 78 datasets that can be selected by name, then pretrained REVE from scratch on it. The paper is the first
-  published step: the corpus now includes the gated datasets too, and the work is moving to <a href="#beyond-the-paper">pretraining tooling, larger open corpora and other brain-imaging modalities</a>.
+  or data-use terms, and the public rest is scattered across archives with different formats and licences. At SCCN I build the data and pretraining
+  infrastructure for these models on <a href="https://eegdash.org/">EEGDash</a> and <a href="https://braindecode.org/stable/index.html">braindecode</a>:
+  training-ready corpora that can be selected by name, and the tooling to pretrain on them.
+</p>
+
+<p class="cs-kicker">First work</p>
+<h2>EEGDash REVE Corpus</h2>
+<p class="cs-section-lede">
+  The public part of REVE's pretraining data as one training-ready store of 78 datasets, with REVE pretrained from scratch on it. Published at
+  MLESP @ IEEE BIBM 2026; the releases since then and the work ahead are <a href="#beyond-the-paper">at the end of the page</a>.
 </p>
 
 <div class="cs-links">
@@ -27,8 +34,7 @@ category: EEG Foundation Models
 </div>
 
 <p class="cs-role">
-  First author, with Bruno Aristimunha and Arnaud Delorme. I built the conversion pipeline and the store on
-  <a href="https://eegdash.org/">EEGDash</a> and <a href="https://braindecode.org/stable/index.html">braindecode</a>, and validated it by pretraining.
+  First author, with Bruno Aristimunha and Arnaud Delorme. I built the conversion pipeline and the store, and validated it by pretraining.
 </p>
 
 <div class="cs-kpis">
@@ -296,26 +302,46 @@ x = b["data"][0]
 
 <h3 class="cs-subhead">Future work</h3>
 
-<div class="cs-cards cs-cards-wide">
-  <div class="cs-card planned">
-    <div class="title">Pretraining in EEGDash and braindecode</div>
-    Full pretraining support in the two libraries, from corpus to trained model, without a patched copy of one model's trainer.
+<div class="cs-roadmap">
+  <div class="cs-lane">
+    <div class="cs-lane-label"><i class="fa-solid fa-database" aria-hidden="true"></i> Data</div>
+    <div class="cs-lane-items">
+      <div class="cs-plan">
+        <i class="fa-solid fa-brain" aria-hidden="true"></i>
+        <div class="title">A BCI corpus</div>
+        Brain–computer-interface datasets, collated into a training-ready corpus.
+      </div>
+      <div class="cs-plan">
+        <i class="fa-solid fa-globe" aria-hidden="true"></i>
+        <div class="title">An open-EEG corpus</div>
+        The largest public corpus for training EEG foundation models.
+      </div>
+      <div class="cs-plan">
+        <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+        <div class="title">A multimodal corpus</div>
+        Other brain recordings alongside EEG, for pretraining multimodal brain models.
+        <div class="cs-chips" aria-label="Modalities: EEG, MEG, intracranial EEG, fMRI, fNIRS">
+          <span class="on">EEG</span><span>MEG</span><span>iEEG</span><span>fMRI</span><span>fNIRS</span>
+        </div>
+      </div>
+    </div>
   </div>
-  <div class="cs-card planned">
-    <div class="title">Better recipes</div>
-    Experiments with normalisation, masking and the architecture itself, for performance gains.
-  </div>
-  <div class="cs-card planned">
-    <div class="title">A BCI corpus</div>
-    Collating brain–computer-interface datasets into a training-ready corpus.
-  </div>
-  <div class="cs-card planned">
-    <div class="title">An open-EEG corpus</div>
-    Collating the largest public corpus for training EEG foundation models.
-  </div>
-  <div class="cs-card planned">
-    <div class="title">A multimodal corpus</div>
-    MEG, intracranial EEG, fMRI and fNIRS alongside EEG, for pretraining multimodal brain models.
+  <div class="cs-lane">
+    <div class="cs-lane-label"><i class="fa-solid fa-cubes" aria-hidden="true"></i> Models</div>
+    <div class="cs-lane-items">
+      <div class="cs-plan">
+        <i class="fa-solid fa-gears" aria-hidden="true"></i>
+        <div class="title">Pretraining in EEGDash and braindecode</div>
+        Full support from corpus to trained model, without a patched copy of one model's trainer.
+        <div class="cs-chips"><span>EEGDash</span><span>braindecode</span></div>
+      </div>
+      <div class="cs-plan">
+        <i class="fa-solid fa-flask" aria-hidden="true"></i>
+        <div class="title">Better recipes</div>
+        Experiments for performance gains beyond REVE's recipe.
+        <div class="cs-chips"><span>normalisation</span><span>masking</span><span>architecture</span></div>
+      </div>
+    </div>
   </div>
 </div>
 
