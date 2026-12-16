@@ -1,13 +1,13 @@
 # Local build environment for this site (no Docker needed).
 #   mamba env create -f environment.yml   # or: conda env create -f environment.yml
 #   conda activate portfolio
-#   gem install bundler -v 2.6.6 && bundle install
+#   bundle install   # Ruby 4.0 ships Bundler 4.0.x, the version Gemfile.lock was made with
 # Gems install into the environment's own gem directory, so removing the env removes them.
 name: portfolio
 channels:
   - conda-forge
 dependencies:
-  - ruby=3.4 # CI uses Ruby 3.4.x
+  - ruby=4.0 # CI uses Ruby 4.0.x
   - compilers # native gem extensions (eventmachine, bigdecimal, json, racc)
   - make
   - pkg-config

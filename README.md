@@ -24,8 +24,7 @@ Everything else is the al-folio theme (`_layouts`, `_includes`, `_sass`, `_plugi
 ```bash
 mamba env create -f environment.yml   # once; or: conda env create -f environment.yml
 conda activate portfolio
-gem install bundler -v 2.6.6          # once; the version Gemfile.lock was made with
-bundle install                        # once, and after Gemfile changes
+bundle install                        # once, and after Gemfile changes (Ruby 4.0 includes the Bundler the lock file needs)
 
 bundle exec jekyll serve --livereload            # preview at http://127.0.0.1:4000
 JEKYLL_ENV=production bundle exec jekyll build   # the same build CI runs (~20 s)

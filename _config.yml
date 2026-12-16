@@ -127,6 +127,7 @@ exclude:
   # local notes, kept out of git (.git/info/exclude) and out of the build
   - PLAN.md
   - TODO.md
+  - DECISIONS.md
 keep_files:
   - .nojekyll
 
