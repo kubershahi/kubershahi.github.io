@@ -60,6 +60,7 @@ GEM
       http_parser.rb (~> 0)
     eventmachine (1.2.7)
     execjs (2.10.0)
+    ffi (1.17.1)
     ffi (1.17.1-aarch64-linux-gnu)
     ffi (1.17.1-aarch64-linux-musl)
     ffi (1.17.1-arm-linux-gnu)
@@ -150,9 +151,15 @@ GEM
       rb-inotify (~> 0.9, >= 0.9.10)
     logger (1.6.6)
     mercenary (0.4.0)
-    minitest (5.25.5)
+    mini_portile2 (2.8.9)
+    minitest (6.1.0)
+      drb (~> 2.0)
+      prism (>= 1.5, < 3)
     namae (1.2.0)
       racc (~> 1.7)
+    nokogiri (1.18.5)
+      mini_portile2 (~> 2.8.2)
+      racc (~> 1.4)
     nokogiri (1.18.5-aarch64-linux-gnu)
       racc (~> 1.4)
     nokogiri (1.18.5-aarch64-linux-musl)
@@ -176,6 +183,14 @@ GEM
       uri
     pathutil (0.16.2)
       forwardable-extended (~> 2.6)
+    prism (2.3.0-aarch64-linux-gnu)
+    prism (2.3.0-aarch64-linux-musl)
+    prism (2.3.0-arm-linux-gnu)
+    prism (2.3.0-arm-linux-musl)
+    prism (2.3.0-arm64-darwin)
+    prism (2.3.0-x86_64-darwin)
+    prism (2.3.0-x86_64-linux-gnu)
+    prism (2.3.0-x86_64-linux-musl)
     public_suffix (6.0.1)
     racc (1.8.1)
     rake (13.2.1)
@@ -248,4 +263,4 @@ DEPENDENCIES
   observer
 
 BUNDLED WITH
-   2.6.6
+  4.0.20
