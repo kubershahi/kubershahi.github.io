@@ -1,0 +1,13 @@
+# Keeps the commit-pinned GitHub Actions in .github/workflows current: at most one
+# grouped PR a month. CI runs on it like any PR; merge when `check` and `deploy` pass.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: "CI"
