@@ -44,7 +44,13 @@ lychee --no-progress --root-dir "$PWD/_site" --index-files index.html \
 
 ## Deploy
 
-A push to `main` runs `.github/workflows/deploy.yml`. It builds the site, purges unused CSS, shrinks the icon fonts to the icons in use and publishes `_site` to the `gh-pages` branch, which GitHub Pages serves (`.nojekyll` stops Pages from running Jekyll a second time). Pull requests run the same build without publishing. After each deploy, `broken-links-site.yml` checks local and external links.
+A push to `main` runs `.github/workflows/deploy.yml`. It builds the site, purges unused CSS, shrinks the icon fonts to the icons in use and publishes `_site` to the `gh-pages` branch, which GitHub Pages serves (`.nojekyll` stops Pages from running Jekyll a second time). Pull requests run the same build without publishing. After each deploy, and weekly, `broken-links-site.yml` checks local and external links. Dependabot (`.github/dependabot.yml`) opens at most one PR a month to update the commit-pinned actions.
+
+After a deploy, check the live pages for layout shift, console errors and size (needs Google Chrome; a local URL works too):
+
+```bash
+node .github/scripts/check_live.mjs   # every page in the sitemap, on desktop, slow desktop and slow phone; exits 1 on a problem
+```
 
 ## License
 
