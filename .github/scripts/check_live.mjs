@@ -73,11 +73,16 @@ async function measure(path, mode) {
     await send("Emulation.setDeviceMetricsOverride", { width: mode.width, height: 900, deviceScaleFactor: 1, mobile: mode.width < 500 });
     await send("Page.addScriptToEvaluateOnNewDocument", {
       source:
-        "window.__cls=0;new PerformanceObserver(l=>{for(const e of l.getEntries())if(!e.hadRecentInput)window.__cls+=e.value}).observe({type:'layout-shift',buffered:true});",
+        "window.__cls=0;new PerformanceObserver(l=>{for(const e of l.getEntries())if(!e.hadRecentInput)window.__cls+=e.value}).observe({type:'layout-shift',buffered:true});" +
+        // A page that redirects (404.html goes home after 3 s) saves its own score on the way out.
+        "addEventListener('pagehide',()=>sessionStorage.setItem('cls '+location.pathname,window.__cls));",
     });
     await send("Page.navigate", { url: `${base}${path}` });
     await sleep(mode.slow ? 12000 : 5000);
-    const r = await send("Runtime.evaluate", { expression: "window.__cls", returnByValue: true });
+    const r = await send("Runtime.evaluate", {
+      expression: `Number(sessionStorage.getItem(${JSON.stringify("cls " + path)}) ?? window.__cls)`,
+      returnByValue: true,
+    });
     ws.close();
     return { cls: r.result.value ?? 0, errors, kb: Math.round(bytes / 1024), status };
   } finally {
