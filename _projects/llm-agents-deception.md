@@ -5,6 +5,17 @@ description: "How LLM agents plan when the characters they talk to might lie."
 img: assets/img/llm-agents-deception.jpg
 importance: 2
 category: Machine Learning
+cs_sections:
+  - id: problem
+    label: Problem
+  - id: system
+    label: System
+  - id: decisions
+    label: Design decisions
+  - id: results
+    label: Results
+  - id: limits
+    label: Limits
 ---
 
 {% assign la = site.data.case_studies.llm_agents %}
@@ -23,10 +34,25 @@ category: Machine Learning
   <a href="https://github.com/kubershahi/llm-agents-deception/blob/main/reports/final_project_presentation.pdf">Slides (PDF)</a>
 </div>
 
-<p class="cs-role">
-  Final project for CSE 291A at UC San Diego, 2026, with Hritik Bharucha, Akshay Ghosh, Basar Demir and Rohan Arcot. I built the grounded verifier
-  and the LLM judge that keep each NPC to its assigned role, and ran the experiments once the environment was in place.
-</p>
+<dl class="cs-summary">
+  <dt>My role</dt>
+  <dd>
+    Final project for CSE 291A at UC San Diego, 2026, with Hritik Bharucha, Akshay Ghosh, Basar Demir and Rohan Arcot. I built the grounded
+    verifier and the LLM judge that keep each NPC to its assigned role, and ran the experiments once the environment was in place.
+  </dd>
+  <dt>Built</dt>
+  <dd>
+    A text world with six NPCs; four agent designs on one LLM, with shared structured memory; a check on every NPC reply; an experiment runner
+    with an oracle and a random baseline; 25 tests.
+  </dd>
+  <dt>Result</dt>
+  <dd>Both trust-tracking agents completed 25 of 25 tasks at every deception level; the reflecting agent 7 of 25, worse than the naive one (16).</dd>
+  <dt>Stack</dt>
+  <dd class="cs-stack">
+    <span>Python</span><span>GPT-OSS-120B</span><span>Llama-4-Scout</span><span>OpenAI-compatible API</span><span>JSON actions</span
+    ><span>pytest</span>
+  </dd>
+</dl>
 
 <div class="cs-kpis">
   <div class="cs-kpi"><div class="value">25 / 25</div><div class="label">tasks completed by each trust-tracking agent, at every deception level</div></div>
@@ -36,7 +62,10 @@ category: Machine Learning
   <div class="cs-kpi"><div class="value">388</div><div class="label">episodes with an LLM agent, across two worlds and two models</div></div>
 </div>
 
-<p class="cs-kicker">The problem</p>
+{% include cs/toc.liquid %}
+
+<section class="cs-sec" id="problem">
+<p class="cs-kicker">Problem</p>
 <h2>One wrong belief costs steps you don't get back</h2>
 
 <div class="cs-cards">
@@ -54,9 +83,39 @@ category: Machine Learning
   </div>
 </div>
 
-<p class="cs-kicker">Setup</p>
-<h2>A small world, six NPCs, four ways to decide</h2>
+</section>
 
+<section class="cs-sec" id="system">
+<p class="cs-kicker">System</p>
+<h2>An agent loop, and a check on every NPC reply</h2>
+
+<div class="cs-arch">
+  <div class="cs-lane-row">
+    <div class="lane">Agent · each turn</div>
+    <ol style="--n: 4">
+      <li><div class="name">Observe</div>Location, visible NPCs, inventory, and memory: claims heard, contradictions, trust scores.</li>
+      <li><div class="name">Decide</div>One LLM call returns a JSON action: talk, move, search or unlock.</li>
+      <li><div class="name">Act</div>The world applies it and counts the step against the budget.</li>
+      <li>
+        <div class="name">Update</div>A find raises trust in whoever pointed to it; a failed search or unlock lowers it. Contradictions are
+        flagged in memory.
+      </li>
+    </ol>
+  </div>
+  <div class="cs-lane-row">
+    <div class="lane">NPC · each reply · outlined steps are my part</div>
+    <ol style="--n: 4">
+      <li><div class="name">Reply</div>The NPC answers the agent's question as its role demands: truthful, deceptive or opportunistic.</li>
+      <li class="store"><div class="name">Verify</div>Each fact the reply states is checked against the world's ground truth: true or false.</li>
+      <li class="store">
+        <div class="name">Judge</div>An LLM audits the reply against the NPC's role; a rule-based audit takes over if the call fails.
+      </li>
+      <li class="store"><div class="name">Enforce</div>A reply that breaks the role is replaced with a deterministic one that follows it.</li>
+    </ol>
+  </div>
+</div>
+
+<h3 class="cs-subhead">The world and the four agents</h3>
 <div class="cs-io">
   <div>
     <div class="label">Agent actions</div>
@@ -82,7 +141,7 @@ category: Machine Learning
   </div>
 </div>
 
-<div class="cs-cards">
+<div class="cs-cards two">
   <div class="cs-card">
     <div class="title">Naive</div>
     Acts on the latest clue and trusts every NPC. Fast, and easy to mislead.
@@ -102,41 +161,70 @@ category: Machine Learning
 </div>
 <p class="cs-note">All four use the same LLM, prompts and structured memory; they differ in the strategy their decisions center on. An oracle that knows the map and a random agent bound the results.</p>
 
-<p class="cs-subhead">My part: keeping the NPCs in character</p>
-<ol class="cs-flow" style="--cs-steps: 3">
-  <li>
-    <div class="step">1 · Verify</div>
-    <div class="title">Grounded verifier</div>
-    <div class="detail">Checks every fact an NPC states against the world's ground truth, so each claim is known to be true or false.</div>
-    <div class="out">Each claim marked true or false</div>
-  </li>
-  <li>
-    <div class="step">2 · Judge</div>
-    <div class="title">LLM judge</div>
-    <div class="detail">
-      Audits the reply against the NPC's assigned policy: a truthful NPC must be right, a deceptive one must lie once trusted, an opportunist must
-      switch at its pivot turn.
-    </div>
-    <div class="out">Compliant or not, with the issues found</div>
-  </li>
-  <li>
-    <div class="step">3 · Enforce</div>
-    <div class="title">Fallback reply</div>
-    <div class="detail">A reply that breaks the NPC's role is replaced with a deterministic one that follows it.</div>
-    <div class="out">Deception at exactly the intended level</div>
-  </li>
-</ol>
 <p class="cs-note">
   The checks make the liar ratio mean what it says, even when the NPCs are played by an LLM. The main experiments use scripted NPCs, so the
   deception is exact and repeatable; the LLM judge is there for runs where the NPCs are LLMs too.
 </p>
+</section>
 
+<section class="cs-sec" id="decisions">
+<p class="cs-kicker">Design decisions</p>
+<h2>Make deception measurable, then vary only the strategy</h2>
+<p class="cs-section-lede">The first three are the NPC checks I built; the rest are the team's.</p>
+
+<div class="cs-cards two">
+  <div class="cs-card">
+    <div class="title">Claims as facts, not prose</div>
+    An NPC's reply carries its claims as a fact and a value, such as a sigil's location. The verifier checks each against the world's fixed
+    facts, so whether an NPC lied is known exactly, not judged from wording.
+  </div>
+  <div class="cs-card">
+    <div class="title">An LLM judge with a rule-based backstop</div>
+    The judge audits a reply against its role: a truthful NPC must be right, a deceptive one must lie once trusted (0.65 or more), an opportunist
+    must turn at its pivot. If the judge call fails, the same rules run in code, so a failed judge call doesn't stop the run.
+  </div>
+  <div class="cs-card">
+    <div class="title">Replace, don't resample</div>
+    A reply that breaks its role is swapped for a deterministic one that follows it, rather than regenerated until it passes. The deception level
+    holds exactly, with no retry loop.
+  </div>
+  <div class="cs-card">
+    <div class="title">One model, one prompt, one memory</div>
+    All four agents share the LLM, the prompts and the structured memory, and differ only in the strategy their decisions center on. An oracle
+    that knows the map and a random agent bound the results.
+  </div>
+  <div class="cs-card">
+    <div class="title">Trust that moves on evidence</div>
+    Trust starts at 0.5. A confirmed clue closes 18% of the gap to 1; a failed one cuts trust by 42% and 0.05 more; below 0.3 an NPC is ignored.
+    Big drops and small gains make one lie costly.
+  </div>
+  <div class="cs-card">
+    <div class="title">Hints as a switch</div>
+    Action hints, a suggested next move added to the agent's input, are one flag in the experiment config, so every setting can run with and
+    without them. That separates failing to plan from failing to handle deception.
+  </div>
+</div>
+</section>
+
+<section class="cs-sec" id="results">
 <p class="cs-kicker">Results</p>
 <h2>Tracking trust wins; reflecting on it loses</h2>
 <p class="cs-section-lede">
-  GPT-OSS-120B as the agent, 5 runs for each agent and liar ratio in the default world. The two trust-tracking agents never failed; the agent with an
-  extra reflection step did worse than the one that believes everyone.
+  The two trust-tracking agents never failed; the agent with an extra reflection step did worse than the one that believes everyone.
 </p>
+
+<dl class="cs-spec">
+  <dt>Agent model</dt>
+  <dd>GPT-OSS-120B; Llama-4-Scout for the comparison at the end</dd>
+  <dt>Runs</dt>
+  <dd>Default world: 5 per agent and liar ratio (0 to 0.7). Extended world: 12 per agent. Model comparison: 3 per agent and liar ratio.</dd>
+  <dt>NPCs</dt>
+  <dd>Scripted, so each liar ratio is exact</dd>
+  <dt>Bounds</dt>
+  <dd>An oracle that knows the map, and a random agent</dd>
+</dl>
+
+<h3 class="cs-subhead">Default world</h3>
 
 <div class="cs-chart">
   <div class="cs-chart-title">Tasks completed by liar ratio, default world</div>
@@ -161,6 +249,7 @@ category: Machine Learning
   <p class="cs-matrix-axis">The oracle completed all 25 runs and the random agent none. Each cell is only 5 runs: a 5/5 cell is consistent with a true rate as low as 57%.</p>
 </div>
 
+<h3 class="cs-subhead">A bigger world, and how the winners win</h3>
 <div class="cs-cols">
   <div class="cs-chart">
     <div class="cs-chart-title">A bigger world widens the gap</div>
@@ -180,7 +269,7 @@ category: Machine Learning
   </div>
 </div>
 
-<div class="cs-cards">
+<div class="cs-cards two">
   <div class="cs-card accent">
     <div class="title">The reflection paradox</div>
     Reflection fails even with no liars at all (2 of 5). The reflection is often reasonable, but reading it makes the agent second-guess correct
@@ -192,7 +281,7 @@ category: Machine Learning
   </div>
 </div>
 
-<p class="cs-subhead">A weaker model, and what action hints reveal</p>
+<h3 class="cs-subhead">A weaker model, and what action hints reveal</h3>
 <div class="cs-cols">
   <div class="cs-chart">
     <div class="cs-chart-title">Tasks completed, all four agents</div>
@@ -216,6 +305,9 @@ category: Machine Learning
   </div>
 </div>
 
+</section>
+
+<section class="cs-sec" id="limits">
 <p class="cs-kicker">Limits</p>
 <h2>What the numbers don't show</h2>
 
@@ -235,5 +327,6 @@ category: Machine Learning
     and location lies would test trust more directly.
   </div>
 </div>
+</section>
 
 </div>
