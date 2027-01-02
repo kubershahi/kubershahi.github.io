@@ -1,0 +1,25 @@
+{%- comment -%}
+  Contents list for a case-study page. Sections come from the page's front matter:
+    cs_sections:
+      - id: problem
+        label: Problem
+  Each id must match a <section class="cs-sec" id="..."> on the page, in the same order,
+  so the numbers here match the section numbers (a CSS counter, _sass/_case-study.scss).
+{%- endcomment -%}
+<nav class="cs-toc" aria-label="On this page">
+  <p class="cs-toc-title">On this page</p>
+  <ol>
+    {%- for s in page.cs_sections -%}
+      <li>
+        <a href="#{{ s.id }}"
+          ><span class="n">
+            {%- if forloop.index < 10 %}0{% endif -%}
+            {{- forloop.index -}}
+          </span>
+          {{- s.label -}}
+        </a>
+      </li>
+    {%- endfor -%}
+  </ol>
+</nav>
+<script defer src="{{ '/assets/js/case-study-toc.js' | relative_url | bust_file_cache }}"></script>

@@ -5,6 +5,19 @@ description: "RAG system that verifies earnings-call claims against SEC filings.
 img: assets/img/crosscheck.jpg
 importance: 1
 category: Machine Learning
+cs_sections:
+  - id: problem
+    label: Problem
+  - id: system
+    label: System
+  - id: decisions
+    label: Design decisions
+  - id: evaluation
+    label: Evaluation
+  - id: examples
+    label: Verdicts up close
+  - id: limits
+    label: Limits
 ---
 
 {% assign cc = site.data.case_studies.crosscheck %}
@@ -21,20 +34,34 @@ category: Machine Learning
   <a href="https://github.com/kubershahi/crosscheck">Code and docs</a>
 </div>
 
-<p class="cs-role">
-  A solo project, 2026. I built every stage: EDGAR and transcript ingestion, chunking, hybrid retrieval and reranking, the LLM judge, the golden
-  test set and its evaluation, and a Streamlit demo.
-</p>
+<dl class="cs-summary">
+  <dt>My role</dt>
+  <dd>A solo project, 2026: every stage, from EDGAR ingestion to the demo.</dd>
+  <dt>Built</dt>
+  <dd>
+    Ingestion and chunking for filings and call transcripts; hybrid retrieval in Qdrant with period filters and reranking; a structured LLM
+    judge; a 160-claim test set and its evaluation; a Streamlit demo; 87 tests.
+  </dd>
+  <dt>Result</dt>
+  <dd>147 of 160 test claims labelled right (91.9%), and every claim the filing can't settle marked Unverifiable.</dd>
+  <dt>Stack</dt>
+  <dd class="cs-stack">
+    <span>Python</span><span>Gemini</span><span>instructor + Pydantic</span><span>BGE-M3</span><span>BM25</span><span>Qdrant</span
+    ><span>bge-reranker-v2-m3</span><span>Pinecone Inference</span><span>BeautifulSoup</span><span>Streamlit</span><span>pytest</span>
+  </dd>
+</dl>
 
 <div class="cs-kpis">
   <div class="cs-kpi"><div class="value">91.9%</div><div class="label">labels right on 160 hand-checked test claims (147)</div></div>
   <div class="cs-kpi"><div class="value">193</div><div class="label">claims extracted from 20 earnings calls</div></div>
-  <div class="cs-kpi"><div class="value">40 / 40</div><div class="label">claims the filing can't settle, marked Unverifiable</div></div>
   <div class="cs-kpi"><div class="value">20</div><div class="label">company-quarters: Apple, Amazon, Alphabet, Meta, Nvidia, FY2025</div></div>
   <div class="cs-kpi"><div class="value">4,931</div><div class="label">chunks indexed from filings and call transcripts</div></div>
 </div>
 
-<p class="cs-kicker">The problem</p>
+{% include cs/toc.liquid %}
+
+<section class="cs-sec" id="problem">
+<p class="cs-kicker">Problem</p>
 <h2>Checking a call against the filing is a retrieval problem first</h2>
 
 <div class="cs-cards">
@@ -52,45 +79,39 @@ category: Machine Learning
     Product launches and awards come up on calls but not in filings. Those claims should come back Unverifiable, not forced into a yes or no.
   </div>
 </div>
+</section>
 
-<p class="cs-kicker">Approach</p>
-<h2>Extract, retrieve by period, judge with citations</h2>
+<section class="cs-sec" id="system">
+<p class="cs-kicker">System</p>
+<h2>Index each filing once, then check claims one at a time</h2>
 
-<ol class="cs-flow" style="--cs-steps: 4">
-  <li>
-    <div class="step">1 · Ingest</div>
-    <div class="title">Filings and transcripts</div>
-    <div class="detail">
-      10-Q and 10-K HTML from SEC EDGAR, call transcripts from the web. Filings split at their Item headers, each table kept whole as one
-      Markdown chunk; transcripts split by speaker turn.
-    </div>
-    <div class="out">4,931 chunks in Qdrant, tagged by company and period</div>
-  </li>
-  <li>
-    <div class="step">2 · Extract</div>
-    <div class="title">Claims from each call</div>
-    <div class="detail">One Gemini call per transcript pulls out numeric claims about the current quarter, with the speaker.</div>
-    <div class="out">193 claims from 20 calls</div>
-  </li>
-  <li>
-    <div class="step">3 · Retrieve</div>
-    <div class="title">Hybrid search, then rerank</div>
-    <div class="detail">
-      Filter to the claim's company and quarter; rewrite amounts to the filing's units ($124.3 billion → 124,300 million); fuse BGE-M3 dense and
-      BM25 results by reciprocal rank; rerank with bge-reranker-v2-m3. Q4 claims search the 10-K and the Q3 10-Q, four passages from each.
-    </div>
-    <div class="out">A handful of filing passages per claim</div>
-  </li>
-  <li>
-    <div class="step">4 · Judge</div>
-    <div class="title">Structured NLI verdict</div>
-    <div class="detail">
-      Gemini returns a label, a confidence and its reasoning as structured output. Citations come from the retrieved passages, not from the
-      model.
-    </div>
-    <div class="out">Consistent, Contradictory or Unverifiable, with sources</div>
-  </li>
-</ol>
+<div class="cs-arch">
+  <div class="cs-lane-row">
+    <div class="lane">Index · once per filing</div>
+    <ol style="--n: 4">
+      <li><div class="name">Fetch</div>10-Q and 10-K HTML from SEC EDGAR; call transcripts from the web.</li>
+      <li>
+        <div class="name">Chunk</div>Filings split at their Item headers, each table kept whole as Markdown; transcripts split by speaker turn.
+      </li>
+      <li><div class="name">Embed</div>BGE-M3 dense vectors, computed locally, plus BM25 sparse vectors.</li>
+      <li class="store">
+        <div class="name">Qdrant</div>Filings and transcripts in separate collections; every chunk tagged with company and fiscal period.
+      </li>
+    </ol>
+  </div>
+  <div class="cs-lane-row">
+    <div class="lane">Check · per claim</div>
+    <ol style="--n: 5">
+      <li><div class="name">Extract</div>One Gemini call per transcript pulls out numeric claims about the quarter, with the speaker.</li>
+      <li><div class="name">Prepare</div>Rules, no LLM: amounts rewritten to the filing's units; the claim's period picks the filings to search.</li>
+      <li><div class="name">Retrieve</div>Dense and BM25 search in Qdrant, fused by reciprocal rank, filtered to the claim's company and period.</li>
+      <li><div class="name">Rerank</div>bge-reranker-v2-m3 through Pinecone Inference, with a local cross-encoder as fallback.</li>
+      <li>
+        <div class="name">Judge</div>Gemini, structured output: reasoning, then label, confidence and the passage the decision rests on.
+      </li>
+    </ol>
+  </div>
+</div>
 
 <div class="cs-cols">
   <div class="cs-chart">
@@ -98,24 +119,82 @@ category: Machine Learning
     <div class="cs-chart-sub">Chunks by source, FY2025: 15 10-Qs, 5 10-Ks and 20 call transcripts</div>
     {% include cs/segbar.liquid parts=cc.corpus aria="Chunks indexed: filing text 2,807, filing tables 1,251, call transcripts 873" %}
   </div>
-  <div class="cs-chart">
-    <div class="cs-chart-title">A test set with known answers</div>
-    <div class="cs-chart-sub">8 claims per company-quarter, 160 in all, each with the filing figure that settles it</div>
-    {% include cs/segbar.liquid parts=cc.golden aria="Golden set: 80 Consistent, 40 Contradictory, 40 Unverifiable claims" %}
+  <dl class="cs-spec">
+    <dt>Output</dt>
+    <dd>A label per claim with the passages cited, in the Streamlit demo and in per-period reports.</dd>
+    <dt>Judge</dt>
+    <dd>Gemini 3.5 Flash-Lite, the same model throughout</dd>
+    <dt>Vectors</dt>
+    <dd>1,024-dimension BGE-M3 and BM25, in one Qdrant query</dd>
+    <dt>Tests</dt>
+    <dd>87, with pytest</dd>
+  </dl>
+</div>
+</section>
+
+<section class="cs-sec" id="decisions">
+<p class="cs-kicker">Design decisions</p>
+<h2>Six choices that make a call's numbers meet the filing's</h2>
+
+<div class="cs-cards two">
+  <div class="cs-card">
+    <div class="title">Keep each table whole</div>
+    A figure means nothing without its row and column headers. Each filing table becomes one Markdown chunk, with its footnotes, so the judge sees
+    the line item, the period and the units together.
+  </div>
+  <div class="cs-card">
+    <div class="title">Filter by period before searching</div>
+    Every quarter's filing has the same line items with different numbers, so the closest passage in meaning is often from the wrong quarter. The
+    search is filtered to the claim's own period; Q4 claims search the 10-K and the Q3 10-Q, four passages from each.
+  </div>
+  <div class="cs-card">
+    <div class="title">Rewrite amounts by rule, not by model</div>
+    "$124.3 billion" becomes "124,300 million", the filing's own units, so keyword search can match the figure. A regular expression does it: no
+    extra model call, nothing to drift.
+  </div>
+  <div class="cs-card">
+    <div class="title">Search by meaning and by keyword</div>
+    Dense vectors find paraphrases of a line item; BM25 finds exact figures and names. Both run in one Qdrant query and are fused by reciprocal
+    rank, then a cross-encoder reranks the short list.
+  </div>
+  <div class="cs-card">
+    <div class="title">Cite by number, not by quote</div>
+    The judge returns the number of the passage its label rests on, and the page shows that retrieved passage, so a citation can't be made up. Its
+    schema puts the reasoning before the label, so the label follows the comparison.
+  </div>
+  <div class="cs-card">
+    <div class="title">Expect the API to fail</div>
+    The client falls back across three structured-output modes and waits out rate limits, so a run over the whole test set doesn't stop on the
+    first error.
   </div>
 </div>
-<p class="cs-note">
-  The pipeline did the legwork: it pulled candidate claims from each call and gave first-pass labels. From those I built the set and set the
-  labels by hand. Consistent claims are real claims; Contradictory claims have one figure or statement altered, by script or by hand; Unverifiable
-  claims are call statements the filing doesn't cover. Some claims the pipeline got wrong were kept on purpose, to show its failures.
-</p>
+</section>
 
-<p class="cs-kicker">Results</p>
+<section class="cs-sec" id="evaluation">
+<p class="cs-kicker">Evaluation</p>
 <h2>Nine in ten labels right; the misses cluster in Q4</h2>
 <p class="cs-section-lede">
   On a full end-to-end run over the 160 test claims, CrossCheck labels 147 correctly: 91.9%, with a 95% interval of 87–95% for a set this size.
   It catches every claim the filing can't settle; its misses are Consistent claims it doubts and two altered figures it accepts.
 </p>
+
+<h3 class="cs-subhead">The test set</h3>
+<div class="cs-cols">
+  <div class="cs-chart">
+    <div class="cs-chart-title">160 claims with known answers</div>
+    <div class="cs-chart-sub">8 per company-quarter, each with the filing figure that settles it</div>
+    {% include cs/segbar.liquid parts=cc.golden aria="Golden set: 80 Consistent, 40 Contradictory, 40 Unverifiable claims" %}
+  </div>
+  <div class="cs-card">
+    <div class="title">How it was built</div>
+    The pipeline did the legwork: it pulled candidate claims from each call and gave first-pass labels. From those I built the set and set the
+    labels by hand. Consistent claims are real claims; Contradictory claims have one figure or statement altered, by script or by hand;
+    Unverifiable claims are call statements the filing doesn't cover. Some claims the pipeline got wrong were kept on purpose, to show its
+    failures.
+  </div>
+</div>
+
+<h3 class="cs-subhead">Results</h3>
 
 <div class="cs-cols">
   <div class="cs-chart">
@@ -180,7 +259,13 @@ category: Machine Learning
   </table>
 </details>
 
-<p class="cs-subhead">Three verdicts from Apple's Q1 FY2025 call</p>
+</section>
+
+<section class="cs-sec" id="examples">
+<p class="cs-kicker">Verdicts up close</p>
+<h2>What the judge sees, and where it goes wrong</h2>
+
+<h3 class="cs-subhead">Three verdicts from Apple's Q1 FY2025 call</h3>
 <div class="cs-claims">
   <div class="cs-claim" style="--c: var(--cs-accent)">
     <div class="who">Tim Cook, CEO</div>
@@ -202,7 +287,7 @@ category: Machine Learning
   </div>
 </div>
 
-<p class="cs-subhead">Three misses</p>
+<h3 class="cs-subhead">Three misses</h3>
 <div class="cs-claims">
   <div class="cs-claim" style="--c: var(--cs-s2)">
     <div class="who">Amazon Q3 · expected Consistent</div>
@@ -233,10 +318,13 @@ category: Machine Learning
   </div>
 </div>
 
+</section>
+
+<section class="cs-sec" id="limits">
 <p class="cs-kicker">Limits</p>
 <h2>What the numbers don't show</h2>
 
-<div class="cs-cards">
+<div class="cs-cards two">
   <div class="cs-card">
     <div class="title">Drafted with the pipeline's help</div>
     Candidates came from the pipeline and the labels were set by hand, which saves labeling work. A set drafted entirely without the pipeline
@@ -257,5 +345,6 @@ category: Machine Learning
     them. Gold evidence passages per claim would measure retrieval directly. One model, Gemini 3.5 Flash-Lite, served as the judge throughout.
   </div>
 </div>
+</section>
 
 </div>
