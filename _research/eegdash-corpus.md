@@ -5,6 +5,19 @@ description: "Training-ready EEG corpora and the tooling to pretrain foundation 
 img: assets/img/eegdash-corpus.jpg
 importance: 1
 category: Machine Learning
+cs_sections:
+  - id: question
+    label: Question
+  - id: method
+    label: Method
+  - id: data
+    label: Data
+  - id: results
+    label: Results
+  - id: limits
+    label: Limits
+  - id: beyond-the-paper
+    label: Since the paper
 ---
 
 {% assign d = site.data.case_studies.eegdash_corpus %}
@@ -18,12 +31,15 @@ category: Machine Learning
   training-ready corpora that can be selected by name, and the tooling to pretrain on them.
 </p>
 
+<div class="cs-paper">
 <p class="cs-kicker">First work</p>
 <h2>EEGDash REVE Corpus</h2>
 <p class="cs-section-lede">
   The public part of REVE's pretraining data as one training-ready store of 78 datasets, with REVE pretrained from scratch on it. Published at
   MLESP @ IEEE BIBM 2026; the releases since then and the work ahead are <a href="#beyond-the-paper">at the end of the page</a>.
 </p>
+
+</div>
 
 <div class="cs-links">
   <a href="https://arxiv.org/abs/2611.06356">Paper (arXiv)</a>
@@ -33,9 +49,25 @@ category: Machine Learning
   <a href="https://github.com/eegdash/eegdash-corpus">Code</a>
 </div>
 
-<p class="cs-role">
-  First author, with Bruno Aristimunha and Arnaud Delorme. I built the conversion pipeline and the store, and validated it by pretraining.
-</p>
+<dl class="cs-summary">
+  <dt>Question</dt>
+  <dd>
+    Can the public part of REVE's pretraining data, under a quarter of its hours, become one training-ready store, each dataset with its licence,
+    that still pretrains a competitive model?
+  </dd>
+  <dt>Method</dt>
+  <dd>
+    Convert 78 public datasets once with REVE's own preprocessing; pretrain REVE-Base from scratch on the store; score it against the released
+    weights on seven OpenEEGBench tasks.
+  </dd>
+  <dt>Finding</dt>
+  <dd>
+    Frozen encoder: 0.317 against 0.333 released, and seizure detection accounts for more than the whole gap. Fine-tuned: 0.280 against 0.325,
+    mostly one task and the scoring pipeline.
+  </dd>
+  <dt>My part</dt>
+  <dd>First author, with Bruno Aristimunha and Arnaud Delorme. I built the conversion pipeline and the store, and validated it by pretraining.</dd>
+</dl>
 
 <div class="cs-kpis">
   <div class="cs-kpi"><div class="value">78</div><div class="label">public datasets: 56 OpenNeuro, 22 NEMAR</div></div>
@@ -45,7 +77,10 @@ category: Machine Learning
   <div class="cs-kpi"><div class="value">3.75<span class="unit">TB</span></div><div class="label">in 758 Zarr buckets, each with its licence</div></div>
 </div>
 
-<p class="cs-kicker">The problem</p>
+{% include cs/toc.liquid %}
+
+<section class="cs-sec" id="question">
+<p class="cs-kicker">Question</p>
 <h2>Public EEG isn't training-ready</h2>
 
 <div class="cs-cards">
@@ -68,7 +103,14 @@ category: Machine Learning
   </div>
 </div>
 
-<p class="cs-kicker">Approach</p>
+<p class="cs-section-lede">
+  <strong>The test:</strong> pretrain REVE-Base from scratch on the converted store and score it against the released REVE-Base on the same benchmark. A faithful,
+  usable corpus should land close, with under a quarter of the hours.
+</p>
+</section>
+
+<section class="cs-sec" id="method">
+<p class="cs-kicker">Method</p>
 <h2>From archive to training batch, by name</h2>
 <p class="cs-section-lede">Every recording is converted once with REVE's own recipe, nothing added, and lands in a bucket that carries its dataset's licence.</p>
 
@@ -142,7 +184,25 @@ x = b["data"][0]
   </div>
 </div>
 
-<p class="cs-kicker">What's in it</p>
+<h3 class="cs-subhead">Experimental setup</h3>
+<dl class="cs-spec">
+  <dt>Model</dt>
+  <dd>REVE-Base, 69 M parameters, pretrained from scratch</dd>
+  <dt>Data</dt>
+  <dd>eegdash-corpus-reve-v0: 78 datasets, 13,854 hours</dd>
+  <dt>Training</dt>
+  <dd>Seed 1, 17 epochs, 16 V100 GPUs, 28 h 42 min</dd>
+  <dt>Baseline</dt>
+  <dd>The released REVE-Base weights</dd>
+  <dt>Benchmark</dt>
+  <dd>Seven public OpenEEGBench tasks, scored two ways: a linear probe on the frozen encoder, and full fine-tuning</dd>
+  <dt>Metric</dt>
+  <dd>Chance-adjusted balanced accuracy, where 0 is chance; each score the mean of three scoring seeds</dd>
+</dl>
+</section>
+
+<section class="cs-sec" id="data">
+<p class="cs-kicker">Data</p>
 <h2>Mostly memory and cognition, mostly CC0</h2>
 
 <div class="cs-cols">
@@ -182,14 +242,17 @@ x = b["data"][0]
   </div>
 </div>
 
+</section>
+
+<section class="cs-sec" id="results">
 <p class="cs-kicker">Results</p>
 <h2>Does it pretrain a foundation model?</h2>
 <p class="cs-section-lede">
-  REVE-Base (69 M parameters), pretrained from scratch on the latest release (seed 1, 17 epochs, 16 V100 GPUs, 28 h 42 min) and scored on seven
-  public OpenEEGBench tasks against the released REVE-Base. Scores are chance-adjusted balanced accuracy, where 0 is chance.
+  Close on the frozen encoder, further apart once fine-tuned, and in both cases most of the gap sits in one task. Setup as above; scores are
+  chance-adjusted balanced accuracy, where 0 is chance.
 </p>
 
-<div class="cs-cards">
+<div class="cs-cards two">
   <div class="cs-card accent">
     <div class="title">Frozen encoder (linear probe)</div>
     <div class="figure">0.317 <span class="cs-note">vs 0.333 released</span></div>
@@ -257,6 +320,9 @@ x = b["data"][0]
   </div>
 </div>
 
+</section>
+
+<section class="cs-sec" id="limits">
 <p class="cs-kicker">Limits</p>
 <h2>What this release does and doesn't show</h2>
 
@@ -275,8 +341,11 @@ x = b["data"][0]
   </div>
 </div>
 
-<p class="cs-kicker">Beyond the paper</p>
-<h2 id="beyond-the-paper">The paper was the first step</h2>
+</section>
+
+<section class="cs-sec" id="beyond-the-paper">
+<p class="cs-kicker">Since the paper</p>
+<h2>The paper was the first step</h2>
 <p class="cs-section-lede">Three corpus releases so far. The results above use the second; the third adds the gated datasets.</p>
 
 <ol class="cs-flow" style="--cs-steps: 3">
@@ -344,5 +413,6 @@ x = b["data"][0]
     </div>
   </div>
 </div>
+</section>
 
 </div>
