@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Privacy-Preserving Neural Network Training
-description: "Training neural networks on private data with secure multi-party computation."
+description: "Studying SecureNN's three-party protocols for private neural network training."
 img: assets/img/ppnn-capstone.jpg
 importance: 3
 category: Privacy and Security
