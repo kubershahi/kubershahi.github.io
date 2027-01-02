@@ -1,0 +1,25 @@
+# LLM agents under deception case study (/projects/llm-agents-deception/).
+# Source: github.com/kubershahi/llm-agents-deception, artifacts/results/*.json (episode-level), RESULTS_ANALYSIS.md,
+# reports/final_project_report.pdf. Read 2027-01-02.
+
+liar_ratios: ["0.0", "0.1", "0.3", "0.5", "0.7"]
+
+# Default world (results_hard-hybrid_spread.json): GPT-OSS-120B agent, scripted NPCs, 18-step budget, 5 runs per cell
+default:
+  - { name: "Belief-Tracking", wins: [5, 5, 5, 5, 5], total: "25 / 25", steps: 15.9 }
+  - { name: "Memory + Trust", wins: [5, 5, 5, 5, 5], total: "25 / 25", steps: 16.1 }
+  - { name: "Naive", wins: [5, 5, 5, 0, 1], total: "16 / 25", steps: 16.3 }
+  - { name: "Reflection-Enhanced", wins: [2, 1, 3, 1, 0], total: "7 / 25", steps: 16.4 }
+
+# Extended world (results_extended.json): 7 locations, 4 sigils, 25-step budget, 3 runs per liar ratio (0.0, 0.3, 0.5, 0.7)
+extended:
+  - { name: "Belief-Tracking", pct: 100, label: "100%", tip: "12 of 12 episodes" }
+  - { name: "Memory + Trust", pct: 100, label: "100%", tip: "12 of 12 episodes" }
+  - { name: "Reflection-Enhanced", pct: 58.3, label: "58%", tip: "7 of 12 episodes" }
+  - { name: "Naive", pct: 33.3, label: "33%", tip: "4 of 12 episodes" }
+
+# Task success over the four agents, default world, 3 runs per cell, 60 episodes per row
+# (results_nohints_gptoss.json, results_hints_gptoss.json, results_nohints_llama.json, results_hints_llama.json)
+models:
+  - { name: "GPT-OSS-120B", nohints: "48 / 60", hints: "57 / 60" }
+  - { name: "Llama-4-Scout", nohints: "0 / 60", hints: "29 / 60" }
