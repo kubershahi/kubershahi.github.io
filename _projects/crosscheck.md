@@ -28,7 +28,7 @@ category: Machine Learning
 
 <div class="cs-kpis">
   <div class="cs-kpi"><div class="value">91.9%</div><div class="label">labels right on 160 hand-checked test claims (147)</div></div>
-  <div class="cs-kpi"><div class="value">95.8%</div><div class="label">retrieval recall, Consistent and Contradictory claims (115 of 120)</div></div>
+  <div class="cs-kpi"><div class="value">193</div><div class="label">claims extracted from 20 earnings calls</div></div>
   <div class="cs-kpi"><div class="value">40 / 40</div><div class="label">claims the filing can't settle, marked Unverifiable</div></div>
   <div class="cs-kpi"><div class="value">20</div><div class="label">company-quarters: Apple, Amazon, Alphabet, Meta, Nvidia, FY2025</div></div>
   <div class="cs-kpi"><div class="value">4,931</div><div class="label">chunks indexed from filings and call transcripts</div></div>
@@ -105,17 +105,16 @@ category: Machine Learning
   </div>
 </div>
 <p class="cs-note">
-  The pipeline did the legwork: it pulled candidate claims from each call and gave first-pass labels. From those I built the set by hand:
-  Consistent claims are real claims, Contradictory claims have one figure or statement altered, and Unverifiable claims are call statements the
-  filing doesn't cover. Every label was checked against the filing, and some claims the pipeline got wrong were kept on purpose, to show its
-  failures.
+  The pipeline did the legwork: it pulled candidate claims from each call and gave first-pass labels. From those I built the set and set the
+  labels by hand. Consistent claims are real claims; Contradictory claims have one figure or statement altered, by script or by hand; Unverifiable
+  claims are call statements the filing doesn't cover. Some claims the pipeline got wrong were kept on purpose, to show its failures.
 </p>
 
 <p class="cs-kicker">Results</p>
-<h2>Nine in ten labels right, and the misses are mostly judgment</h2>
+<h2>Nine in ten labels right; the misses cluster in Q4</h2>
 <p class="cs-section-lede">
-  On a full end-to-end run over the 160 test claims, CrossCheck labels 147 correctly (91.9%) and retrieves the settling evidence for 115 of the
-  120 Consistent and Contradictory claims (95.8%). Retrieval and the label are scored separately, so each failure can be traced to one or the other.
+  On a full end-to-end run over the 160 test claims, CrossCheck labels 147 correctly: 91.9%, with a 95% interval of 87–95% for a set this size.
+  It catches every claim the filing can't settle; its misses are Consistent claims it doubts and two altered figures it accepts.
 </p>
 
 <div class="cs-cols">
@@ -143,13 +142,19 @@ category: Machine Learning
     </div>
     <p class="cs-matrix-axis">Every Unverifiable claim was caught. The errors are Consistent claims called Contradictory (5) or Unverifiable (6), and two altered figures that slipped through.</p>
   </div>
-  <div class="cs-chart">
-    <div class="cs-chart-title">Where the Consistent and Contradictory claims land</div>
-    <div class="cs-chart-sub">Retrieval hit × right label, 120 claims</div>
-    {% include cs/segbar.liquid parts=cc.buckets aria="Of 120 claims: both right 104, evidence found but label wrong 11, label right without a retrieval hit 3, both wrong 2" %}
-    <div class="cs-card" style="margin-top: 1.2rem">
-      <div class="title">Most errors are in the judgment, not the search</div>
-      In 11 of the 13 wrong labels on these claims, the passage with the answer had been retrieved; the judge misread it.
+  <div class="cs-cards" style="grid-template-columns: 1fr; margin-top: 0">
+    <div class="cs-card">
+      <div class="title">Where the 13 misses come from</div>
+      <ul>
+        <li>Q4: 5 of the 6 claims wrongly called Unverifiable need the full year minus nine months, across two filings.</li>
+        <li>The claim, not the judge: 2 Amazon claims lost "excluding foreign exchange" in extraction, so 12% met the filing's 13%.</li>
+        <li>Arithmetic: an altered total whose parts were right got through; a $30B figure passed for $31.4B.</li>
+      </ul>
+    </div>
+    <div class="cs-card">
+      <div class="title">Confidence doesn't flag the mistakes</div>
+      All 13 wrong labels came with a confidence of 0.9 or higher, and 120 of the 160 answers were at 1.0. The model's own confidence can't be used
+      to route claims to a human.
     </div>
   </div>
 </div>
@@ -162,36 +167,18 @@ category: Machine Learning
   </div>
   <div class="cs-chart">
     <div class="cs-chart-title">Label accuracy by quarter</div>
-    <div class="cs-chart-sub">40 claims each. Q4 also has the lowest retrieval recall, 26 of 30.</div>
+    <div class="cs-chart-sub">40 claims each</div>
     {% include cs/bars.liquid rows=cc.by_quarter key="acc" name="name" %}
   </div>
 </div>
 <details class="cs-data">
   <summary>Show the numbers</summary>
   <table>
-    <tr><th>Group</th><th>Labels right</th><th>Accuracy</th><th>Retrieval (C/X)</th></tr>
-    {% for r in cc.by_company %}<tr><td>{{ r.name }}</td><td>{{ r.correct }} of {{ r.n }}</td><td>{{ r.label }}</td><td>{{ r.tip | split: "retrieval " | last }}</td></tr>{% endfor %}
-    {% for r in cc.by_quarter %}<tr><td>{{ r.name }}</td><td>{{ r.correct }} of {{ r.n }}</td><td>{{ r.label }}</td><td>{{ r.tip | split: "retrieval " | last }}</td></tr>{% endfor %}
+    <tr><th>Group</th><th>Labels right</th><th>Accuracy</th></tr>
+    {% for r in cc.by_company %}<tr><td>{{ r.name }}</td><td>{{ r.correct }} of {{ r.n }}</td><td>{{ r.label }}</td></tr>{% endfor %}
+    {% for r in cc.by_quarter %}<tr><td>{{ r.name }}</td><td>{{ r.correct }} of {{ r.n }}</td><td>{{ r.label }}</td></tr>{% endfor %}
   </table>
 </details>
-
-<div class="cs-cards">
-  <div class="cs-card">
-    <div class="title">Score retrieval and the label apart</div>
-    An early retrieval check required every number in the reference, including section names like "Item 2", and reported 40.8% recall while the labels
-    were already about 92% right. The gap was the scorer, not the retriever. A hit now means more than half of the reference figures and claim
-    keywords appear in the judge's reasoning.
-  </div>
-  <div class="cs-card">
-    <div class="title">Confidence doesn't flag the mistakes</div>
-    All 13 wrong labels came with a confidence of 0.9 or higher, and 120 of the 160 answers were at 1.0. The model's own confidence can't be used
-    to route claims to a human.
-  </div>
-  <div class="cs-card">
-    <div class="title">Q4 is the hard quarter</div>
-    Q4 figures must be derived from two filings, and Q4 has the lowest recall. Q2 has the most wrong labels, six, all with the evidence retrieved.
-  </div>
-</div>
 
 <p class="cs-subhead">Three verdicts from Apple's Q1 FY2025 call</p>
 <div class="cs-claims">
@@ -221,8 +208,8 @@ category: Machine Learning
     <div class="who">Amazon Q3 · expected Consistent</div>
     <blockquote>"Worldwide revenue for the third quarter of 2025 was $180.2 billion, representing a 12% increase year-over-year."</blockquote>
     <div class="evidence">
-      The filing gives $180,169M and 13% growth. The test set accepted the call's 12%; the judge held to the filing's 13%. A judgment call more than
-      an error.
+      On the call, the 12% was "excluding a 90 basis point favorable impact of foreign exchange"; extraction dropped that. Against the filing's
+      reported 13%, the judge was right and the test label was wrong.
     </div>
     <div class="verdict"><span class="label">Contradictory</span><span class="expected">· confidence 1.0</span></div>
   </div>
@@ -257,7 +244,7 @@ category: Machine Learning
   </div>
   <div class="cs-card">
     <div class="title">The contradictions are synthetic</div>
-    Each Contradictory test claim changes one figure in a real claim. Real misstatements are rarer and subtler, such as growth quoted on a
+    Each Contradictory test claim changes a figure or statement in a real claim. Real misstatements are rarer and subtler, such as growth quoted on a
     different basis, like the Amazon example above.
   </div>
   <div class="cs-card">
@@ -265,9 +252,9 @@ category: Machine Learning
     Five large tech companies, one fiscal year, 160 claims. Other sectors, smaller filers and other report formats are untested.
   </div>
   <div class="cs-card">
-    <div class="title">Recall is read from the reasoning</div>
-    A retrieval hit is judged from the figures the judge quotes, so recall depends on the reasoning citing its evidence. One model, Gemini 3.5
-    Flash-Lite, served as the judge throughout.
+    <div class="title">Retrieval isn't measured yet</div>
+    The current retrieval check looks for the reference figures in the judge's reasoning, and is loose enough to pass claims whose passages lack
+    them. Gold evidence passages per claim would measure retrieval directly. One model, Gemini 3.5 Flash-Lite, served as the judge throughout.
   </div>
 </div>
 
