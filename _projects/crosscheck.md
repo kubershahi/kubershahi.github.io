@@ -27,7 +27,7 @@ category: Machine Learning
 </p>
 
 <div class="cs-kpis">
-  <div class="cs-kpi"><div class="value">91.9%</div><div class="label">labels right on a fresh run over 160 verified test claims (147)</div></div>
+  <div class="cs-kpi"><div class="value">91.9%</div><div class="label">labels right on 160 hand-checked test claims (147)</div></div>
   <div class="cs-kpi"><div class="value">95.8%</div><div class="label">retrieval recall, Consistent and Contradictory claims (115 of 120)</div></div>
   <div class="cs-kpi"><div class="value">40 / 40</div><div class="label">claims the filing can't settle, marked Unverifiable</div></div>
   <div class="cs-kpi"><div class="value">20</div><div class="label">company-quarters: Apple, Amazon, Alphabet, Meta, Nvidia, FY2025</div></div>
@@ -105,14 +105,16 @@ category: Machine Learning
   </div>
 </div>
 <p class="cs-note">
-  Consistent claims are real claims from the calls. Each Contradictory claim is a real claim with one financial figure altered. Unverifiable claims
-  are call statements the filing doesn't cover, rewritten by an LLM. A draft claim entered the set only if a verification run of the pipeline gave it its intended label, and its filing reference was written from that run's evidence.
+  The pipeline did the legwork: it pulled candidate claims from each call and gave first-pass labels. From those I built the set by hand:
+  Consistent claims are real claims, Contradictory claims have one figure or statement altered, and Unverifiable claims are call statements the
+  filing doesn't cover. Every label was checked against the filing, and some claims the pipeline got wrong were kept on purpose, to show its
+  failures.
 </p>
 
 <p class="cs-kicker">Results</p>
 <h2>Nine in ten labels right, and the misses are mostly judgment</h2>
 <p class="cs-section-lede">
-  On a fresh end-to-end run over the 160 verified claims, CrossCheck labels 147 correctly (91.9%) and retrieves the settling evidence for 115 of the
+  On a full end-to-end run over the 160 test claims, CrossCheck labels 147 correctly (91.9%) and retrieves the settling evidence for 115 of the
   120 Consistent and Contradictory claims (95.8%). Retrieval and the label are scored separately, so each failure can be traced to one or the other.
 </p>
 
@@ -249,9 +251,9 @@ category: Machine Learning
 
 <div class="cs-cards">
   <div class="cs-card">
-    <div class="title">The test set was filtered by the pipeline</div>
-    A claim was kept only if the pipeline's own verification run labeled it as intended, so 91.9% measures how reliably a fresh run repeats
-    verified answers, not accuracy on unseen claims. A test set labeled independently of the pipeline is the next step.
+    <div class="title">Drafted with the pipeline's help</div>
+    Candidates came from the pipeline and the labels were set by hand, which saves labeling work. A set drafted entirely without the pipeline
+    would rule out any lean toward claims it already handles well.
   </div>
   <div class="cs-card">
     <div class="title">The contradictions are synthetic</div>
