@@ -22,29 +22,15 @@ matrix:
   - { name: Contradictory, n: 40, cells: [2, 38, 0] }
   - { name: Unverifiable, n: 40, cells: [0, 0, 40] }
 
-# Label accuracy on all 160 claims, by company (32 each) and by quarter (40 each); recall on Consistent + Contradictory
+# Label accuracy on all 160 claims, by company (32 each) and by quarter (40 each)
 by_company:
-  - { name: GOOGL, correct: 31, n: 32, acc: 96.9, label: "96.9%", tip: "31 of 32 labels right; retrieval 24 of 24" }
-  - { name: NVDA, correct: 31, n: 32, acc: 96.9, label: "96.9%", tip: "31 of 32 labels right; retrieval 24 of 24" }
-  - { name: AAPL, correct: 29, n: 32, acc: 90.6, label: "90.6%", tip: "29 of 32 labels right; retrieval 23 of 24" }
-  - { name: AMZN, correct: 28, n: 32, acc: 87.5, label: "87.5%", tip: "28 of 32 labels right; retrieval 22 of 24" }
-  - { name: META, correct: 28, n: 32, acc: 87.5, label: "87.5%", tip: "28 of 32 labels right; retrieval 22 of 24" }
+  - { name: GOOGL, correct: 31, n: 32, acc: 96.9, label: "96.9%", tip: "31 of 32 labels right" }
+  - { name: NVDA, correct: 31, n: 32, acc: 96.9, label: "96.9%", tip: "31 of 32 labels right" }
+  - { name: AAPL, correct: 29, n: 32, acc: 90.6, label: "90.6%", tip: "29 of 32 labels right" }
+  - { name: AMZN, correct: 28, n: 32, acc: 87.5, label: "87.5%", tip: "28 of 32 labels right" }
+  - { name: META, correct: 28, n: 32, acc: 87.5, label: "87.5%", tip: "28 of 32 labels right" }
 by_quarter:
-  - { name: Q1, correct: 40, n: 40, acc: 100.0, label: "100%", tip: "40 of 40 labels right; retrieval 29 of 30" }
-  - { name: Q2, correct: 34, n: 40, acc: 85.0, label: "85.0%", tip: "34 of 40 labels right; retrieval 30 of 30" }
-  - { name: Q3, correct: 38, n: 40, acc: 95.0, label: "95.0%", tip: "38 of 40 labels right; retrieval 30 of 30" }
-  - { name: Q4, correct: 35, n: 40, acc: 87.5, label: "87.5%", tip: "35 of 40 labels right; retrieval 26 of 30" }
-
-# Retrieval x label outcome, Consistent + Contradictory claims only (120)
-buckets:
-  - { name: "both right", datasets: "104", share: 86.7, slot: 1, label: "104 claims", tip: "evidence retrieved and label right" }
-  - { name: "evidence found, label wrong", datasets: "11", share: 9.2, slot: 2, label: "11 claims", tip: "the judge misread retrieved evidence" }
-  - {
-      name: "label right, no retrieval hit",
-      datasets: "3",
-      share: 2.5,
-      slot: 3,
-      label: "3 claims",
-      tip: "right label without the reference evidence",
-    }
-  - { name: "both wrong", datasets: "2", share: 1.7, slot: 4, label: "2 claims", tip: "evidence missed and label wrong" }
+  - { name: Q1, correct: 40, n: 40, acc: 100.0, label: "100%", tip: "40 of 40 labels right" }
+  - { name: Q2, correct: 34, n: 40, acc: 85.0, label: "85.0%", tip: "34 of 40 labels right" }
+  - { name: Q3, correct: 38, n: 40, acc: 95.0, label: "95.0%", tip: "38 of 40 labels right" }
+  - { name: Q4, correct: 35, n: 40, acc: 87.5, label: "87.5%", tip: "35 of 40 labels right" }
