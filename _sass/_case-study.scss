@@ -56,16 +56,10 @@ html[data-theme="dark"] {
     font-size: 1.02rem;
   }
 
-  h3.cs-subhead,
-  p.cs-subhead {
+  h3.cs-subhead {
     font-size: 1.2rem;
     font-weight: 500;
     margin: 2.4rem 0 0.4rem;
-  }
-
-  // Pages not yet split into .cs-sec sections
-  > .cs-kicker {
-    margin-top: 3rem;
   }
 }
 

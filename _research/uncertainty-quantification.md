@@ -5,6 +5,17 @@ description: "Estimating where medical image registration goes wrong."
 img: assets/img/uncertainty-quantification.jpg
 importance: 2
 category: Machine Learning
+cs_sections:
+  - id: question
+    label: Question
+  - id: method
+    label: Method
+  - id: results
+    label: Results
+  - id: limits
+    label: Limits
+  - id: next
+    label: Next
 ---
 
 {% assign uq = site.data.case_studies.uq %}
@@ -22,10 +33,25 @@ category: Machine Learning
   <a href="https://github.com/kubershahi/uncertainty-quantification/blob/main/reports/Uncertainty_Quantification.pdf">Report (PDF)</a>
 </div>
 
-<p class="cs-role">
-  Ongoing research with <a href="https://cseweb.ucsd.edu/~mniethammer/">UCSD's Biomedical Image Analysis Group</a>, started during my MS. I built the
-  pipeline end to end: data generation, registration, training and evaluation.
-</p>
+<dl class="cs-summary">
+  <dt>Question</dt>
+  <dd>Can a network predict, voxel by voxel, how wrong a registration foundation model is, from what is available at inference time?</dd>
+  <dt>Method</dt>
+  <dd>
+    Apply known deformations to brain MRIs, register them back with UniGradICON so the true error is known, and train a 3D U-Net to predict that
+    error from the scans and the predicted displacement.
+  </dd>
+  <dt>Finding</dt>
+  <dd>
+    On 147 held-out volumes, predicted and true error maps correlate at r = 0.874, with a mean absolute error of 0.338 voxels. The predictions
+    find the right regions but are smoother.
+  </dd>
+  <dt>My part</dt>
+  <dd>
+    Ongoing research with <a href="https://cseweb.ucsd.edu/~mniethammer/">UCSD's Biomedical Image Analysis Group</a>, started during my MS. I
+    built the pipeline end to end: data generation, registration, training and evaluation.
+  </dd>
+</dl>
 
 <div class="cs-kpis">
   <div class="cs-kpi"><div class="value">1,113</div><div class="label">subjects' T1-weighted brain MRIs (HCP)</div></div>
@@ -35,7 +61,10 @@ category: Machine Learning
   <div class="cs-kpi"><div class="value">147</div><div class="label">test volumes, held out from the U-Net</div></div>
 </div>
 
-<p class="cs-kicker">The problem</p>
+{% include cs/toc.liquid %}
+
+<section class="cs-sec" id="question">
+<p class="cs-kicker">Question</p>
 <h2>A registration has no error bar</h2>
 
 <div class="cs-cards">
@@ -55,7 +84,14 @@ category: Machine Learning
   </div>
 </div>
 
-<p class="cs-kicker">Approach</p>
+<p class="cs-section-lede">
+  <strong>The test:</strong> on subjects the U-Net never saw, does its predicted error map match the true one, both in how much error there is
+  and in where it sits?
+</p>
+</section>
+
+<section class="cs-sec" id="method">
+<p class="cs-kicker">Method</p>
 <h2>Synthesize, register, learn the error</h2>
 
 <ol class="cs-flow" style="--cs-steps: 3">
@@ -104,6 +140,22 @@ category: Machine Learning
   </div>
 </div>
 
+<h3 class="cs-subhead">Experimental setup</h3>
+<dl class="cs-spec">
+  <dt>Data</dt>
+  <dd>HCP Young Adult T1-weighted brain MRIs, 1,113 subjects, one synthetic pair each</dd>
+  <dt>Deformations</dt>
+  <dd>Five classes, from none to affine + elastic, applied with TorchIO and inverted with SimpleITK</dd>
+  <dt>Registration</dt>
+  <dd>UniGradICON, one forward pass, no instance optimization</dd>
+  <dt>Target</dt>
+  <dd>The true error per voxel, ‖u<sub>gt</sub> − u<sub>pred</sub>‖, in voxels</dd>
+  <dt>Loss</dt>
+  <dd>Mean absolute error inside the brain mask</dd>
+  <dt>Metrics</dt>
+  <dd>Pearson r, MAE and RMSE between predicted and true error maps, per volume inside the brain mask, averaged over the test set</dd>
+</dl>
+
 <div class="cs-chart" style="max-width: 32rem">
   <div class="cs-chart-title">Subjects per split</div>
   <div class="cs-chart-sub">One synthetic pair per subject, with the same deformation-class mix in every split</div>
@@ -129,6 +181,9 @@ category: Machine Learning
   <div class="cs-svg-wrap">{% include cs/uq-curve.liquid %}</div>
 </div>
 
+</section>
+
+<section class="cs-sec" id="results">
 <p class="cs-kicker">Results</p>
 <h2>It predicts how much went wrong, and roughly where</h2>
 <p class="cs-section-lede">
@@ -196,10 +251,13 @@ category: Machine Learning
   plane has its own colour scale; the colour bars show the bottom (sagittal) row's.
 </div>
 
+</section>
+
+<section class="cs-sec" id="limits">
 <p class="cs-kicker">Limits</p>
 <h2>From synthetic errors to real scans</h2>
 
-<div class="cs-cards">
+<div class="cs-cards two">
   <div class="cs-card">
     <div class="title">What this shows, and what it doesn't</div>
     <ul>
@@ -214,6 +272,9 @@ category: Machine Learning
   </div>
 </div>
 
+</section>
+
+<section class="cs-sec" id="next">
 <p class="cs-kicker">Next</p>
 <h2>UniGradICON with an uncertainty head</h2>
 <p class="cs-section-lede">
@@ -241,7 +302,7 @@ category: Machine Learning
   </div>
 </div>
 
-<div class="cs-cards">
+<div class="cs-cards two">
   <div class="cs-card accent">
     <div class="title">One model, one pass</div>
     The registration and its error map come out together, and the head can use UniGradICON's own features, not only its output.
@@ -252,5 +313,6 @@ category: Machine Learning
     baseline it has to beat.
   </div>
 </div>
+</section>
 
 </div>

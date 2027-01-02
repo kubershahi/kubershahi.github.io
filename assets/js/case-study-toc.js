@@ -18,6 +18,9 @@
     const line = window.innerHeight / 3;
     let current = null;
     for (const s of sections) if (s.getBoundingClientRect().top <= line) current = s.id;
+    // A short last section may never reach the line; at the bottom of the page, it is the one being read.
+    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+    if (atBottom) current = sections[sections.length - 1].id;
     setCurrent(current);
   };
 
