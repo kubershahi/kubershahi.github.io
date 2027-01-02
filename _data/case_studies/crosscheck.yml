@@ -1,0 +1,50 @@
+# CrossCheck case study (/projects/crosscheck/).
+# Source: github.com/kubershahi/crosscheck, golden eval run eval_20260827_074408 (metrics recomputed with the
+# canonical retrieval rule): data/runs/golden/eval_20260827_074408/{metrics.json,per_claim.csv} and
+# data/reports/golden/2025/*/*.json. Corpus counts: data/chunks/2025/*/*.jsonl and data/claims/2025. Read 2027-01-01.
+
+# Chunks indexed in Qdrant, FY2025, 5 companies x 4 quarters (15 10-Qs, 5 10-Ks, 20 call transcripts)
+corpus:
+  - { name: "filing text", datasets: "2,807", share: 56.9, slot: 1, label: "2,807 chunks", tip: "sections of 10-Qs and 10-Ks, 56.9%" }
+  - { name: "filing tables", datasets: "1,251", share: 25.4, slot: 2, label: "1,251 chunks", tip: "one Markdown chunk per table, 25.4%" }
+  - { name: "call transcripts", datasets: "873", share: 17.7, slot: 3, label: "873 chunks", tip: "one chunk per speaker turn, 17.7%" }
+
+# Golden set: 8 claims per company-quarter, 20 periods
+golden:
+  - { name: "Consistent", datasets: "80", share: 50, slot: 1, label: "80 claims", tip: "claims from the call, copied as extracted" }
+  - { name: "Contradictory", datasets: "40", share: 25, slot: 2, label: "40 claims", tip: "one financial figure in a real claim altered" }
+  - { name: "Unverifiable", datasets: "40", share: 25, slot: 3, label: "40 claims", tip: "call statements the filing doesn't cover" }
+
+# Confusion matrix, counts (rows: expected label; columns: predicted)
+labels: [Consistent, Contradictory, Unverifiable]
+matrix:
+  - { name: Consistent, n: 80, cells: [69, 5, 6] }
+  - { name: Contradictory, n: 40, cells: [2, 38, 0] }
+  - { name: Unverifiable, n: 40, cells: [0, 0, 40] }
+
+# Label accuracy on all 160 claims, by company (32 each) and by quarter (40 each); recall on Consistent + Contradictory
+by_company:
+  - { name: GOOGL, correct: 31, n: 32, acc: 96.9, label: "96.9%", tip: "31 of 32 labels right; retrieval 24 of 24" }
+  - { name: NVDA, correct: 31, n: 32, acc: 96.9, label: "96.9%", tip: "31 of 32 labels right; retrieval 24 of 24" }
+  - { name: AAPL, correct: 29, n: 32, acc: 90.6, label: "90.6%", tip: "29 of 32 labels right; retrieval 23 of 24" }
+  - { name: AMZN, correct: 28, n: 32, acc: 87.5, label: "87.5%", tip: "28 of 32 labels right; retrieval 22 of 24" }
+  - { name: META, correct: 28, n: 32, acc: 87.5, label: "87.5%", tip: "28 of 32 labels right; retrieval 22 of 24" }
+by_quarter:
+  - { name: Q1, correct: 40, n: 40, acc: 100.0, label: "100%", tip: "40 of 40 labels right; retrieval 29 of 30" }
+  - { name: Q2, correct: 34, n: 40, acc: 85.0, label: "85.0%", tip: "34 of 40 labels right; retrieval 30 of 30" }
+  - { name: Q3, correct: 38, n: 40, acc: 95.0, label: "95.0%", tip: "38 of 40 labels right; retrieval 30 of 30" }
+  - { name: Q4, correct: 35, n: 40, acc: 87.5, label: "87.5%", tip: "35 of 40 labels right; retrieval 26 of 30" }
+
+# Retrieval x label outcome, Consistent + Contradictory claims only (120)
+buckets:
+  - { name: "both right", datasets: "104", share: 86.7, slot: 1, label: "104 claims", tip: "evidence retrieved and label right" }
+  - { name: "evidence found, label wrong", datasets: "11", share: 9.2, slot: 2, label: "11 claims", tip: "the judge misread retrieved evidence" }
+  - {
+      name: "label right, no retrieval hit",
+      datasets: "3",
+      share: 2.5,
+      slot: 3,
+      label: "3 claims",
+      tip: "right label without the reference evidence",
+    }
+  - { name: "both wrong", datasets: "2", share: 1.7, slot: 4, label: "2 claims", tip: "evidence missed and label wrong" }
