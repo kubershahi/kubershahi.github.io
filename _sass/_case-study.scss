@@ -1031,3 +1031,21 @@ html[data-theme="dark"] {
     color: var(--cs-ink-2);
   }
 }
+
+// Small comparison table inside a chart block
+.cs-table {
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+  margin-top: 0.4rem;
+
+  th {
+    font-weight: 500;
+    color: var(--cs-ink-2);
+  }
+
+  th,
+  td {
+    padding: 0.35rem 1.2rem 0.35rem 0;
+    border-bottom: 1px solid var(--cs-grid);
+  }
+}
