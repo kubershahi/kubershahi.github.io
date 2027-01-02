@@ -1,4 +1,4 @@
-// Case-study pages (_research/*.md): stat tiles, pipeline diagrams, small charts
+// Case-study pages (_research/*.md, _projects/*.md): stat tiles, pipeline diagrams, small charts
 // built in HTML/CSS (_includes/cs/*), callouts and figure grids.
 // Chart colours: series 1 blue, reference grey, and three more categorical slots,
 // stepped separately for the light and dark surfaces (validated for colour-vision deficiency).
@@ -911,4 +911,123 @@ html[data-theme="dark"] {
 
 .cs-pipe.next .node.out {
   border-color: var(--cs-accent);
+}
+
+// Confusion matrix: rows are the expected label, columns the predicted one.
+// Each cell's tint is its share of the row (one hue, capped so text keeps its contrast).
+.cs-matrix {
+  display: grid;
+  grid-template-columns: minmax(6.5rem, max-content) repeat(var(--cols, 3), minmax(0, 1fr));
+  gap: 3px;
+  font-size: 0.86rem;
+  font-variant-numeric: tabular-nums;
+  max-width: 34rem;
+
+  .head {
+    color: var(--cs-ink-2);
+    font-size: 0.78rem;
+    text-align: center;
+    align-self: end;
+    padding-bottom: 0.2rem;
+  }
+
+  .row-name {
+    text-align: right;
+    padding-right: 0.5rem;
+    align-self: center;
+  }
+
+  .cell {
+    text-align: center;
+    padding: 0.55rem 0.2rem;
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--cs-accent) calc(var(--v) * 55%), var(--cs-tile));
+
+    .n {
+      font-weight: 500;
+    }
+
+    .pct {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--cs-ink-2);
+    }
+  }
+
+  .cell.diag .n {
+    font-weight: 600;
+  }
+}
+
+.cs-matrix-axis {
+  font-size: 0.78rem;
+  color: var(--cs-ink-2);
+  margin: 0.2rem 0 0.4rem;
+  max-width: 34rem;
+}
+
+// Example claims: the claim, the filing evidence and the verdict
+.cs-claims {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 0.9rem;
+  margin: 1.2rem 0;
+}
+
+.cs-claim {
+  background: var(--cs-tile);
+  border-radius: 8px;
+  padding: 0.95rem 1.1rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  border-top: 3px solid var(--c, var(--cs-accent));
+
+  .who {
+    font-size: 0.76rem;
+    color: var(--cs-ink-2);
+    margin-bottom: 0.25rem;
+  }
+
+  blockquote {
+    margin: 0 0 0.6rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: 0.95rem;
+    font-style: normal;
+    color: var(--global-text-color);
+  }
+
+  .evidence {
+    color: var(--cs-ink-2);
+    font-size: 0.84rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .verdict {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.82rem;
+  }
+
+  .label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-weight: 500;
+  }
+
+  .label::before {
+    content: "";
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 2px;
+    background: var(--c, var(--cs-accent));
+  }
+
+  .expected {
+    color: var(--cs-ink-2);
+  }
 }
